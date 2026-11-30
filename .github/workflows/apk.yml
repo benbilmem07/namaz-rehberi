@@ -22,7 +22,12 @@ jobs:
 
       - name: Bagimliliklari kur
         run: npm install
-
+        
+      - name: www klasorunu hazirla
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          
       - name: Android projesini olustur
         run: |
           npx cap add android
