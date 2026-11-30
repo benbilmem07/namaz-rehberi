@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namaz Rehberi · Hanefî mezhebine göre</title>
+<meta name="description" content="Hanefî mezhebine göre namaz rehberi: sure ve duaların Arapçası, Türkçe okunuşu ve meali; namazın hareketleri, kılınışı, huşû ve dua yerleri.">
+<meta name="theme-color" content="#173d35">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1f5546;--green2:#2f7a63;--gold:#c49a4a;--paper:#fffdf8;--line:#e6dcc8;--muted:#6d7a73;--bg:#f4efe4;--ink:#1d2b26}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto}
+header{background:linear-gradient(160deg,#173d35,#24594c 70%,#2f7a63);color:#fff;padding:34px 16px 30px;text-align:center}
+header h1{margin:4px 0 6px;font-size:2.2rem;letter-spacing:.01em}
+header p{margin:0;color:#d9e7df}
+.eyebrow{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:#f0d9a6;font-weight:700}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fffaf0ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap}
+nav button.active{background:var(--green);border-color:var(--green);color:#fff}
+main{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+h2{font-size:1.4rem;margin:26px 0 12px;color:#173d35}
+h3{margin:4px 0 6px;font-size:1.08rem}
+.intro{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.09em;color:#8a6a2f;background:#f6e9cc;border-radius:999px;padding:2px 10px;font-weight:700}
+.small{font-size:.86rem;color:var(--muted)}
+.search{width:100%;margin:14px 0 10px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--paper)}
+.search:focus{outline:2px solid var(--green2);outline-offset:1px}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px;font:inherit;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.filter button.active{background:#173d35;color:#fff;border-color:#173d35}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{display:block;text-align:left;width:100%;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;font:inherit;color:inherit;box-shadow:0 2px 8px #1b3d320c;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--green2)}
+.tile .ar{font-family:"Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right;color:#24594c;font-size:1.15rem;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px}
+.hide{display:none!important}
+.detail{display:none}.detail.show{display:block}
+.back{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;color:var(--ink);margin-bottom:12px}
+.recitation{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 3px 12px #1b3d3210}
+.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8a744f;font-weight:750;margin-top:16px}
+.label:first-child{margin-top:0}
+.arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:2.05rem;line-height:2.1;direction:rtl;text-align:right;color:#182e27;margin:6px 0}
+.translation{background:#eef3ef;border-radius:12px;padding:12px 14px;margin-top:6px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.controls button{border:0;background:var(--green);color:#fff;border-radius:12px;padding:10px 15px;font:inherit;cursor:pointer}
+.controls button.secondary{background:#e9e0cc;color:var(--ink)}
+.movement{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.movement-layout{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:start}
+.movement ul{margin:6px 0;padding-left:20px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#173d35;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;font-size:.9rem}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+svg.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px}
+.pose text{font:12px system-ui;fill:#53655c}
+.steps{padding-left:20px}.steps li{margin:6px 0}
+.feature{display:block;width:100%;text-align:left;cursor:pointer;background:linear-gradient(135deg,#fbf3e2,#f3ead6);border:1px solid #e3d2ad;border-radius:16px;padding:17px;margin-bottom:6px;color:inherit;font:inherit}.feature:hover{border-color:var(--gold)}
+.station{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:0 0 14px;box-shadow:0 3px 12px #1b3d3210;border-left:5px solid var(--green2)}
+.station.hacet{border-left-color:var(--gold)}
+.station .num{display:inline-block;background:var(--green);color:#fff;border-radius:20px;font-size:.75rem;font-weight:700;padding:2px 10px;margin-bottom:6px}
+.station.hacet .num{background:#a7803f}
+.station dl{margin:8px 0 0}.station dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8a744f;font-weight:750;margin-top:10px}.station dd{margin:2px 0 0}
+.hanefi{background:#eef3ef;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.92rem}
+.src{font-size:.8rem;color:var(--muted);margin-top:8px;font-style:italic}
+.summary{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:.93rem}
+.summary th,.summary td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.summary th{background:var(--green);color:#fff;font-weight:650}
+.tablewrap{overflow-x:auto}
+.warn{background:#fbf0e6;border:1px solid #ecd3b8;border-radius:14px;padding:14px 18px}.warn li{margin:6px 0}
+.ar-inline{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:1.35rem;direction:rtl;display:block;text-align:right;color:#182e27;line-height:1.9}
+footer{padding:24px 16px;background:#173d35;color:#e3ebe6;text-align:center;font-size:.85rem}
+a{color:#24594c}
+@media(max-width:600px){h1{font-size:1.65rem}.movement-layout{grid-template-columns:1fr}.arabic{font-size:1.75rem}.tile{padding:14px}}
+
+.verse-list{margin-top:8px}
+.verse-item{padding:15px 0 17px;border-bottom:1px solid var(--line)}
+.verse-item:first-child{padding-top:4px}
+.verse-item:last-child{border-bottom:0;padding-bottom:4px}
+.verse-number{display:inline-block;font-size:.74rem;font-weight:750;letter-spacing:.04em;color:#8a6a2f;background:#f6e9cc;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.verse-arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:2rem;line-height:2.15;direction:rtl;text-align:right;color:#182e27;margin:2px 0 8px;overflow-wrap:anywhere}
+.verse-reading{font-size:1rem;line-height:1.7;margin:0 0 8px;color:var(--ink)}
+.verse-meaning{background:#eef3ef;border-radius:10px;padding:10px 13px;line-height:1.65}
+.verse-meaning .label{margin:0 0 3px}
+@media(max-width:600px){.verse-arabic{font-size:1.72rem;line-height:2.05}.verse-item{padding:13px 0 15px}}
+
+.audio-study{background:#f3f7f3;border:1px solid #d9e5dc;border-radius:14px;padding:14px;margin:12px 0 16px}
+.audio-study h3{color:#173d35;margin:0 0 5px}
+.audio-options{display:flex;gap:9px;flex-wrap:wrap;align-items:end;margin:10px 0}
+.audio-options label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted);font-weight:650}
+.audio-options select{min-height:40px;max-width:100%;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fffdf8;color:var(--ink);font:inherit}
+.audio-study button,.verse-audio{border:0;background:var(--green);color:white;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+.audio-study button.secondary,.verse-audio.secondary{background:#e9e0cc;color:var(--ink)}
+.verse-audio{font-size:.84rem;padding:6px 10px;margin-top:8px}
+.audio-study audio{width:100%;margin-top:8px}
+.audio-credit{font-size:.78rem;color:var(--muted);margin:7px 0 0}
+
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Hanefî mezhebine göre</div><h1>Namaz Rehberi</h1><p>Oku · Anlamını öğren · Namazın hareketlerini tanı</p></div></header>
+<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="baslangic">Başlangıç</button><button data-tab="sureler">Sureler</button><button data-tab="ruku">Rükû & Secde</button><button data-tab="oturus">Oturuş & Selam</button><button data-tab="kilinis">Namazın kılınışı</button><button data-tab="husu">Huşû & Dua</button></nav>
+<main>
+<section class="home" id="home">
+<div class="intro"><b>Bu rehber nasıl kullanılır?</b><br>Bir başlık seç. Her metinde Arapça yazılışı, Türkçe okunuşu ve anlamı ayrı ayrı gösterilir. İçerik Hanefî uygulamasını esas alan genel bir öğrenme rehberidir; mezhep içindeki ayrıntılar ve özel durumlar için ehil bir hocaya danış.</div>
+<button class="feature" id="husuCard"><div class="tag">Yeni bölüm</div><h3>Namazda huşû, niyet ve dua yerleri</h3><div class="small">Namazın her duruşunda kalben ne düşünülür, hacet ve dualar nerede sunulur? Hanefî kaynaklarına göre derlendi.</div></button>
+<input class="search" id="search" placeholder="Sure veya dua ara…" aria-label="Sure veya dua ara">
+<div class="filter"><button class="active" data-filter="all">Tümü</button><button data-filter="dua">Dualar</button><button data-filter="sure">Sureler</button><button data-filter="hareket">Hareketler</button></div>
+<div class="grid" id="tiles"></div>
+</section>
+<section class="detail" id="detail">
+<button class="back" id="back">← Geri dön</button>
+<div id="detailContent"></div>
+</section>
+</main>
+<footer>Namaz Rehberi · Hanefî mezhebine göre genel bir öğrenme rehberidir. Ayrıntılar için ehil bir hocaya veya Diyanet İşleri Başkanlığı kaynaklarına başvurun.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const items=[
+{id:"subhaneke",kind:"dua",name:"Sübhaneke",where:"İftitah tekbirinden sonra, ilk rekâtta",
+ar:"سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالٰى جَدُّكَ وَلَا إِلٰهَ غَيْرُكَ",
+read:"Sübhânekellâhümme ve bi hamdik ve tebârekesmük ve teâlâ ceddük ve lâ ilâhe ğayrük.",
+meaning:"Allah'ım! Seni her türlü eksiklikten tenzih eder, sana hamd ederim. Senin adın mübarektir, şanın yücedir. Senden başka ilah yoktur.",
+note:"Cenaze namazında “ve celle senâük” ilavesiyle okunur."},
+{id:"euzu",kind:"dua",name:"Eûzü – Besmele",where:"Sübhaneke'den sonra, Fâtiha'dan önce",
+ar:"أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّجِيمِ ۝ بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ",
+read:"Eûzü billâhi mineş-şeytânir-racîm. Bismillâhir-rahmânir-rahîm.",
+meaning:"Kovulmuş şeytanın şerrinden Allah'a sığınırım. Rahmân ve Rahîm olan Allah'ın adıyla.",
+note:"Hanefîlere göre Eûzü yalnız ilk rekâtta, Besmele her rekâtta Fâtiha'dan önce gizlice okunur."},
+{id:"tekbir",kind:"hareket",name:"İftitah tekbiri",where:"Namaza başlarken – Kıyam",
+ar:"اللّٰهُ أَكْبَرُ",read:"Allâhü ekber.",meaning:"Allah en büyüktür.",
+note:"Erkekler ellerini başparmakları kulak yumuşaklarına değecek şekilde, kadınlar omuz hizasına kaldırır. Bu tekbir namazın farzıdır."},
+{id:"ruku",kind:"hareket",name:"Rükû tesbihi",where:"Rükûda – en az 3 defa",
+ar:"سُبْحَانَ رَبِّيَ الْعَظِيمِ",read:"Sübhâne rabbiye'l-azîm.",meaning:"Yüce Rabbimi her türlü eksiklikten tenzih ederim.",
+note:"Sırt ve baş düz bir hizada olur, eller parmaklar açık olarak dizleri kavrar."},
+{id:"semi",kind:"hareket",name:"Semiallâhü limen hamideh",where:"Rükûdan doğrulurken – Kavme",
+ar:"سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ",read:"Semiallâhü limen hamideh. Rabbenâ lekel-hamd.",
+meaning:"Allah kendisine hamd edeni işitir. Rabbimiz! Hamd sana mahsustur.",
+note:"Doğrulurken “Semiallâhü limen hamideh”, tam doğrulunca “Rabbenâ lekel-hamd” denir. Cemaatle kılarken imam birincisini, cemaat ikincisini söyler."},
+{id:"secde",kind:"hareket",name:"Secde tesbihi",where:"Secdede – en az 3 defa",
+ar:"سُبْحَانَ رَبِّيَ الْأَعْلٰى",read:"Sübhâne rabbiye'l-a'lâ.",meaning:"Yüce Rabbimi her türlü eksiklikten tenzih ederim.",
+note:"Secdeye önce dizler, sonra eller, sonra burun ve alın konur. İki secde arasında bir tesbih miktarı oturulur."},
+{id:"tahiyyat",kind:"dua",name:"Ettehiyyâtü",where:"Her oturuşta",
+ar:"اَلتَّحِيَّاتُ لِلّٰهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+read:"Ettehiyyâtü lillâhi vessalevâtü vettayyibât. Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berakâtüh. Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn. Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve rasûlüh.",
+meaning:"Dil ile, beden ile ve mal ile yapılan bütün ibadetler Allah'adır. Ey Peygamber! Allah'ın selamı, rahmeti ve bereketi senin üzerine olsun. Selam bizim üzerimize ve Allah'ın salih kullarının üzerine olsun. Şahitlik ederim ki Allah'tan başka ilah yoktur ve yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir."},
+{id:"salli",kind:"dua",name:"Allâhümme salli",where:"Son oturuşta, Ettehiyyâtü'den sonra",
+ar:"اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+read:"Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. Kemâ salleyte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+meaning:"Allah'ım! Muhammed'e ve Muhammed'in ailesine rahmet eyle; İbrahim'e ve İbrahim'in ailesine rahmet ettiğin gibi. Şüphesiz sen övülmeye layıksın, şanı yüce olansın."},
+{id:"barik",kind:"dua",name:"Allâhümme bârik",where:"Son oturuşta, Salli'den sonra",
+ar:"اَللّٰهُمَّ بَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيمَ وَعَلٰى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+read:"Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed. Kemâ bârekte alâ İbrâhîme ve alâ âli İbrâhîm. İnneke hamîdün mecîd.",
+meaning:"Allah'ım! Muhammed'e ve Muhammed'in ailesine hayır ve bereket ver; İbrahim'e ve İbrahim'in ailesine verdiğin gibi. Şüphesiz sen övülmeye layıksın, şanı yüce olansın."},
+{id:"rabbena",kind:"dua",name:"Rabbenâ âtinâ",where:"Son oturuşta, Salli-Bârik'ten sonra",
+ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+read:"Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhireti haseneten ve kınâ azâben-nâr.",
+meaning:"Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi cehennem azabından koru.",
+note:"Bakara sûresi, 201. âyet."},
+{id:"rabbena2",kind:"dua",name:"Rabbenâğfir lî",where:"Son oturuşta, Rabbenâ âtinâ'dan sonra",
+ar:"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+read:"Rabbenâğfir lî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül-hisâb.",
+meaning:"Rabbimiz! Hesap gününde beni, anamı, babamı ve bütün müminleri bağışla.",
+note:"İbrâhîm sûresi, 41. âyet."},
+{id:"selam",kind:"hareket",name:"Selam",where:"Namazın sonunda – sağa ve sola",
+ar:"اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ",read:"Esselâmü aleyküm ve rahmetullâh.",
+meaning:"Allah'ın selamı ve rahmeti üzerinize olsun.",
+note:"Önce sağa, sonra sola dönülerek söylenir. Hanefîlere göre “Esselâm” lafzıyla namazdan çıkmak vâciptir."},
+{id:"kunut1",kind:"dua",name:"Kunut duası 1",where:"Vitir namazının 3. rekâtı, rükûdan önce",
+ar:"اَللّٰهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنَسْتَهْدِيكَ وَنُؤْمِنُ بِكَ وَنَتُوبُ إِلَيْكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ كُلَّهُ نَشْكُرُكَ وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ",
+read:"Allâhümme innâ neste'înüke ve nestağfirüke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyke ve nüsnî aleykel-hayra küllehû neşkürüke ve lâ nekfürük. Ve nahleu ve netrükü men yefcürük.",
+meaning:"Allah'ım! Senden yardım isteriz, bağışlanma dileriz, hidayet isteriz. Sana inanırız, sana tövbe ederiz, sana güveniriz. Bütün hayırlarla seni överiz, sana şükrederiz, nimetlerini inkâr etmeyiz. Sana karşı geleni bırakır ve terk ederiz."},
+{id:"kunut2",kind:"dua",name:"Kunut duası 2",where:"Vitir namazı, Kunut 1'den sonra",
+ar:"اَللّٰهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ وَإِلَيْكَ نَسْعٰى وَنَحْفِدُ نَرْجُو رَحْمَتَكَ وَنَخْشٰى عَذَابَكَ إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+read:"Allâhümme iyyâke na'büdü ve leke nusallî ve nescüdü ve ileyke nes'â ve nahfid. Nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bil-küffâri mülhık.",
+meaning:"Allah'ım! Yalnız sana kulluk ederiz, yalnız senin için namaz kılar ve secde ederiz. Yalnız sana koşar, sana yaklaşmaya çalışırız. Rahmetini umar, azabından korkarız. Şüphesiz senin azabın kâfirlere ulaşacaktır."},
+{id:"fatiha",kind:"sure",name:"Fâtiha sûresi",where:"Her rekâtta, kıyamda",
+ar:"بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۝ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ ۝ اَلرَّحْمٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+read:"Bismillâhir-rahmânir-rahîm. Elhamdü lillâhi rabbil-âlemîn. Errahmânir-rahîm. Mâliki yevmid-dîn. İyyâke na'büdü ve iyyâke neste'în. İhdinas-sırâtal-müstakîm. Sırâtallezîne en'amte aleyhim ğayril-mağdûbi aleyhim ve led-dâllîn.",
+meaning:"Rahmân ve Rahîm olan Allah'ın adıyla. Hamd, âlemlerin Rabbi Allah'a mahsustur. O Rahmân'dır, Rahîm'dir. Din gününün sahibidir. Yalnız sana kulluk eder, yalnız senden yardım dileriz. Bizi doğru yola ilet; kendilerine nimet verdiklerinin yoluna; gazaba uğrayanlarınkine ve sapkınlarınkine değil.",
+note:"Fâtiha'dan sonra gizlice “Âmîn” denir."},
+{id:"insirah",kind:"sure",name:"İnşirâh sûresi",where:"Zamm-ı sure olarak",
+ar:"أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ ۝ وَوَضَعْنَا عَنْكَ وِزْرَكَ ۝ الَّذِي أَنْقَضَ ظَهْرَكَ ۝ وَرَفَعْنَا لَكَ ذِكْرَكَ ۝ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ فَإِذَا فَرَغْتَ فَانْصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَبْ",
+read:"Elem neşrah leke sadrak. Ve vada'nâ anke vizrak. Ellezî enkada zahrak. Ve refa'nâ leke zikrak. Fe inne meal usri yusrâ. İnne meal usri yusrâ. Fe izâ ferağte fansab. Ve ilâ rabbike ferğab.",
+meaning:"Biz senin göğsünü açıp genişletmedik mi? Belini büken yükünü senden alıp atmadık mı? O yük ki belini bükmüştü. Senin şanını ve ününü yüceltmedik mi? Şüphesiz güçlükle beraber bir kolaylık vardır. Gerçekten, güçlükle beraber bir kolaylık daha vardır. Öyleyse bir işi bitirince hemen başka bir işe koyul. Yalnız Rabbine yönel.",note:"İnşirâh (Şerh) sûresi, 8 âyettir."},
+{id:"kadir",kind:"sure",name:"Kadir sûresi",where:"Zamm-ı sure olarak",
+ar:"إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ ۝ وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ ۝ لَيْلَةُ الْقَدْرِ خَيْرٌ مِنْ أَلْفِ شَهْرٍ ۝ تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِمْ مِنْ كُلِّ أَمْرٍ ۝ سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ",
+read:"İnnâ enzelnâhu fî leyletil-kadr. Ve mâ edrâke mâ leyletül-kadr. Leyletül-kadri hayrun min elfi şehr. Tenezzelül-melâiketü verrûhu fîhâ bi izni rabbihim min külli emr. Selâmün hiye hattâ matla'il-fecr.",
+meaning:"Şüphesiz, biz onu (Kur'an'ı) Kadir gecesinde indirdik. Kadir gecesinin ne olduğunu sen ne bileceksin! Kadir gecesi bin aydan daha hayırlıdır. Melekler ve Ruh (Cebrail) o gecede, Rablerinin izniyle her türlü iş için iner de iner. O gece, tan yerinin ağarmasına kadar bir esenliktir.",note:"Kadir sûresi, 5 âyettir."},
+{id:"asr",kind:"sure",name:"Asr sûresi",where:"Zamm-ı sure olarak",
+ar:"وَالْعَصْرِ ۝ إِنَّ الْإِنْسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+read:"Vel-asr. İnnel-insâne lefî husr. İllellezîne âmenû ve amilüs-sâlihâti ve tevâsav bil-hakkı ve tevâsav bis-sabr.",
+meaning:"Asra yemin olsun ki insan gerçekten ziyandadır. Ancak iman edip salih ameller işleyenler, birbirlerine hakkı tavsiye edenler ve birbirlerine sabrı tavsiye edenler bunun dışındadır."},
+{id:"fil",kind:"sure",name:"Fîl sûresi",where:"Zamm-ı sure olarak",
+ar:"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ ۝ أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ ۝ وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِمْ بِحِجَارَةٍ مِنْ سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَأْكُولٍ",
+read:"Elem tera keyfe feale rabbüke bi ashâbil-fîl. Elem yec'al keydehüm fî tadlîl. Ve ersele aleyhim tayran ebâbîl. Termîhim bi hıcâratin min siccîl. Fecealehüm keasfin me'kûl.",
+meaning:"Rabbinin fil sahiplerine ne yaptığını görmedin mi? Onların tuzaklarını boşa çıkarmadı mı? Üzerlerine sürü sürü kuşlar gönderdi. Onlara pişmiş çamurdan taşlar atıyorlardı. Sonunda onları yenmiş ekin yaprağı gibi yaptı."},
+{id:"kureys",kind:"sure",name:"Kureyş sûresi",where:"Zamm-ı sure olarak",
+ar:"لِإِيلَافِ قُرَيْشٍ ۝ إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ ۝ فَلْيَعْبُدُوا رَبَّ هٰذَا الْبَيْتِ ۝ اَلَّذِي أَطْعَمَهُمْ مِنْ جُوعٍ وَآمَنَهُمْ مِنْ خَوْفٍ",
+read:"Li îlâfi Kureyş. Îlâfihim rihleteş-şitâi ves-sayf. Felya'büdû rabbe hâzel-beyt. Ellezî et'amehüm min cû'in ve âmenehüm min havf.",
+meaning:"Kureyş'i alıştırdığı, onları kış ve yaz yolculuklarına alıştırdığı için, onlar da bu evin (Kâbe'nin) Rabbine kulluk etsinler. O ki onları açlıktan doyurdu ve korkudan emin kıldı."},
+{id:"maun",kind:"sure",name:"Mâûn sûresi",where:"Zamm-ı sure olarak",
+ar:"أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ ۝ فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ ۝ وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ ۝ فَوَيْلٌ لِلْمُصَلِّينَ ۝ الَّذِينَ هُمْ عَنْ صَلَاتِهِمْ سَاهُونَ ۝ الَّذِينَ هُمْ يُرَاءُونَ ۝ وَيَمْنَعُونَ الْمَاعُونَ",
+read:"Eraeytellezî yükezzibü bid-dîn. Fezâlikellezî yedu'ul-yetîm. Ve lâ yehuddu alâ ta'âmil-miskîn. Feveylün lil-musallîn. Ellezîne hum an salâtihim sâhûn. Ellezîne hum yurâûn. Ve yemneûnel-mâûn.",
+meaning:"Dini yalanlayanı gördün mü? İşte o, yetimi itip kakar. Yoksulu doyurmaya teşvik etmez. Yazıklar olsun o namaz kılanlara ki onlar namazlarını ciddiye almazlar. Onlar gösteriş yapanlardır. Ufacık bir yardıma bile engel olurlar.",note:"Mâûn sûresi, 7 âyettir."},
+{id:"kevser",kind:"sure",name:"Kevser sûresi",where:"Zamm-ı sure olarak",
+ar:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ۝ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+read:"İnnâ a'taynâkel-kevser. Fesalli li rabbike venhar. İnne şânieke hüvel-ebter.",
+meaning:"Şüphesiz biz sana Kevser'i verdik. Öyleyse Rabbin için namaz kıl ve kurban kes. Asıl soyu kesik olan, sana kin besleyendir."},
+{id:"kafirun",kind:"sure",name:"Kâfirûn sûresi",where:"Zamm-ı sure olarak",
+ar:"قُلْ يَا أَيُّهَا الْكَافِرُونَ ۝ لَا أَعْبُدُ مَا تَعْبُدُونَ ۝ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ وَلَا أَنَا عَابِدٌ مَا عَبَدْتُمْ ۝ وَلَا أَنْتُمْ عَابِدُونَ مَا أَعْبُدُ ۝ لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+read:"Kul yâ eyyühel-kâfirûn. Lâ a'büdü mâ ta'büdûn. Ve lâ entüm âbidûne mâ a'büd. Ve lâ ene âbidüm mâ abedtüm. Ve lâ entüm âbidûne mâ a'büd. Leküm dînüküm veliye dîn.",
+meaning:"De ki: Ey kâfirler! Ben sizin kulluk ettiklerinize kulluk etmem. Siz de benim kulluk ettiğime kulluk edecek değilsiniz. Ben sizin kulluk ettiklerinize kulluk edecek değilim. Siz de benim kulluk ettiğime kulluk edecek değilsiniz. Sizin dininiz size, benim dinim de banadır.",note:"Kâfirûn sûresi, 6 âyettir."},
+{id:"nasr",kind:"sure",name:"Nasr sûresi",where:"Zamm-ı sure olarak",
+ar:"إِذَا جَاءَ نَصْرُ اللّٰهِ وَالْفَتْحُ ۝ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللّٰهِ أَفْوَاجًا ۝ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا",
+read:"İzâ câe nasrullâhi vel-feth. Ve raeyten-nâse yedhulûne fî dînillâhi efvâcâ. Fesebbih bi hamdi rabbike vestağfirh, innehû kâne tevvâbâ.",
+meaning:"Allah'ın yardımı ve fetih geldiğinde, insanların bölük bölük Allah'ın dinine girdiğini gördüğünde, Rabbini hamd ile tesbih et ve O'ndan bağışlanma dile. Çünkü O, tövbeleri çok kabul edendir."},
+{id:"tebbet",kind:"sure",name:"Tebbet sûresi",where:"Zamm-ı sure olarak",
+ar:"تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ ۝ مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ ۝ سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ ۝ وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ ۝ فِي جِيدِهَا حَبْلٌ مِنْ مَسَدٍ",
+read:"Tebbet yedâ ebî lehebin ve tebb. Mâ ağnâ anhu mâlühû ve mâ keseb. Seyaslâ nâran zâte leheb. Vemraetühû hammâletel-hatab. Fî cîdihâ hablüm min mesed.",
+meaning:"Ebû Leheb'in elleri kurusun. Zaten kurudu. Ona malı ve kazandıkları fayda vermedi. O, alevli bir ateşe girecektir. Odun taşıyıcı olarak karısı da (ateşe girecektir). Boynunda bükülmüş hurma liflerinden bir ip vardır.",note:"Tebbet (Mesed) sûresi, 5 âyettir."},
+{id:"ihlas",kind:"sure",name:"İhlâs sûresi",where:"Zamm-ı sure olarak",
+ar:"قُلْ هُوَ اللّٰهُ أَحَدٌ ۝ اَللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+read:"Kul hüvallâhü ehad. Allâhüs-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.",
+meaning:"De ki: O Allah birdir. Allah Samed'dir; her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir. O doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir."},
+{id:"felak",kind:"sure",name:"Felak sûresi",where:"Zamm-ı sure olarak",
+ar:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+read:"Kul eûzü bi rabbil-felak. Min şerri mâ halak. Ve min şerri ğâsikın izâ vekab. Ve min şerrin-neffâsâti fil-ukad. Ve min şerri hâsidin izâ hased.",
+meaning:"De ki: Yarattığı şeylerin şerrinden, karanlığı çöktüğü zaman gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiği zaman hasetçinin şerrinden, sabahın Rabbine sığınırım."},
+{id:"nas",kind:"sure",name:"Nâs sûresi",where:"Zamm-ı sure olarak",
+ar:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ اَلَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ",
+read:"Kul eûzü bi rabbin-nâs. Melikin-nâs. İlâhin-nâs. Min şerril-vesvâsil-hannâs. Ellezî yüvesvisü fî sudûrin-nâs. Minel-cinneti ven-nâs.",
+meaning:"De ki: İnsanların Rabbine, insanların Melik'ine, insanların İlah'ına sığınırım; insanların göğüslerine vesvese veren, cinlerden ve insanlardan olan sinsi vesvesecinin şerrinden."}
+];
+
+// Sure ayetleri: her ayetin Arapçası, Türkçe okunuşu ve mevcut mealin ayetlere ayrılmış hâli.
+const surahVerseData = {
+  "fatiha": {
+    "read": [
+      "Bismillâhir-rahmânir-rahîm.",
+      "Elhamdü lillâhi rabbil-âlemîn.",
+      "Errahmânir-rahîm.",
+      "Mâliki yevmid-dîn.",
+      "İyyâke na'büdü ve iyyâke neste'în.",
+      "İhdinas-sırâtal-müstakîm.",
+      "Sırâtallezîne en'amte aleyhim ğayril-mağdûbi aleyhim ve led-dâllîn."
+    ],
+    "meaning": [
+      "Rahmân ve Rahîm olan Allah'ın adıyla.",
+      "Hamd, âlemlerin Rabbi Allah'a mahsustur.",
+      "O, Rahmân'dır, Rahîm'dir.",
+      "Din gününün sahibidir.",
+      "Yalnız sana kulluk eder, yalnız senden yardım dileriz.",
+      "Bizi dosdoğru yola ilet.",
+      "Kendilerine nimet verdiklerinin yoluna; gazaba uğrayanların ve sapkınların yoluna değil."
+    ]
+  },
+  "fil": {
+    "read": [
+      "Elem tera keyfe feale rabbüke bi ashâbil-fîl.",
+      "Elem yec'al keydehüm fî tadlîl.",
+      "Ve ersele aleyhim tayran ebâbîl.",
+      "Termîhim bi hıcâratin min siccîl.",
+      "Fecealehüm keasfin me'kûl."
+    ],
+    "meaning": [
+      "Rabbinin fil sahiplerine ne yaptığını görmedin mi?",
+      "Onların tuzaklarını boşa çıkarmadı mı?",
+      "Üzerlerine sürü sürü kuşlar gönderdi.",
+      "O kuşlar, onlara pişmiş çamurdan taşlar atıyordu.",
+      "Sonunda onları yenmiş ekin yaprağı gibi yaptı."
+    ]
+  },
+  "kureys": {
+    "read": [
+      "Li îlâfi Kureyş.",
+      "Îlâfihim rihleteş-şitâi ves-sayf.",
+      "Felya'büdû rabbe hâzel-beyt.",
+      "Ellezî et'amehüm min cû'in ve âmenehüm min havf."
+    ],
+    "meaning": [
+      "Kureyş'e kolaylaştırıldığı için,",
+      "Kış ve yaz yolculukları onlara kolaylaştırıldığı için,",
+      "Onlar bu evin (Kâbe'nin) Rabbine kulluk etsinler.",
+      "O Rab ki onları açlıktan doyurdu ve korkudan emin kıldı."
+    ]
+  },
+  "asr": {
+    "read": [
+      "Vel-asr.",
+      "İnnel-insâne lefî husr.",
+      "İllellezîne âmenû ve amilüs-sâlihâti ve tevâsav bil-hakkı ve tevâsav bis-sabr."
+    ],
+    "meaning": [
+      "Asra yemin olsun ki,",
+      "İnsan gerçekten ziyandadır.",
+      "Ancak iman edip salih ameller işleyenler, birbirlerine hakkı tavsiye edenler ve birbirlerine sabrı tavsiye edenler bunun dışındadır."
+    ]
+  },
+  "kevser": {
+    "read": [
+      "İnnâ a'taynâkel-kevser.",
+      "Fesalli li rabbike venhar.",
+      "İnne şânieke hüvel-ebter."
+    ],
+    "meaning": [
+      "Şüphesiz biz sana Kevser'i verdik.",
+      "Öyleyse Rabbin için namaz kıl ve kurban kes.",
+      "Asıl soyu kesik olan, sana kin besleyendir."
+    ]
+  },
+  "nasr": {
+    "read": [
+      "İzâ câe nasrullâhi vel-feth.",
+      "Ve raeyten-nâse yedhulûne fî dînillâhi efvâcâ.",
+      "Fesebbih bi hamdi rabbike vestağfirh, innehû kâne tevvâbâ."
+    ],
+    "meaning": [
+      "Allah'ın yardımı ve fetih geldiğinde,",
+      "İnsanların bölük bölük Allah'ın dinine girdiğini gördüğünde,",
+      "Rabbini hamd ile tesbih et ve O'ndan bağışlanma dile. Çünkü O, tövbeleri çok kabul edendir."
+    ]
+  },
+  "ihlas": {
+    "read": [
+      "Kul hüvallâhü ehad.",
+      "Allâhüs-samed.",
+      "Lem yelid ve lem yûled.",
+      "Ve lem yekün lehû küfüven ehad."
+    ],
+    "meaning": [
+      "De ki: O Allah birdir.",
+      "Allah Samed'dir; her şey O'na muhtaçtır, O hiçbir şeye muhtaç değildir.",
+      "O doğurmamış ve doğurulmamıştır.",
+      "Hiçbir şey O'na denk değildir."
+    ]
+  },
+  "felak": {
+    "read": [
+      "Kul eûzü bi rabbil-felak.",
+      "Min şerri mâ halak.",
+      "Ve min şerri ğâsikın izâ vekab.",
+      "Ve min şerrin-neffâsâti fil-ukad.",
+      "Ve min şerri hâsidin izâ hased."
+    ],
+    "meaning": [
+      "De ki: Sabahın Rabbine sığınırım.",
+      "Yarattığı şeylerin şerrinden,",
+      "Karanlığı çöktüğü zaman gecenin şerrinden,",
+      "Düğümlere üfleyenlerin şerrinden,",
+      "Haset ettiği zaman hasetçinin şerrinden."
+    ]
+  },
+  "nas": {
+    "read": [
+      "Kul eûzü bi rabbin-nâs.",
+      "Melikin-nâs.",
+      "İlâhin-nâs.",
+      "Min şerril-vesvâsil-hannâs.",
+      "Ellezî yüvesvisü fî sudûrin-nâs.",
+      "Minel-cinneti ven-nâs."
+    ],
+    "meaning": [
+      "De ki: İnsanların Rabbine sığınırım.",
+      "İnsanların Melik'ine,",
+      "İnsanların İlah'ına,",
+      "Sinsi vesvesecinin şerrinden,",
+      "O ki insanların göğüslerine vesvese verir,",
+      "Cinlerden ve insanlardan olan (vesvesecinin şerrinden)."
+    ]
+  },
+  "insirah": {
+    "read": [
+      "Elem neşrah leke sadrak.",
+      "Ve vada'nâ anke vizrak.",
+      "Ellezî enkada zahrak.",
+      "Ve refa'nâ leke zikrak.",
+      "Fe inne meal usri yusrâ.",
+      "İnne meal usri yusrâ.",
+      "Fe izâ ferağte fansab.",
+      "Ve ilâ rabbike ferğab."
+    ],
+    "meaning": [
+      "Biz senin göğsünü açıp genişletmedik mi?",
+      "Belini büken yükünü senden alıp atmadık mı?",
+      "O yük ki belini bükmüştü.",
+      "Senin şanını ve ününü yüceltmedik mi?",
+      "Şüphesiz güçlükle beraber bir kolaylık vardır.",
+      "Gerçekten, güçlükle beraber bir kolaylık daha vardır.",
+      "Öyleyse bir işi bitirince hemen başka bir işe koyul.",
+      "Yalnız Rabbine yönel."
+    ]
+  },
+  "kadir": {
+    "read": [
+      "İnnâ enzelnâhu fî leyletil-kadr.",
+      "Ve mâ edrâke mâ leyletül-kadr.",
+      "Leyletül-kadri hayrun min elfi şehr.",
+      "Tenezzelül-melâiketü verrûhu fîhâ bi izni rabbihim min külli emr.",
+      "Selâmün hiye hattâ matla'il-fecr."
+    ],
+    "meaning": [
+      "Şüphesiz, biz onu (Kur'an'ı) Kadir gecesinde indirdik.",
+      "Kadir gecesinin ne olduğunu sen ne bileceksin!",
+      "Kadir gecesi bin aydan daha hayırlıdır.",
+      "Melekler ve Ruh (Cebrail) o gecede, Rablerinin izniyle her türlü iş için iner de iner.",
+      "O gece, tan yerinin ağarmasına kadar bir esenliktir."
+    ]
+  },
+  "maun": {
+    "read": [
+      "Eraeytellezî yükezzibü bid-dîn.",
+      "Fezâlikellezî yedu'ul-yetîm.",
+      "Ve lâ yehuddu alâ ta'âmil-miskîn.",
+      "Feveylün lil-musallîn.",
+      "Ellezîne hum an salâtihim sâhûn.",
+      "Ellezîne hum yurâûn.",
+      "Ve yemneûnel-mâûn."
+    ],
+    "meaning": [
+      "Dini yalanlayanı gördün mü?",
+      "İşte o, yetimi itip kakar.",
+      "Yoksulu doyurmaya teşvik etmez.",
+      "Yazıklar olsun o namaz kılanlara ki,",
+      "Onlar namazlarını ciddiye almazlar.",
+      "Onlar gösteriş yapanlardır.",
+      "Ufacık bir yardıma bile engel olurlar."
+    ]
+  },
+  "kafirun": {
+    "read": [
+      "Kul yâ eyyühel-kâfirûn.",
+      "Lâ a'büdü mâ ta'büdûn.",
+      "Ve lâ entüm âbidûne mâ a'büd.",
+      "Ve lâ ene âbidüm mâ abedtüm.",
+      "Ve lâ entüm âbidûne mâ a'büd.",
+      "Leküm dînüküm veliye dîn."
+    ],
+    "meaning": [
+      "De ki: Ey kâfirler!",
+      "Ben sizin kulluk ettiklerinize kulluk etmem.",
+      "Siz de benim kulluk ettiğime kulluk edecek değilsiniz.",
+      "Ben sizin kulluk ettiklerinize kulluk edecek değilim.",
+      "Siz de benim kulluk ettiğime kulluk edecek değilsiniz.",
+      "Sizin dininiz size, benim dinim de banadır."
+    ]
+  },
+  "tebbet": {
+    "read": [
+      "Tebbet yedâ ebî lehebin ve tebb.",
+      "Mâ ağnâ anhu mâlühû ve mâ keseb.",
+      "Seyaslâ nâran zâte leheb.",
+      "Vemraetühû hammâletel-hatab.",
+      "Fî cîdihâ hablüm min mesed."
+    ],
+    "meaning": [
+      "Ebû Leheb'in elleri kurusun. Zaten kurudu.",
+      "Ona malı ve kazandıkları fayda vermedi.",
+      "O, alevli bir ateşe girecektir.",
+      "Odun taşıyıcı olarak karısı da (ateşe girecektir).",
+      "Boynunda bükülmüş hurma liflerinden bir ip vardır."
+    ]
+  }
+};
+
+const home=document.getElementById('home'),detail=document.getElementById('detail'),tiles=document.getElementById('tiles');
+const kindLabel={dua:'Dua',sure:'Sure',hareket:'Hareket'};
+function card(x){return `<button class="tile" data-id="${x.id}"><div class="tag">${kindLabel[x.kind]}</div><h3>${x.name}</h3><div class="small">${x.where||''}</div><div class="ar" lang="ar">${x.ar}</div></button>`}
+function render(filter='all',q=''){const list=items.filter(x=>(filter==='all'||x.kind===filter)&&(x.name+' '+(x.where||'')).toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr')));tiles.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Aramana uygun sonuç bulunamadı.</div>';bindCards()}
+function bindCards(){tiles.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.id))}
+function show(id){const x=items.find(i=>i&&i.id===id);if(!x)return;home.classList.add('hide');detail.classList.add('show');
+const verseData=x.kind==='sure'?surahVerseData[x.id]:null;
+const arabicVerses=x.kind==='sure'?x.ar.split('۝').map(v=>v.trim()).filter(Boolean):[];
+const hasVerseData=!!verseData&&arabicVerses.length===verseData.read.length&&arabicVerses.length===verseData.meaning.length;
+const surahAudioPanel=hasVerseData?`<div class="audio-study"><h3>🎧 Kıraat dinleme ve çalışma</h3><p class="small">Ayetleri Arapça tilavet kaydından dinle. Öğrenmek için ayeti tek tek açabilir veya tekrar sayısını seçerek sureyi baştan sona takip edebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim (öğretici)</option><option value="Husary_128kbps">Mahmud Halil el-Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Muhammed Sıddık el-Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Muhammed Sıddık el-Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî · Murattal</option></select></label><label>Her ayeti tekrar et<select id="repeatSelect"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3" selected>3 kez</option><option value="5">5 kez</option><option value="10">10 kez</option></select></label><button type="button" id="playSurah">▶ Sureyi dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><audio id="qiraatPlayer" controls preload="none"></audio><p class="audio-credit">Ses kayıtları EveryAyah üzerinden aktarılır. Husarî Muallim kaydı özellikle takip ve tekrar ederek öğrenmeye uygundur. <a href="https://everyayah.com/recitations_ayat.html" target="_blank" rel="noopener">Kayıt arşivi ve okuyucu listesi</a>.</p></div>`:'';
+const recitationContent=hasVerseData?`${surahAudioPanel}<div class="verse-list">${arabicVerses.map((ar,i)=>`<section class="verse-item"><div class="verse-number">${i+1}. Ayet</div><div class="verse-arabic" lang="ar" dir="rtl">${ar}</div><p class="verse-reading"><b>Türkçe okunuş:</b><br>${verseData.read[i]}</p><div class="verse-meaning"><div class="label">Türkçe meali</div>${verseData.meaning[i]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button></section>`).join('')}</div>`:`<div class="label">1 · Arapçası</div><div class="arabic" lang="ar">${x.ar}</div><div class="label">2 · Türkçe okunuşu</div><p>${x.read}</p><div class="label">3 · Türkçe meali</div><div class="translation">${x.meaning}</div>`;
+document.getElementById('detailContent').innerHTML=`<div class="tag">${x.where||''}</div><h2>${x.name}</h2><article class="recitation">${recitationContent}${x.note?`<p class="small">${x.note}</p>`:''}${hasVerseData?'':`<div class="controls"><button data-act="ar">🔊 Arapçasını dinle</button><button class="secondary" data-act="speak">Türkçe okunuşu seslendir</button><button class="secondary" data-act="copy">Okunuşu kopyala</button></div>${quranRef[x.id]?`<div class="audio-study"><h3>🎧 Kur'an kıraatiyle dinle</h3><p class="small">Bu dua Kur'an âyetidir; gerçek kıraat kaydını dinleyebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim</option><option value="Husary_128kbps">Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî</option></select></label><button type="button" id="refPlay">▶ Dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><audio id="qiraatPlayer" controls preload="none"></audio></div>`:''}<p class="small">“Arapçasını dinle” cihazının Arapça sesli okuma özelliğini kullanır; bir kârînin kaydı değil, bilgisayar sesidir ve telaffuzu kusurlu olabilir. Doğru okuyuş için bir hocadan dinlemeni öneririm.</p>`}</article>`;
+if(hasVerseData){const surahNo=surahNumbers[x.id];document.getElementById('playSurah').onclick=()=>playSurahAudio(surahNo,arabicVerses.length);document.getElementById('stopAudio').onclick=stopQiraat;document.querySelectorAll('[data-audio-ayah]').forEach(b=>b.onclick=()=>playSingleAyah(surahNo,Number(b.dataset.audioAyah)));}else{document.querySelector('[data-act="ar"]').onclick=()=>speakArabic(x.ar);document.querySelector('[data-act="speak"]').onclick=()=>speakText(x.read);document.querySelector('[data-act="copy"]').onclick=()=>copyText(x.read);const ref=quranRef[x.id];if(ref){document.getElementById('refPlay').onclick=()=>playSingleAyah(ref[0],ref[1]);document.getElementById('stopAudio').onclick=stopQiraat}}window.scrollTo(0,0)}
+const quranRef={rabbena:[2,201],rabbena2:[14,41]};
+function speakArabic(text){if(!('speechSynthesis' in window)){toast('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();const clean=text.replace(/۝/g,' ');const go=()=>{const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));if(!v){toast('Cihazında Arapça ses bulunamadı. Ayarlar > Erişilebilirlik > Seslendirme bölümünden Arapça ses indirebilirsin.');return}const u=new SpeechSynthesisUtterance(clean);u.lang=v.lang;u.voice=v;u.rate=.7;speechSynthesis.speak(u)};if(speechSynthesis.getVoices().length)go();else{speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()};setTimeout(()=>{if(!speechSynthesis.getVoices().length)toast('Cihazında Arapça ses bulunamadı.')},1500)}}
+const surahNumbers={fatiha:1,insirah:94,kadir:97,asr:103,fil:105,kureys:106,maun:107,kevser:108,kafirun:109,nasr:110,tebbet:111,ihlas:112,felak:113,nas:114};
+let qiraatSequence=null;
+function selectedReciter(){return document.getElementById('reciterSelect')?.value||'Husary_Muallim_128kbps'}
+const surahStartGlobal={1:1,2:8,14:1751,94:6091,97:6126,103:6177,105:6189,106:6194,107:6198,108:6205,109:6208,110:6214,111:6217,112:6222,113:6226,114:6231};
+const mirrorEdition={Husary_Muallim_128kbps:'ar.husary',Husary_128kbps:'ar.husary',Minshawy_Teacher_128kbps:'ar.minshawi',Minshawy_Murattal_128kbps:'ar.minshawi',Alafasy_128kbps:'ar.alafasy'};
+function qiraatSources(surah,ayah,folder){
+  const file=String(surah).padStart(3,'0')+String(ayah).padStart(3,'0')+'.mp3';
+  const list=['https://everyayah.com/data/'+folder+'/'+file];
+  const g=(surahStartGlobal[surah]||0)+ayah-1;
+  const ed=mirrorEdition[folder]||'ar.alafasy';
+  if(surahStartGlobal[surah])list.push('https://cdn.islamic.network/quran/audio/128/'+ed+'/'+g+'.mp3');
+  if(folder!=='Alafasy_128kbps')list.push('https://everyayah.com/data/Alafasy_128kbps/'+file);
+  return list;
+}
+let playToken=0;
+function startQiraatFile(audio,surah,ayah,folder,onFinalError){
+  const token=++playToken;
+  const sources=qiraatSources(surah,ayah,folder);
+  let i=0;
+  const cleanup=()=>audio.removeEventListener('error',onErr);
+  const next=()=>{
+    if(token!==playToken)return;
+    if(i>=sources.length){cleanup();onFinalError();return}
+    audio.src=sources[i++];
+    audio.load();
+    const p=audio.play();
+    if(p&&p.catch)p.catch(e=>{
+      if(token!==playToken)return;
+      if(e&&e.name==='NotAllowedError'){cleanup();toast('Tarayıcı sesi engelledi. Lütfen oynat tuşuna tekrar dokun.')}
+    });
+  };
+  function onErr(){if(token===playToken)next()}
+  audio.addEventListener('error',onErr);
+  next();
+}
+function playSingleAyah(surah,ayah){const audio=document.getElementById('qiraatPlayer');if(!audio)return;qiraatSequence=null;audio.onended=null;startQiraatFile(audio,surah,ayah,selectedReciter(),()=>toast('Ses kaydı alınamadı. İnternet bağlantını kontrol et veya başka bir okuyucu seç.'));}
+function playSurahAudio(surah,total){const audio=document.getElementById('qiraatPlayer');if(!audio)return;qiraatSequence={surah,total,ayah:1,repeat:0,repeatTotal:Number(document.getElementById('repeatSelect').value),folder:selectedReciter()};playSequenceAyah()}
+function playSequenceAyah(){if(!qiraatSequence)return;const audio=document.getElementById('qiraatPlayer');const q=qiraatSequence;audio.onended=()=>{if(qiraatSequence!==q)return;if(q.repeat+1<q.repeatTotal){q.repeat++;playSequenceAyah()}else if(q.ayah<q.total){q.ayah++;q.repeat=0;playSequenceAyah()}else{qiraatSequence=null;toast('Sure tamamlandı. Allah kabul etsin.')}};startQiraatFile(audio,q.surah,q.ayah,q.folder,()=>{qiraatSequence=null;toast('Bu ayetin kaydı alınamadı. Başka bir okuyucu seçmeyi dene.');});}
+function stopQiraat(){playToken++;qiraatSequence=null;const audio=document.getElementById('qiraatPlayer');if(audio){audio.pause();audio.currentTime=0}}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+function speakText(text){if(!('speechSynthesis' in window)){toast('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('tr'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function copyText(text){const done=()=>toast('Okunuş kopyalandı');if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done))}else fallbackCopy(text,done)}
+function fallbackCopy(text,done){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Kopyalanamadı')}a.remove()}
+document.getElementById('back').onclick=()=>{stopQiraat();if('speechSynthesis' in window)speechSynthesis.cancel();detail.classList.remove('show');home.classList.remove('hide');window.scrollTo(0,0)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{stopQiraat();document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n===b));home.classList.remove('hide');detail.classList.remove('show');const tab=b.dataset.tab;if(tab==='home'){document.querySelector('[data-filter="all"]').click();document.getElementById('search').focus()}else if(tab==='sureler'){document.querySelector('[data-filter="sure"]').click()}else if(tab==='baslangic'){document.querySelector('[data-filter="dua"]').click()}else if(tab==='ruku'){document.querySelector('[data-filter="hareket"]').click()}else if(tab==='oturus'){render('all','');tiles.innerHTML=items.filter(x=>['tahiyyat','salli','barik','rabbena','rabbena2','selam'].includes(x.id)).map(card).join('');bindCards()}else if(tab==='kilinis'){showGuide()}else if(tab==='husu'){showHusu()};});
+document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter button').forEach(n=>n.classList.toggle('active',n===b));render(b.dataset.filter,document.getElementById('search').value)});
+document.getElementById('search').oninput=e=>render(document.querySelector('.filter button.active').dataset.filter,e.target.value);
+function showGuide(){home.classList.add('hide');detail.classList.add('show');document.getElementById('detailContent').innerHTML=`<div class="tag">Hanefî mezhebine göre</div><h2>Namazın kılınışı</h2>
+<div class="intro">Aşağıda iki rekâtlı bir namazın kılınışı adım adım anlatılmıştır. Namazdan önce abdest alınır, vakit girmiş ve kıbleye yönelinmiş olmalıdır. Her adımdaki okumaların Arapçasına ve mealine ana sayfadaki kartlardan ulaşabilirsin.</div>
+<div class="movement movement-layout">${pose('standing')}<div><h3>1. Niyet ve iftitah tekbiri</h3><p>Kıbleye dönülür, hangi namazın kılınacağına kalben niyet edilir. Eller kaldırılarak “Allâhü ekber” denir.</p><ul class="steps"><li>Erkekler başparmaklarını kulak yumuşaklarına değdirir.</li><li>Kadınlar ellerini omuz hizasına kaldırır.</li></ul></div></div>
+<div class="movement movement-layout">${pose('stand')}<div><h3>2. Kıyam</h3><p>Erkekler ellerini göbek altında, kadınlar göğüs üzerinde bağlar; sağ el sol elin üzerindedir. Bakışlar secde yerindedir.</p><ol class="steps"><li>Sübhaneke (yalnız ilk rekâtta)</li><li>Eûzü – Besmele</li><li>Fâtiha, ardından gizlice “Âmîn”</li><li>Zamm-ı sure: kısa bir sure veya en az üç kısa âyet</li></ol></div></div>
+<div class="movement movement-layout">${pose('bow')}<div><h3>3. Rükû ve kavme</h3><p>“Allâhü ekber” denilerek eğilinir; sırt ve baş düz bir hizaya gelir, eller dizleri kavrar. En az üç defa “Sübhâne rabbiye'l-azîm” denir.</p><p>“Semiallâhü limen hamideh” diyerek doğrulunur, tam doğrulunca “Rabbenâ lekel-hamd” denir ve bir an durulur.</p></div></div>
+<div class="movement movement-layout">${pose('prostrate')}<div><h3>4. Secde</h3><p>“Allâhü ekber” denilerek önce dizler, sonra eller, sonra burun ve alın yere konur. En az üç defa “Sübhâne rabbiye'l-a'lâ” denir.</p><p>Tekbirle oturulup bir tesbih miktarı durulur (celse), sonra ikinci secdeye gidilir. İkinci secdeden sonra tekbirle ikinci rekâta kalkılır ve kıyam tekrarlanır (Sübhaneke okunmaz).</p></div></div>
+<div class="movement movement-layout">${pose('sit')}<div><h3>5. Oturuş (ka'de)</h3><p>İkinci rekâtın secdelerinden sonra oturulur. Erkekler sol ayağını yere yayıp üzerine oturur, sağ ayağını dikip parmaklarını kıbleye çevirir; kadınlar ayaklarını sağ tarafa çıkararak oturur. Eller dizlerin üzerindedir.</p><ol class="steps"><li>Ettehiyyâtü</li><li>Allâhümme salli – Allâhümme bârik</li><li>Rabbenâ âtinâ – Rabbenâğfir lî</li></ol></div></div>
+<div class="movement"><h3>6. Selam</h3><p>Baş önce sağa, sonra sola çevrilerek “Esselâmü aleyküm ve rahmetullâh” denir.</p></div>
+<p class="small">Not: Üç ve dört rekâtlı namazlarda ilk oturuşta Ettehiyyâtü okunup kalkılır; son oturuşta Ettehiyyâtü, Salli-Bârik ve dua okunur. Sünnet, farz ve vitir namazlarının ayrıntılı rekât düzeni için bir ilmihalden yararlan.</p>`;window.scrollTo(0,0)}
+function pose(type){let shapes={standing:'<circle cx="90" cy="35" r="12"/><path d="M90 48 L90 112 M90 62 L60 95 M90 62 L120 95 M90 112 L70 165 M90 112 L110 165"/>',bow:'<circle cx="122" cy="65" r="12"/><path d="M110 75 L70 95 L45 75 M78 90 L45 105 M75 95 L58 150 M75 95 L95 145"/>',stand:'<circle cx="90" cy="35" r="12"/><path d="M90 48 L90 112 M90 62 L60 95 M90 62 L120 95 M90 112 L70 165 M90 112 L110 165"/>',prostrate:'<circle cx="48" cy="118" r="11"/><path d="M60 125 L125 135 L145 150 M95 130 L75 160 M125 135 L115 165 M145 150 L165 150"/>',sit:'<circle cx="85" cy="55" r="11"/><path d="M85 67 L85 112 L50 130 L120 130 L145 150 M85 90 L60 115 M85 90 L110 115 M50 130 L35 145"/>',};return `<svg class="pose" viewBox="0 0 190 190" role="img" aria-label="Namaz duruşu şeması"><g fill="none" stroke="#24594c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">${shapes[type]}</g><text x="95" y="184" text-anchor="middle">Şematik gösterim</text></svg>`}
+const husuStations=[
+{n:"Hazırlık",t:"Namazdan önce: Abdest ve kıbleye yöneliş",ok:"Abdest alınır, vakit ve kıble gözetilir.",dus:"Kul, âlemlerin Rabbinin huzuruna çıkmaya hazırlanır. Dünya meşgalelerini bitirip zihni boşaltmak, acıkmış veya def-i hacet sıkışıklığı içinde namaza durmamak huşûnun ön şartıdır.",dua:"Hacetini namazdan önce kalbinde belirlemek, namaz içinde dağılmamaya yardım eder.",hn:"Hanefî fıkıh kitapları, def-i hacete sıkışmış olarak veya yemek hazırken iştahla namaza durmayı, kalbi meşgul ettiği için mekruh sayar.",src:"Merâki'l-Felâh; İbn Âbidîn, Reddü'l-Muhtâr (Mekrûhâtü's-salât)"},
+{n:"1",t:"Niyet ve İftitah tekbiri",ok:"“Allâhü ekber”",dus:"Hangi namazı kıldığını kalben bilmek niyettir. Eller kulak hizasına kaldırılırken dünyanın arkaya atıldığı, Allah'ın her şeyden büyük olduğu düşünülür. “Allâhü ekber” derken kalpte O'ndan daha büyük bir şeyin kalmaması hedeflenir.",dua:"Burada dua yoktur; kul huzura girmektedir.",hn:"Hanefîlere göre niyetin yeri kalptir. Kalbin toplanmasına yardım ettiği için niyeti dil ile de söylemek güzel görülmüştür. En faziletlisi niyetin tekbirle birlikte bulunmasıdır.",src:"Kudûrî, el-Muhtasar; Merğînânî, el-Hidâye; Reddü'l-Muhtâr"},
+{n:"2",t:"Kıyam: Sübhaneke",ok:"Sübhânekellâhümme…",dus:"Allah'ı her türlü eksiklikten tenzih edip O'na hamd etmek. Bu bir sena, yani övgüdür; kul, isteğe başlamadan önce Rabbini över.",dua:"İstek yoktur, övgü vardır. Duanın edebi, istekten önce Allah'ı övmektir.",hn:"Hanefîlerde iftitah duası olarak Sübhaneke okunur. Gözler secde yerine bakar; Hanefî âdâbına göre kıyamda bakışın yeri secde yeridir.",src:"el-Hidâye; Nûru'l-Îzâh / Merâki'l-Felâh (Âdâbü's-salât)"},
+{n:"3",t:"Kıyam: Fâtiha",ok:"Elhamdü lillâhi rabbil âlemîn…",dus:"Hadis-i kudsîde Allah, Fâtiha'yı kulu ile kendisi arasında ikiye böldüğünü bildirir: Kul “Elhamdü lillâh” deyince Allah “Kulum bana hamd etti” buyurur… “İyyâke na'büdü ve iyyâke neste'în” O'nunla kul arasındadır; “İhdinas-sırâtal müstakîm” ve sonrası kulundur, istediği verilecektir. Her âyette bu karşılıklı konuşma düşünülebilir.",dua:"“İhdinâ” ile başlayan kısım namazdaki ilk ve en temel duadır: Doğru yola hidayet istenir. Bütün hacetlerin özü burada istenir.",hn:"Hanefîlerde Fâtiha'dan sonra “Âmîn” gizlice söylenir. Cemaatle kılarken muktedî Fâtiha okumaz; imamı susarak dinler ve anlamını düşünür.",src:"Müslim, Salât 38; el-Hidâye; Bedâiu's-Sanâi'"},
+{n:"4",t:"Kıyam: Zamm-ı sure",ok:"Fâtiha'dan sonra bir sure veya âyetler",dus:"Okunan veya dinlenen âyetlerin anlamına yönelmek. Huşûnun özü, söylenen sözün kalpte karşılık bulmasıdır.",dua:"Nafile namazı yalnız kılan kişi, rahmet âyetinde rahmet isteyebilir, azap âyetinde Allah'a sığınabilir. Farz namazda ve imamın arkasında bu yapılmaz.",hn:"Hanefî kaynaklar, Peygamberimizin gece namazlarında bunu yaptığına dair rivayetleri nafile namazlara hamleder.",src:"el-Hidâye; Reddü'l-Muhtâr"},
+{n:"5",t:"Rükû",ok:"Sübhâne rabbiye'l-azîm (en az 3 defa)",dus:"Azamet sahibi Rabbin önünde boyun eğmek. Bel bükülürken kulun kendi küçüklüğü, Allah'ın büyüklüğü düşünülür. Bakışlar ayak üstlerine yöneltilir.",dua:"Rükû tazim yeridir, istek yeri değildir. Hadiste “Rükûda Rabbinizi yüceltin” buyurulmuştur.",hn:"Hanefîlerde farz namazlarda rükûda tesbihten fazlası okunmaz. Nafilelerde hadislerde geçen zikirler eklenebilir.",src:"Müslim, Salât 207; Merâki'l-Felâh; Reddü'l-Muhtâr"},
+{n:"6",t:"Kavme: Rükûdan doğrulma",ok:"Semiallâhü limen hamideh · Rabbenâ lekel-hamd",dus:"“Allah kendisine hamd edeni işitir” sözü bir müjdedir: Kul, Rabbinin kendisini işittiğini bilerek hamd eder.",dua:"Hamd ve şükür yeridir. Nafilelerde hamdi uzatan rivayetteki zikirler okunabilir.",hn:"Kavmede tam doğrulup bir an durmak (ta'dîl-i erkân) Hanefîlerde vâciptir. Acele edilmemelidir.",src:"el-Hidâye; Bedâiu's-Sanâi'"},
+{n:"7",t:"Secde",ok:"Sübhâne rabbiye'l-a'lâ (en az 3 defa)",dus:"Kulun en aşağı yerine, alnını toprağa koyduğu ve Rabbine en yakın olduğu an. Hadiste “Kulun Rabbine en yakın olduğu an secde hâlidir; secdede duayı çoğaltın” buyurulmuştur. Burada acizlik, teslimiyet ve yakınlık düşünülür. Bakışlar burnun ucuna yöneltilir.",dua:"<b>Nafile namazlarda</b> hacetleri sunmanın en kıymetli yerlerinden biridir: Tesbihlerden sonra Kur'an'da ve hadiste geçen Arapça dualarla istenir.<br><b>Farz namazlarda</b> Hanefîlere göre tesbih ile yetinilir; hacet son oturuşa veya selamdan sonraya bırakılır.",hn:"Hanefî âlimler “secdede duayı çoğaltın” hadisini, farzlarda cemaate ağırlık vermemek ve sünnete uymak için nafile namazlara hamletmiştir. Namaz içindeki dua Arapça ve me'sûr (âyet veya hadiste geçen) olmalıdır.",src:"Müslim, Salât 215; Merâki'l-Felâh; Reddü'l-Muhtâr",h:1},
+{n:"8",t:"Celse: İki secde arası",ok:"“Allâhü ekber” ile oturulur; bir tesbih miktarı durulur",dus:"İki secde arasında, kulun tekrar huzura kapanmadan önce sükûnetle beklemesi.",dua:"Nafilelerde rivayet edilen şu dua okunabilir: <span class=\"ar-inline\" lang=\"ar\">اللّٰهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي</span>“Allâhümmağfir lî verhamnî vehdinî ve âfinî verzuknî.” <i>Allah'ım! Beni bağışla, bana merhamet et, beni doğru yola ilet, bana afiyet ver ve beni rızıklandır.</i>",hn:"Farz namazlarda Hanefîlere göre celsede bir şey okunmaz; ancak tam oturup bir an durmak vâciptir.",src:"Ebû Dâvûd, Salât 141; Tirmizî, Salât 211; Reddü'l-Muhtâr"},
+{n:"9",t:"Oturuş: Ettehiyyâtü",ok:"Ettehiyyâtü lillâhi…",dus:"Bütün ibadetlerin Allah'a ait olduğunu söylemek, Peygamberimize ve Allah'ın salih kullarına selam göndermek, tevhid ve risalete şahitlik etmek. Bakışlar kucağa yöneltilir.",dua:"Ettehiyyâtü bir dua değil, tahiyyet ve şehadettir. İlk oturuşta duaya geçilmez.",hn:"Hanefîlere göre farz namazların ilk oturuşunda yalnız Ettehiyyâtü okunur ve hemen kalkılır. Salavata başlanıp “Allâhümme salli alâ Muhammed” denecek kadar gecikilirse sehiv secdesi gerekir. Şehadette “lâ ilâhe” denirken sağ elin şehadet parmağı kaldırılır, “illallâh” denirken indirilir.",src:"el-Hidâye; Merâki'l-Felâh; Reddü'l-Muhtâr"},
+{n:"10",t:"Son oturuş: Salli-Bârik ve dualar",ok:"Allâhümme salli · Allâhümme bârik · Rabbenâ âtinâ · Rabbenâğfir lî",dus:"Peygamberimize salavat getirmek duanın kabulüne vesiledir. Hadiste, duaya Allah'a hamd ve Peygambere salavatla başlanması tavsiye edilmiştir.",dua:"<b>Farz namazda hacetleri sunmanın asıl yeri burasıdır.</b> Salavattan sonra, selamdan önce Kur'an'daki veya hadisteki dualara benzeyen Arapça dualarla istenir. Rabbenâ âtinâ, dünya ve ahiret iyiliğinin hepsini kapsar; Rabbenâğfir lî ise kişinin kendisi, anne babası ve müminler için bağışlanma dileğidir. Bu dualar okunurken kişi kendi hacetlerine niyet edebilir.",hn:"Hanefîlere göre bu oturuşta insan sözüne benzeyen, insanlardan da istenebilecek şeyler (ör. “Allah'ım bana şu kadar para ver”) namaz içinde dile getirilmez; bu tür dualar namazı bozar. Namaz içinde Arapçadan başka dille dua etmek de mekruh görülmüştür.",src:"Tirmizî, Daavât 64; el-Hidâye; Kudûrî; Reddü'l-Muhtâr",h:1},
+{n:"Vitir",t:"Vitir namazı: Kunut duaları",ok:"Üçüncü rekâtta, rükûdan önce: Allâhümme innâ neste'înüke… · Allâhümme iyyâke na'büdü…",dus:"Kunut, Allah'tan yardım, bağışlanma ve hidayet isteyen; O'na tevekkül ve şükrü dile getiren kapsamlı bir duadır. Anlamı bilinerek okunduğunda kalpten bir yakarışa dönüşür.",dua:"Vitirde Kunut, namaz içinde kıyam hâlinde yapılan özel dua yeridir. Kunutu bilmeyen “Rabbenâ âtinâ…” okuyabilir veya üç defa “Allâhümmağfir lî” diyebilir.",hn:"Hanefîlere göre vitir vâciptir; kunut ise vitrin üçüncü rekâtında, kıraatten sonra tekbir alınıp eller kaldırıldıktan sonra rükûdan önce okunur ve vâciptir.",src:"el-Hidâye; Kudûrî; Nûru'l-Îzâh",h:1},
+{n:"11",t:"Selam",ok:"Esselâmü aleyküm ve rahmetullâh (sağa, sonra sola)",dus:"Huzurdan selam ile çıkılır. Selam verirken kime selam verildiğine niyet edilir. Bakışlar omuz başlarına yöneltilir.",dua:"Selamla namaz biter, serbest dua kapısı açılır.",hn:"Hanefî kaynaklara göre imam selam verirken cemaate ve hafaza meleklerine; cemaat imama (imam hangi taraftaysa), diğer cemaate ve meleklere; yalnız kılan kişi ise yalnız meleklere niyet eder.",src:"el-Hidâye; Bedâiu's-Sanâi'; Merâki'l-Felâh"},
+{n:"12",t:"Namazdan sonra: Tesbihat ve dua",ok:"Allâhümme entesselâm… · Âyetü'l-Kürsî · 33'er tesbih, tahmid, tekbir",dus:"Namaz nimetine şükür, eksik kalan huşûdan dolayı istiğfar. Hadiste “Hangi dua daha çok kabul olunur?” sorusuna “Gecenin son kısmında ve farz namazların ardından yapılan dua” cevabı verilmiştir.",dua:"<b>Her türlü hacetin, istenen dilde ve kendi sözleriyle sunulabileceği yerdir.</b> Eller kaldırılarak, önce hamd ve salavat getirilip içtenlikle istenir; dua “Âmîn” ve Fâtiha ile tamamlanabilir.",hn:"Hanefîlere göre ardından sünnet kılınan farzlardan (öğle, akşam, yatsı) sonra “Allâhümme entesselâm…” miktarı oturulup sünnete kalkılır; tesbihat ve uzun dua sünnetten sonra yapılır.",src:"Tirmizî, Daavât 79; Müslim, Mesâcid 136; Reddü'l-Muhtâr",h:1}
+];
+function showHusu(){home.classList.add('hide');detail.classList.add('show');
+const st=husuStations.map(x=>`<article class="station${x.h?' hacet':''}"><span class="num">${x.n}</span>${x.h?' <span class="tag">Dua ve hacet yeri</span>':''}<h3>${x.t}</h3><dl><dt>Ne okunur / yapılır</dt><dd>${x.ok}</dd><dt>Kalben ne düşünülür</dt><dd>${x.dus}</dd><dt>Dua ve hacet</dt><dd>${x.dua}</dd></dl><div class="hanefi"><b>Hanefî notu:</b> ${x.hn}</div><div class="src">Kaynak: ${x.src}</div></article>`).join('');
+document.getElementById('detailContent').innerHTML=`<div class="tag">Hanefî kaynaklarına göre</div><h2>Namazda huşû, niyet ve dua yerleri</h2>
+<div class="intro">Namaz, Allah ile kul arasında bir buluşmadır. “Müminler gerçekten kurtuluşa ermiştir; onlar ki namazlarında huşû içindedirler.” (Mü'minûn, 1-2). Peygamberimiz ihsanı “Allah'ı görüyormuş gibi kulluk etmen; sen O'nu görmesen de O seni görüyor” diye tarif etmiştir (Buhârî, Îmân 37; Müslim, Îmân 1). Bu bölüm namazın her duruşunda kalbin neye yöneleceğini ve hacetlerin nerede, nasıl sunulacağını Hanefî fıkıh kaynaklarından derleyerek adım adım anlatır.</div>
+<h2>Haceti nerede sunmalı? Kısa özet</h2>
+<div class="tablewrap"><table class="summary"><thead><tr><th>Yer</th><th>Farz namazda</th><th>Nafile namazda</th></tr></thead><tbody>
+<tr><td>Fâtiha (İhdinâ…)</td><td>Hidayet duası. Her namazda vardır.</td><td>Aynı</td></tr>
+<tr><td>Rükû ve kavme</td><td>Yalnız tesbih ve hamd</td><td>Hadiste geçen zikirler eklenebilir</td></tr>
+<tr><td>Secde</td><td>Yalnız tesbih</td><td><b>Hacet için en kıymetli yerlerden biri</b> (Arapça, me'sûr dualarla)</td></tr>
+<tr><td>İki secde arası</td><td>Bir şey okunmaz, kısa durulur</td><td>“Allâhümmağfir lî verhamnî…” okunabilir</td></tr>
+<tr><td>Son oturuş</td><td><b>Hacetin asıl yeri:</b> Salavattan sonra Arapça, me'sûr dualar</td><td>Aynı</td></tr>
+<tr><td>Vitirde kunut</td><td colspan="2">Vitrin 3. rekâtında rükûdan önce okunan vâcip dua</td></tr>
+<tr><td>Selamdan sonra</td><td colspan="2"><b>Her dilde ve kendi sözleriyle</b> serbest dua; kabule en yakın vakitlerden biri</td></tr>
+</tbody></table></div>
+<h2>Bakışların yeri</h2>
+<p>Hanefî âdâbına göre bakışların belli yerlere yöneltilmesi, gözün ve kalbin dağılmasını önler: <b>Kıyamda</b> secde yerine, <b>rükûda</b> ayak üstlerine, <b>secdede</b> burnun ucuna, <b>oturuşta</b> kucağa, <b>selam verirken</b> omuz başlarına bakılır. <span class="small">(Nûru'l-Îzâh / Merâki'l-Felâh; Mülteka'l-Ebhur)</span></p>
+<h2>Adım adım: Namazın neresinde ne düşünülür?</h2>
+${st}
+<h2>Hâcet namazı</h2>
+<article class="station hacet"><h3>Belirli bir ihtiyaç için kılınan nafile namaz</h3><p>Allah'tan veya insanlardan bir ihtiyacı olan kişinin güzelce abdest alıp iki rekât namaz kılması, sonra Allah'a hamd ve Peygamberimize salavat getirip dua etmesi tavsiye edilmiştir (Tirmizî, Vitr 17; İbn Mâce, İkâme 189). Hanefî kaynaklarda hâcet namazı mendup namazlar arasında sayılır; iki veya dört rekât olarak kılınabilir.</p><p><b>Hacet nerede sunulur?</b> Nafile olduğu için secdelerde ve son oturuşta Arapça me'sûr dualarla; asıl olarak da selamdan sonra kişinin kendi diliyle, ihtiyacını açıkça söyleyerek.</p><div class="src">Kaynak: Merâki'l-Felâh (Fasl fî tahiyyeti'l-mescid ve salâti'd-duhâ…); Reddü'l-Muhtâr (Bâbü'l-vitr ve'n-nevâfil)</div></article>
+<h2>Huşû ve vesvese hakkında</h2>
+<div class="warn"><ul>
+<li><b>Aklın dağılması namazı bozmaz.</b> Namazda dünya işlerinin akla gelmesi namazı geçersiz kılmaz, ama sevabını eksiltir. Fark edildiği anda okunan söze ve duruşun anlamına dönülür.</li>
+<li><b>Düşünceye dalıp gecikmek:</b> Hanefîlere göre bir kişi düşünceye dalarak bir farz veya vâcibi bir rükün miktarı (yaklaşık üç tesbih süresi) geciktirirse sehiv secdesi yapması gerekir.</li>
+<li><b>Anlamı bilmek huşûyu artırır.</b> Okunan sure ve duaların mealini öğrenmek, kalbin söze eşlik etmesini sağlar. Bu rehberdeki her duanın mealine göz atabilirsin.</li>
+<li><b>Namaz içindeki duanın sınırı:</b> Namazın içinde Arapça ve Kur'an'daki veya hadisteki dualara benzeyen sözlerle dua edilir. Kişisel, dünyevî ve ayrıntılı istekler selamdan sonraya bırakılır.</li>
+<li><b>Ta'dîl-i erkân:</b> Rükû, secde, kavme ve celsede organlar yerleşinceye kadar durmak Hanefîlerde vâciptir. Acele, huşûnun en büyük düşmanıdır.</li>
+</ul></div>
+<h2>Başvurulan kaynaklar</h2>
+<ul class="small">
+<li>Kudûrî, <i>el-Muhtasar</i> (Kitâbü's-salât)</li>
+<li>Merğînânî, <i>el-Hidâye</i> (Bâbü sıfati's-salât, Bâbü'l-vitr)</li>
+<li>Kâsânî, <i>Bedâiu's-Sanâi'</i></li>
+<li>İbrâhim el-Halebî, <i>Mülteka'l-Ebhur</i></li>
+<li>Şürünbülâlî, <i>Nûru'l-Îzâh</i> ve şerhi <i>Merâki'l-Felâh</i> (Âdâbü's-salât, Mekrûhât)</li>
+<li>İbn Âbidîn, <i>Reddü'l-Muhtâr ale'd-Dürri'l-Muhtâr</i></li>
+<li>Ömer Nasûhi Bilmen, <i>Büyük İslâm İlmihali</i>; Diyanet İşleri Başkanlığı, <i>İlmihal I</i></li>
+<li>Hadisler: Buhârî, Müslim, Ebû Dâvûd, Tirmizî, İbn Mâce</li>
+</ul>
+<p class="small">Bu bölüm genel bir öğrenme rehberidir. Hanefî mezhebi içindeki görüş farkları ve özel durumlar için ehil bir hocaya veya Diyanet'in fetva hattına danış.</p>`;window.scrollTo(0,0)}
+document.getElementById('husuCard').onclick=()=>document.querySelector('[data-tab="husu"]').click();
+render();
+</script></body></html>
