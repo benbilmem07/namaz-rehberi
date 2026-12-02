@@ -1,46 +1,45 @@
-name: APK Derle
+name: Build APK
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [ "main", "master" ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
+    - name: Setup JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
 
-      - name: Bagimliliklari kur
-        run: npm install
-        
-      - name: www klasorunu hazirla
-        run: |
-          mkdir -p www
-          cp index.html www/index.html
-          
-      - name: Android projesini olustur
-        run: |
-          npx cap add android
-          npx cap sync android
+    - name: Install dependencies
+      run: npm install
 
-      - name: APK derle
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+    - name: Capacitor sync
+      run: npx cap sync android
 
-      - name: APK yukle
-        uses: actions/upload-artifact@v4
-        with:
-          name: namaz-rehberi-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+    - name: Grant execute permission for gradlew
+      run: chmod +x android/gradlew
+
+    - name: Build Debug APK
+      run: |
+        cd android
+        ./gradlew assembleDebug --stacktrace
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: NamazRehberi-Debug-APK
+        path: android/app/build/outputs/apk/debug/app-debug.apk
