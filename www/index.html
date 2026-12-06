@@ -68,6 +68,12 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .station .num{display:inline-block;background:var(--green);color:#fff;border-radius:20px;font-size:.75rem;font-weight:700;padding:2px 10px;margin-bottom:6px}
 .station.hacet .num{background:#a7803f}
 .station dl{margin:8px 0 0}.station dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8a744f;font-weight:750;margin-top:10px}.station dd{margin:2px 0 0}
+.station.vacip{border-left-color:#a7803f}
+.station.sunnet{border-left-color:#3f7d8a}
+.station.nafile{border-left-color:#8aa396}
+.station p{margin:6px 0 0}
+.rk{display:inline-block;vertical-align:middle;background:#eef3ef;color:#173d35;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-left:6px}
+.grp{margin:20px 0 8px;font-size:1rem;color:#24594c}
 .hanefi{background:#eef3ef;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.92rem}
 .src{font-size:.8rem;color:var(--muted);margin-top:8px;font-style:italic}
 .summary{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line);font-size:.93rem}
@@ -148,7 +154,7 @@ a{color:#24594c}
 <header><div class="wrap"><div class="eyebrow">Hanefî mezhebine göre</div><h1>Namaz Rehberi</h1><p>Oku · Anlamını öğren · Namazın hareketlerini tanı</p></div></header>
 <div class="navwrap">
 <nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="namaz">Namaz</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
-<div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button></div>
+<div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button><button data-sub="turler">Namaz Türleri</button></div>
 </div>
 <main>
 <section class="home" id="home">
@@ -537,6 +543,7 @@ function openSub(sub){
   else if(sub==='oturus'){render('all','');tiles.innerHTML=items.filter(x=>['tahiyyat','salli','barik','rabbena','rabbena2','selam'].includes(x.id)).map(card).join('');bindCards()}
   else if(sub==='kilinis'){showGuide()}
   else if(sub==='husu'){showHusu()}
+  else if(sub==='turler'){showTurler()}
 }
 function openTab(tab){
   const navBtn=document.querySelector(`nav button[data-tab="${tab}"]`);
@@ -628,6 +635,55 @@ ${st}
 <li>Hadisler: Buhârî, Müslim, Ebû Dâvûd, Tirmizî, İbn Mâce</li>
 </ul>
 <p class="small">Bu bölüm genel bir öğrenme rehberidir. Hanefî mezhebi içindeki görüş farkları ve özel durumlar için ehil bir hocaya veya Diyanet'in fetva hattına danış.</p>`;window.scrollTo(0,0)}
+
+// ===== Namaz türleri (Hanefî): farz, vâcip, sünnet, nafile =====
+const turSections=[
+{cls:'',title:'1. Farz namazlar',def:'Allah’ın kesin olarak emrettiği namazlardır. Yapılması büyük sevap, mazeretsiz terk edilmesi ise büyük günahtır.',groups:[
+ {h:'Farz-ı ayn: her Müslümana bireysel olarak farz olanlar',items:[
+  {t:'Beş vakit namaz',rk:'Sabah 2 · Öğle 4 · İkindi 4 · Akşam 3 · Yatsı 4 rekât',d:'Yolculuk (seferîlik) hâlinde dört rekâtlı farzlar ikişer rekât kılınır; sabah ve akşam namazlarında kısaltma yapılmaz.',src:'el-Kâsânî, Bedâiu’s-Sanâî, c. 1, “Salâtü’l-Müsâfir”'},
+  {t:'Cuma namazı',rk:'2 rekât',d:'Cuma günü öğle vaktinde, şartları taşıyan kimselere cemaatle kılınması farz olan namazdır.',src:'Kur’an-ı Kerim, Cuma Suresi, 9; el-Hidâye, “Salâtü’l-Cuma”'}]},
+ {h:'Farz-ı kifâye: toplumun bir kısmının kılmasıyla diğerlerinden düşenler',items:[
+  {t:'Cenaze namazı',rk:'4 tekbir',d:'Vefat eden bir Müslüman için ayakta, rükû ve secde yapılmadan dört tekbirle kılınan, dua niteliğindeki namazdır. Bir grup Müslüman kıldığında diğerlerinden sorumluluk düşer.',src:'el-İhtiyâr, “Salâtü’l-Cenâiz”'}]}]},
+{cls:'vacip',title:'2. Vâcip namazlar',def:'Hanefî mezhebine özgü olan bu kategori, farz kadar kesin olmamakla birlikte çok güçlü delillerle sabit olan emirlerdir. Terk edilmesi günahtır ve vakti geçerse kazası gerekir.',groups:[{h:'',items:[
+  {t:'Vitir namazı',rk:'3 rekât',d:'Yatsı namazından sonra kılınır. Üçüncü rekâtta rükûdan önce tekbir alınır ve Kunut duaları okunur.',src:'el-Hidâye, “Bâbü’l-Vitr”'},
+  {t:'Bayram namazları',rk:'2’şer rekât',d:'Ramazan ve Kurban bayramlarının ilk günü güneş doğduktan sonra cemaatle kılınır.',src:'el-İhtiyâr, “Salâtü’l-Îdeyn”'},
+  {t:'Adak (nezir) namazı',rk:'',d:'Kişinin Allah’a söz vererek kendi üzerine borç kıldığı namazdır.',src:'İbn Âbidîn, Reddü’l-Muhtâr, “Bâbü’n-Nezr”'},
+  {t:'Bozulan nafile namazın kazası',rk:'',d:'Başlanıp herhangi bir sebeple bozulan nafile namazı yeniden kılmak Hanefî mezhebine göre vâciptir.',src:'el-Hidâye, “Bâbü’n-Nevâfil”'}]}]},
+{cls:'sunnet',title:'3. Sünnet namazlar',def:'Peygamber Efendimizin (s.a.v.) farz namazlara bağlı olarak kıldığı namazlardır.',groups:[{h:'',items:[
+  {t:'Sünnet-i müekkede (kuvvetli sünnet)',rk:'',d:'Peygamberimizin devamlı kıldığı, mazeretsiz bırakılması hoş karşılanmayan namazlardır: <b>Sabah sünneti</b> (2), <b>Öğle</b> ilk (4) ve son (2), <b>Akşam</b> son (2), <b>Yatsı</b> son (2), <b>Cuma</b> ilk (4) ve son (4), Ramazan gecelerinde kılınan <b>Teravih</b> namazı (20 rekât).',src:'İbn Âbidîn, Reddü’l-Muhtâr, “Bâbü’l-Vitr ve’n-Nevâfil”'},
+  {t:'Sünnet-i gayr-i müekkede (mendup sünnet)',rk:'',d:'Peygamberimizin bazen kılıp bazen terk ettiği namazlardır: <b>İkindi</b> ilk sünneti (4) ve <b>Yatsı</b> ilk sünneti (4). İlk oturuşta Salli-Bârik okunur, 3. rekâta kalkınca Sübhaneke ile başlanır.',src:'el-İhtiyâr, “Bâbü’n-Nevâfil”'}]}]},
+{cls:'nafile',title:'4. Nafile (gönüllü) namazlar',def:'Kulun Allah’a yakınlaşmak için gönüllü kıldığı namazlardır.',groups:[
+ {h:'Vakte bağlı nafileler',items:[
+  {t:'Teheccüd',rk:'2–8 rekât',d:'Yatsıdan sonra uyuyup gece kalkarak kılınan namazdır.',src:'Sahîh-i Buhârî, Teheccüd 1; el-Hidâye'},
+  {t:'İşrak',rk:'2 rekât',d:'Güneş doğup kerahet vakti çıktıktan (yaklaşık 45 dakika) sonra kılınan namazdır.',src:'Sünen-i Tirmizî, Cuma 59'},
+  {t:'Duha (kuşluk)',rk:'2–12 rekât',d:'Güneşin yükselmesinden öğleye yaklaşık 45 dakika kalana kadar kılınan namazdır.',src:'Sahîh-i Müslim, Müsâfirîn 78; Reddü’l-Muhtâr'},
+  {t:'Evvabin',rk:'2–6 rekât',d:'Akşam namazından sonra kılınan namazdır.',src:'Sünen-i Tirmizî, Mevâkît 204; Reddü’l-Muhtâr'}]},
+ {h:'Sebebe bağlı nafileler',items:[
+  {t:'Tahiyyetü’l-mescid',rk:'2 rekât',d:'Camiye girince oturmadan kılınan namazdır.',src:'Sahîh-i Buhârî, Salât 60'},
+  {t:'Abdest ve gusül şükrü',rk:'2 rekât',d:'Abdest veya gusül sonrası kılınan namazdır.',src:'Sahîh-i Müslim, Tahâret 17'},
+  {t:'Tevbe namazı',rk:'2 rekât',d:'Günah işlendikten sonra bağışlanma için kılınan namazdır.',src:'Sünen-i Ebû Dâvûd, Vitir 26'},
+  {t:'Sefer namazı',rk:'2 rekât',d:'Yolculuğa çıkarken ve dönerken kılınan namazdır.',src:'İbn Âbidîn, Reddü’l-Muhtâr'},
+  {t:'Küsuf ve hüsuf namazı',rk:'2 rekât',d:'Güneş (küsuf) ve Ay (hüsuf) tutulmalarında kılınan namazdır.',src:'Sahîh-i Buhârî, Küsûf 1; el-İhtiyâr'},
+  {t:'Tesbih namazı',rk:'4 rekât',d:'Özel tesbihatla kılınan namazdır.',src:'Sünen-i Ebû Dâvûd, Tatavvu 14; Sünen-i Tirmizî, Vitir 19'}]}]}
+];
+function showTurler(){home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';
+const card=(x,cls)=>`<article class="station ${cls}"><h3>${x.t}${x.rk?` <span class="rk">${x.rk}</span>`:''}</h3><p>${x.d}</p><div class="src">Kaynak: ${x.src}</div></article>`;
+const body=turSections.map(s=>`<h2>${s.title}</h2><div class="intro">${s.def}</div>`+s.groups.map(g=>(g.h?`<h3 class="grp">${g.h}</h3>`:'')+g.items.map(x=>card(x,s.cls)).join('')).join('')).join('');
+document.getElementById('detailContent').innerHTML=`<div class="tag">Hanefî mezhebine göre</div><h2>Namaz türleri</h2>
+<div class="intro">Namaz, kulun Rabbiyle kurduğu en doğrudan bağdır. Günlük hayatta kıldığımız namazların her biri aynı derecede sorumluluk taşımaz: kimileri kesin bir emir, kimileri Peygamber Efendimizin (s.a.v.) güzel bir tavsiyesi, kimileri ise kulun kendi gönlünden koparak Allah’a yakınlaşmak için kıldığı ibadetlerdir. Hanefî mezhebinde namazlar dinî bağlayıcılık derecesine göre dört ana başlıkta toplanır: <b>farz, vâcip, sünnet ve nafile</b>. <span class="small">(el-Mevsılî, el-İhtiyâr; el-Mergînânî, el-Hidâye, “Salât” bölümleri)</span></div>
+<h2>Günün namazları ve rekâtları</h2>
+<div class="tablewrap"><table class="summary"><thead><tr><th>Vakit</th><th>Farzdan önceki sünnet</th><th>Farz</th><th>Farzdan sonraki sünnet</th><th>Vitir</th></tr></thead><tbody>
+<tr><td>Sabah</td><td>2 (müekkede)</td><td><b>2</b></td><td>–</td><td>–</td></tr>
+<tr><td>Öğle</td><td>4 (müekkede)</td><td><b>4</b></td><td>2 (müekkede)</td><td>–</td></tr>
+<tr><td>İkindi</td><td>4 (gayr-i müekkede)</td><td><b>4</b></td><td>–</td><td>–</td></tr>
+<tr><td>Akşam</td><td>–</td><td><b>3</b></td><td>2 (müekkede)</td><td>–</td></tr>
+<tr><td>Yatsı</td><td>4 (gayr-i müekkede)</td><td><b>4</b></td><td>2 (müekkede)</td><td>3 (vâcip)</td></tr>
+</tbody></table></div>
+<p class="small">Tablo, aşağıdaki bölümlerdeki bilgilerden derlenmiştir. Cuma, bayram ve teravih namazları ilgili başlıklarda ayrıca anlatılmıştır.</p>
+${body}
+<h3 class="grp">Hâcet namazı</h3>
+<article class="station nafile"><h3>Hâcet namazı <span class="rk">2 veya 4 rekât</span></h3><p>Belirli bir ihtiyaç için kılınan nafile namazdır. Ayrıntısı ve dua yerleri <b>Huşû &amp; Dua</b> başlığında anlatılmıştır.</p></article>
+<p class="small">Bu bölüm genel bir öğrenme rehberidir. Mezhep içindeki görüş farkları ve özel durumlar için ehil bir hocaya veya Diyanet’in fetva hattına danış.</p>`;window.scrollTo(0,0)}
 
 function showVakitler(){
   home.classList.add('hide');
