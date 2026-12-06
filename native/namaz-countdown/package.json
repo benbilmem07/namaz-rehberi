@@ -1,0 +1,14 @@
+{
+  "name": "namaz-countdown",
+  "version": "1.0.0",
+  "description": "Kilit ekranında sıradaki namaz vaktine canlı geri sayım gösteren yerel Capacitor eklentisi",
+  "private": true,
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^6.0.0"
+  }
+}
