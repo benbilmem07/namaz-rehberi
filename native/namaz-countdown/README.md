@@ -1,12 +1,14 @@
 # namaz-countdown
 
-Kilit ekranında ve bildirim panelinde **sıradaki namaz vaktine canlı geri sayım** gösteren yerel Capacitor eklentisi (yalnızca Android).
+Kilit ekranında ve bildirim panelinde **mevcut vakti, sıradaki vakte kalan canlı süreyi ve günün altı vaktini** (mevcut vakit işaretli) gösteren yerel Capacitor eklentisi (yalnızca Android).
 
 ## Nasıl çalışır
 
-- Geri sayımı uygulama değil, Android'in bildirim kronometresi çizer (`setUsesChronometer` + `setChronometerCountDown`). Uygulama kapalıyken de akar, pil harcamaz.
-- Uygulama, vakit listesini (JS tarafı 14 gün gönderir) `SharedPreferences`'a kaydeder ve sıradaki vakte bir alarm kurar.
-- Alarm vakitte çalınca `PrayerAlarmReceiver` bildirimi bir sonraki vakte çevirir ve yeni alarmı kurar. Telefon yeniden başlayınca, uygulama güncellenince ve saat/saat dilimi değişince de aynısı olur.
+- Bildirim özel bir düzenle (`DecoratedCustomViewStyle` + `RemoteViews`) çizilir: üst satırda mevcut vakit ve sıradaki vakte kalan süre, altında altı vaktin saati; mevcut vaktin sütunu vurgulanır. Genişletilince sıradaki vaktin adı ve konum da görünür.
+- Geri sayımı uygulama değil, Android'in `Chronometer` görünümü (geri sayım kipinde) çizer. Uygulama kapalıyken de akar, pil harcamaz.
+- Uygulama, vakit listesini (JS tarafı dünden başlayarak yaklaşık 14 gün gönderir) `SharedPreferences`'a kaydeder ve bir alarm kurar.
+- Alarm sıradaki vakitte ve her gece yarısında çalar; `PrayerAlarmReceiver` bildirimi yeniler ve yeni alarmı kurar. Telefon yeniden başlayınca, uygulama güncellenince ve saat/saat dilimi değişince de aynısı olur.
+- Görünümü değiştirmek için `android/src/main/res/layout/notification_countdown_small.xml` (daraltılmış) ve `notification_countdown_big.xml` (genişletilmiş) düzenlenir; `id`'ler aynı kalmalıdır. Vurgu rengi `CountdownEngine.ACCENT`'tedir.
 - Liste biterse (uygulama 14 günden uzun süre açılmazsa) "Vakitler güncel değil" bildirimi gösterilir.
 
 ## JS API
@@ -15,8 +17,10 @@ Kilit ekranında ve bildirim panelinde **sıradaki namaz vaktine canlı geri say
 Capacitor.Plugins.NamazCountdown.start({
   place: 'Demre',
   events: [{ key: 'Asr', title: 'İkindi vaktine kalan süre', name: 'İkindi',
-             hm: '15:27', day: '6 Aralık Pazar', ms: 1796560000000 }]
+             hm: '15:27', day: '6 Aralık Pazar', ms: 1796560000000,
+             cur: 'İkindi vakti', dayMs: 1796504400000 }]  // dayMs: günün yerel gece yarısı
 });
+// Mevcut vakti bulabilmek için listede dünün vakitleri de bulunmalıdır.
 Capacitor.Plugins.NamazCountdown.stop();
 Capacitor.Plugins.NamazCountdown.status(); // { enabled, count, nextMs }
 ```

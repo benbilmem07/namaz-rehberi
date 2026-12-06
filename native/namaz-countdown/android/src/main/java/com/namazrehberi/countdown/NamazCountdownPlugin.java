@@ -13,7 +13,11 @@ import org.json.JSONObject;
 
 /**
  * JS tarafı: Capacitor.Plugins.NamazCountdown.start({ place, events }) / stop() / status().
- * events: [{ key, title, name, hm, day, ms }] — ms epoch milisaniyedir.
+ * events: [{ key, title, name, hm, day, ms, cur, dayMs }]
+ *   ms     : vaktin epoch milisaniyesi
+ *   cur    : vakit girince gösterilecek "mevcut vakit" metni (örn. "İkindi vakti")
+ *   dayMs  : vaktin ait olduğu günün yerel gece yarısı (epoch ms)
+ * Mevcut vakti bulabilmek için listede geçmiş vakitler de (dünden başlayarak) bulunmalıdır.
  */
 @CapacitorPlugin(name = "NamazCountdown")
 public class NamazCountdownPlugin extends Plugin {
@@ -36,7 +40,9 @@ public class NamazCountdownPlugin extends Plugin {
                     o.optString("name", ""),
                     o.optString("hm", ""),
                     o.optString("day", ""),
-                    o.getLong("ms")
+                    o.getLong("ms"),
+                    o.optString("cur", o.optString("name", "")),
+                    o.optLong("dayMs", 0L)
                 ));
             }
         } catch (JSONException e) {

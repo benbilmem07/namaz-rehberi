@@ -9,16 +9,18 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
+import android.os.SystemClock;
+import android.widget.RemoteViews;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
 /**
- * Sıradaki namaz vaktine canlı geri sayım gösteren kalıcı bildirimi yönetir.
+ * Kilit ekranında ve bildirim panelinde şunları gösteren kalıcı bildirimi yönetir:
+ * mevcut vakit, sıradaki vakte kalan canlı süre ve günün altı vakti (mevcut olan işaretli).
  *
- * Geri sayımı uygulama değil Android'in bildirim kronometresi çizer
- * (setUsesChronometer + setChronometerCountDown); bu yüzden uygulama kapalıyken de akar ve pil
- * harcamaz. Uygulama yalnızca vakit değiştiğinde bir alarmla uyanıp bildirimi sıradaki vakte
- * çevirir.
+ * Geri sayımı uygulama değil Android'in bildirim kronometresi (Chronometer) çizer; bu yüzden
+ * uygulama kapalıyken de akar ve pil harcamaz. Uygulama yalnızca vakit değiştiğinde ve gece
+ * yarısında bir alarmla uyanıp bildirimi yeniler.
  */
 final class CountdownEngine {
 
@@ -31,6 +33,9 @@ final class CountdownEngine {
     static final int NOTIFICATION_ID = 770001;
     private static final int ALARM_REQUEST = 770002;
     static final String ACTION_TICK = "com.namazrehberi.countdown.TICK";
+
+    /** Mevcut vaktin vurgu rengi (açık ve koyu temada okunur). */
+    private static final int ACCENT = 0xFF1FA67A;
 
     private CountdownEngine() {}
 
@@ -58,23 +63,26 @@ final class CountdownEngine {
 
     // ---- Bildirim + alarm ---------------------------------------------------------------
 
-    /** Kayıtlı listeye göre bildirimi sıradaki vakte çevirir ve bir sonraki alarmı kurar. */
+    /** Kayıtlı listeye göre bildirimi yeniler ve bir sonraki uyanma alarmını kurar. */
     static void apply(Context ctx) {
         Context c = ctx.getApplicationContext();
         if (!isEnabled(c)) {
             cancelAll(c);
             return;
         }
+        long now = System.currentTimeMillis();
         PrayerSchedule s = schedule(c);
-        PrayerSchedule.Event next = s.next(System.currentTimeMillis());
+        PrayerSchedule.Event next = s.next(now);
         if (next == null) {
             // Liste bitti (uygulama uzun süre açılmadı): kullanıcıyı bilgilendir, alarmı bırak.
             cancelAlarm(c);
             postExpired(c);
             return;
         }
-        postCountdown(c, next, s, prefs(c).getString(K_PLACE, ""));
-        scheduleAlarm(c, next.ms + 1000L);
+        postCountdown(c, now, s.current(now), next, s, prefs(c).getString(K_PLACE, ""));
+        // Bir sonraki uyanış: sıradaki vakit ya da gece yarısı (gün değişince saatler yenilensin).
+        long wake = Math.min(next.ms, PrayerSchedule.nextMidnight(now)) + 1000L;
+        scheduleAlarm(c, wake);
     }
 
     static void cancelAll(Context ctx) {
@@ -87,19 +95,26 @@ final class CountdownEngine {
         }
     }
 
-    private static void postCountdown(Context c, PrayerSchedule.Event next, PrayerSchedule s, String place) {
+    private static void postCountdown(Context c, long now, PrayerSchedule.Event cur, PrayerSchedule.Event next,
+                                      PrayerSchedule s, String place) {
         ensureChannel(c);
-        String text = next.name + " " + next.hm + (place.length() > 0 ? " · " + place : "");
+        String headline = cur != null ? cur.cur : "Sıradaki: " + next.name;
+        String sub = next.title + (place.length() > 0 ? " · " + place : "");
+        String[] times = s.dayTimes(now, next, cur);
+        int curCol = cur == null ? -1 : PrayerSchedule.columnOf(cur.key);
+        long remaining = next.ms - now;
+
         NotificationCompat.Builder b = new NotificationCompat.Builder(c, CHANNEL_ID)
             .setSmallIcon(smallIcon(c))
             .setColor(0xFF1F5546)
-            .setContentTitle(next.title)
-            .setContentText(text)
-            .setStyle(new NotificationCompat.BigTextStyle().bigText(s.dayText(next)))
+            // Düz metin: özel düzen gösterilemediğinde ve bildirim özetlerinde kullanılır
+            .setContentTitle(headline)
+            .setContentText(sub)
+            .setStyle(new NotificationCompat.DecoratedCustomViewStyle())
+            .setCustomContentView(buildViews(c, false, headline, sub, times, curCol, remaining))
+            .setCustomBigContentView(buildViews(c, true, headline, sub, times, curCol, remaining))
             .setWhen(next.ms)
-            .setShowWhen(true)
-            .setUsesChronometer(true)
-            .setChronometerCountDown(true)
+            .setShowWhen(false)
             .setOngoing(true)
             .setAutoCancel(false)
             .setOnlyAlertOnce(true)
@@ -109,6 +124,32 @@ final class CountdownEngine {
         PendingIntent open = openAppIntent(c);
         if (open != null) b.setContentIntent(open);
         notifyQuietly(c, b.build());
+    }
+
+    /** Özel bildirim düzenini doldurur (res/layout/notification_countdown_small|big.xml). */
+    private static RemoteViews buildViews(Context c, boolean big, String headline, String sub,
+                                          String[] times, int curCol, long remainingMs) {
+        RemoteViews rv = new RemoteViews(c.getPackageName(),
+            big ? R.layout.notification_countdown_big : R.layout.notification_countdown_small);
+        rv.setTextViewText(R.id.cd_current, headline);
+        rv.setChronometer(R.id.cd_timer, SystemClock.elapsedRealtime() + remainingMs, null, true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            rv.setChronometerCountDown(R.id.cd_timer, true);
+        }
+        if (big) {
+            rv.setTextViewText(R.id.cd_sub, sub);
+        }
+        int[] nameIds = {R.id.cd_n0, R.id.cd_n1, R.id.cd_n2, R.id.cd_n3, R.id.cd_n4, R.id.cd_n5};
+        int[] timeIds = {R.id.cd_t0, R.id.cd_t1, R.id.cd_t2, R.id.cd_t3, R.id.cd_t4, R.id.cd_t5};
+        for (int i = 0; i < nameIds.length; i++) {
+            rv.setTextViewText(nameIds[i], PrayerSchedule.NAMES[i]);
+            rv.setTextViewText(timeIds[i], times[i]);
+            if (i == curCol) {
+                rv.setTextColor(nameIds[i], ACCENT);
+                rv.setTextColor(timeIds[i], ACCENT);
+            }
+        }
+        return rv;
     }
 
     private static void postExpired(Context c) {
@@ -156,7 +197,7 @@ final class CountdownEngine {
             NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm == null) return;
             NotificationChannel ch = new NotificationChannel(CHANNEL_ID, "Sıradaki vakte kalan süre", NotificationManager.IMPORTANCE_LOW);
-            ch.setDescription("Sıradaki namaz vaktine canlı geri sayım");
+            ch.setDescription("Mevcut vakit, sıradaki vakte canlı geri sayım ve günün vakitleri");
             ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
             ch.setShowBadge(false);
             nm.createNotificationChannel(ch);

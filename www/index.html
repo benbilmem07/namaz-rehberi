@@ -192,7 +192,7 @@ a{color:#24594c}
 <div class="nf-card" id="nfCard">
   <h3>Hatırlatıcı ve kilit ekranı</h3>
   <p class="small" id="nfInfo">Vakit öncesi hatırlatma ve kilit ekranında günlük vakit listesi için önce yukarıdan il/ilçe seçip vakitleri gösterin.</p>
-  <label class="nf-sw"><input type="checkbox" id="nfLive"> <span><b>Canlı sayaç:</b> sıradaki vakte kalan süreyi bildirimde ve kilit ekranında göster</span></label>
+  <label class="nf-sw"><input type="checkbox" id="nfLive"> <span><b>Canlı sayaç:</b> kilit ekranında ve bildirimde mevcut vakti, sıradaki vakte kalan süreyi ve günün tüm vakitlerini göster</span></label>
   <div id="nfLiveStatus" class="small nf-status"></div>
   <hr class="nf-hr">
   <label class="nf-sw"><input type="checkbox" id="nfEnabled"> <span>Hatırlatıcıları aç</span></label>
@@ -891,10 +891,10 @@ async function monthData(lat,lng,y,m){
 }
 
 // Bugünden başlayarak count+1 günün vakitlerini toplar (ay geçişinde sonraki ayı da çeker).
-async function collectDays(count,saved,coord){
+async function collectDays(count,saved,coord,from){
   const base=new Date();base.setHours(0,0,0,0);
   const days=[],months={};
-  for(let i=0;i<=count;i++){
+  for(let i=from||0;i<=count;i++){
     const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);
     const mk=d.getFullYear()+'-'+(d.getMonth()+1);
     if(!(mk in months))months[mk]=await monthData(coord.lat,coord.lng,d.getFullYear(),d.getMonth()+1);
@@ -929,6 +929,8 @@ async function ensureChannels(ln){
 }
 
 const COUNT_DAYS=14;
+// Vakit girdikten sonra bildirimde "mevcut vakit" olarak gösterilen metinler
+const CUR_TEXT={Imsak:'İmsak vakti',Sunrise:'Güneş doğdu',Dhuhr:'Öğle vakti',Asr:'İkindi vakti',Maghrib:'Akşam vakti',Isha:'Yatsı vakti'};
 function dayLabel(d){return d.getDate()+' '+AYLAR[d.getMonth()]+' '+GUNLER[d.getDay()]}
 
 // Canlı sayaç: önümüzdeki günlerin vakitlerini yerel eklentiye verir; geri sayımı Android çizer.
@@ -943,20 +945,22 @@ async function doCountdown(){
   }
   const {saved,coord}=savedLocation();
   if(!coord){liveStatus('Önce il ve ilçe seçip "Vakitleri Göster"e basın.',true);return}
-  const days=await collectDays(COUNT_DAYS,saved,coord);
+  // Dünden başlanır: gece yarısından sonra "mevcut vakit" dünün Yatsısıdır; eklenti onu listeden bulur.
+  const days=await collectDays(COUNT_DAYS,saved,coord,-1);
   const now=Date.now(),events=[];
   days.forEach(({d,list})=>{
     if(!list)return;
     list.forEach(it=>{
-      if(it.when.getTime()>now)events.push({key:it.p.key,title:`${it.p.before} kalan süre`,name:it.p.name,hm:fmt(it.hm),day:dayLabel(d),ms:it.when.getTime()});
+      events.push({key:it.p.key,title:`${it.p.before} kalan süre`,name:it.p.name,hm:fmt(it.hm),day:dayLabel(d),ms:it.when.getTime(),cur:CUR_TEXT[it.p.key]||it.p.name,dayMs:d.getTime()});
     });
   });
-  if(!events.length){liveStatus('Vakitler alınamadı. İnternete bağlanıp tekrar deneyin.',true);return}
+  const future=events.filter(e=>e.ms>now).length;
+  if(!future){liveStatus('Vakitler alınamadı. İnternete bağlanıp tekrar deneyin.',true);return}
   await cd.start({place:saved.ilce,events});
   let exactOk=true;
   const ln=LN();
   if(ln){try{exactOk=(await ln.checkExactNotificationSetting()).exact_alarm==='granted'}catch(e){}}
-  liveStatus(`Canlı sayaç açık · ${saved.ilce} · yaklaşık ${Math.floor(events.length/6)} günlük vakit yüklendi.`+(exactOk?'':' Tam saat izni kapalı; vakit değişimi birkaç dakika gecikebilir.'),!exactOk);
+  liveStatus(`Canlı sayaç açık · ${saved.ilce} · yaklaşık ${Math.floor(future/6)} günlük vakit yüklendi.`+(exactOk?'':' Tam saat izni kapalı; vakit değişimi birkaç dakika gecikebilir.'),!exactOk);
 }
 
 let busy=false,again=false;
