@@ -33,6 +33,8 @@ final class CountdownEngine {
     static final int NOTIFICATION_ID = 770001;
     private static final int ALARM_REQUEST = 770002;
     static final String ACTION_TICK = "com.namazrehberi.countdown.TICK";
+    static final String ACTION_DISMISSED = "com.namazrehberi.countdown.DISMISSED";
+    private static final int DISMISS_REQUEST = 770003;
 
     /** Mevcut vaktin vurgu rengi (açık ve koyu temada okunur). */
     private static final int ACCENT = 0xFF1FA67A;
@@ -113,10 +115,12 @@ final class CountdownEngine {
             .setStyle(new NotificationCompat.DecoratedCustomViewStyle())
             .setCustomContentView(buildViews(c, false, headline, sub, times, curCol, remaining))
             .setCustomBigContentView(buildViews(c, true, headline, sub, times, curCol, remaining))
-            .setWhen(next.ms)
             .setShowWhen(false)
             .setOngoing(true)
             .setAutoCancel(false)
+            // Android 14+ sürümünde kullanıcı kalıcı (ongoing) bildirimleri de kaydırıp kapatabilir.
+            // Kaydırılırsa bu niyet çalışır ve bildirim hemen geri konur.
+            .setDeleteIntent(dismissIntent(c))
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
@@ -205,6 +209,13 @@ final class CountdownEngine {
     }
 
     // ---- Alarm --------------------------------------------------------------------------
+
+    /** Bildirim kullanıcı tarafından kapatılınca çalışır; alıcı bildirimi yeniden gönderir. */
+    private static PendingIntent dismissIntent(Context c) {
+        Intent i = new Intent(c, PrayerAlarmReceiver.class);
+        i.setAction(ACTION_DISMISSED);
+        return PendingIntent.getBroadcast(c, DISMISS_REQUEST, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
 
     private static PendingIntent alarmIntent(Context c) {
         Intent i = new Intent(c, PrayerAlarmReceiver.class);

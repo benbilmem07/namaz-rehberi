@@ -212,7 +212,7 @@ a{color:#24594c}
     <label class="nf-sw"><input type="checkbox" id="nfAtTime"> <span>Vakit girince de bildir (sıradaki vakti de yazar)</span></label>
     <div class="nf-label">Hangi vakitler için?</div>
     <div class="nf-prayers" id="nfPrayers"></div>
-    <label class="nf-sw"><input type="checkbox" id="nfLock"> <span>Kilit ekranında bugünün vakitleri</span></label>
+    <label class="nf-sw"><input type="checkbox" id="nfLock"> <span>Kilit ekranında bugünün vakitleri <small>(canlı sayaç açıkken gösterilmez, çünkü o zaten tüm vakitleri içerir)</small></span></label>
     <p class="small">Kilit ekranındaki bildirim her gün gece yarısından sonra güncellenir. Tam listeyi görmek için bildirimi aşağı çekip genişletin.</p>
     <div class="nf-actions"><button type="button" id="nfTest">10 sn sonra deneme bildirimi gönder</button></div>
   </div>
@@ -1026,7 +1026,8 @@ async function doSchedule(){
           schedule:{at:it.when,allowWhileIdle:true}});
       }
     });
-    if(s.lock){
+    // Canlı sayaç bildirimi günün tüm vakitlerini zaten gösterir; ikisi birden gösterilmez.
+    if(s.lock&&!s.live){
       const title=`${d.getDate()} ${AYLAR[d.getMonth()]} ${GUNLER[d.getDay()]} · ${place}`;
       const one=list.map(x=>`${x.p.name} ${fmt(x.hm)}`).join(' · ');
       const many=list.map(x=>`${x.p.name}: ${fmt(x.hm)}`).join('\n');

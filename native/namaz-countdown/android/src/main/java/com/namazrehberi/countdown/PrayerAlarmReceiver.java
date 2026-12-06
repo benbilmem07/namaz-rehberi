@@ -6,7 +6,8 @@ import android.content.Intent;
 
 /**
  * Vakit alarmı, telefonun yeniden başlaması, uygulamanın güncellenmesi ve saat/saat dilimi
- * değişimlerinde bildirimi sıradaki vakte çevirir.
+ * değişimlerinde bildirimi sıradaki vakte çevirir. Kullanıcı bildirimi kaydırıp kapatırsa
+ * (ACTION_DISMISSED) da aynı yenileme çalışır ve bildirim geri gelir.
  */
 public class PrayerAlarmReceiver extends BroadcastReceiver {
     @Override
