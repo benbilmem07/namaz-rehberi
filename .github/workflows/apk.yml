@@ -27,6 +27,28 @@ jobs:
     - name: Install dependencies
       run: npm install
 
+    # Eklenti bildirimleri varsayılan olarak "özel" gönderir; kilit ekranında
+    # içerik gizlenebilir. Namaz vakitleri hassas bilgi olmadığı için "açık" yapılır.
+    # Satır bulunamazsa adım hata verir (eklenti sürümü değişirse sessizce atlanmaz).
+    - name: Show notification content on lock screen
+      run: |
+        F=node_modules/@capacitor/local-notifications/android/src/main/java/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.java
+        grep -q 'NotificationCompat.VISIBILITY_PRIVATE' "$F"
+        sed -i 's/NotificationCompat.VISIBILITY_PRIVATE/NotificationCompat.VISIBILITY_PUBLIC/' "$F"
+        grep -q 'NotificationCompat.VISIBILITY_PUBLIC' "$F"
+
+    - name: Add Android platform
+      run: |
+        if [ ! -d android ]; then npx cap add android; fi
+
+    - name: Android permissions and notification icon
+      run: |
+        M=android/app/src/main/AndroidManifest.xml
+        grep -q SCHEDULE_EXACT_ALARM "$M" || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n</manifest>#' "$M"
+        grep -q SCHEDULE_EXACT_ALARM "$M"
+        mkdir -p android/app/src/main/res/drawable
+        cp resources/ic_stat_namaz.xml android/app/src/main/res/drawable/ic_stat_namaz.xml
+
     - name: Capacitor sync
       run: npx cap sync android
 

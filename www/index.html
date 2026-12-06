@@ -108,6 +108,20 @@ a{color:#24594c}
 .vakit-controls button:disabled{background:#a8b6ae;cursor:not-allowed}
 .vakit-meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .vakit-meta h3{margin:0;color:#173d35}
+.nf-card{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.nf-card h3{margin:0 0 6px}
+.nf-sw{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer}
+.nf-sw input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:0 0 auto}
+.nf-options.off{opacity:.45;pointer-events:none}
+.nf-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.nf-row select{min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit}
+.nf-label{margin:12px 0 6px;font-weight:650;color:var(--muted);font-size:.92rem}
+.nf-prayers{display:flex;gap:8px;flex-wrap:wrap}
+.nf-prayers label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff;cursor:pointer;font-size:.92rem}
+.nf-prayers input{accent-color:var(--green)}
+.nf-actions{margin-top:10px}
+.nf-actions button{border:0;background:var(--green);color:#fff;border-radius:10px;padding:10px 16px;font:inherit;cursor:pointer}
+.nf-status{margin-top:10px;min-height:1.2em}
 .vakit-row{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:1.02rem}
 .vakit-row:last-child{border-bottom:0}
 .vakit-row .v-name{color:var(--muted);font-weight:650}
@@ -173,6 +187,33 @@ a{color:#24594c}
   <button id="vakitGetir" type="button">Vakitleri Göster</button>
 </div>
 <div id="vakitSonuc"></div>
+
+<div class="nf-card" id="nfCard">
+  <h3>Hatırlatıcı ve kilit ekranı</h3>
+  <p class="small" id="nfInfo">Vakit öncesi hatırlatma ve kilit ekranında günlük vakit listesi için önce yukarıdan il/ilçe seçip vakitleri gösterin.</p>
+  <label class="nf-sw"><input type="checkbox" id="nfEnabled"> <span>Hatırlatıcıları aç</span></label>
+  <div id="nfOptions" class="nf-options">
+    <label class="nf-row">Vakitten önce
+      <select id="nfLead">
+        <option value="0">Önceden hatırlatma yok</option>
+        <option value="5">5 dakika önce</option>
+        <option value="10">10 dakika önce</option>
+        <option value="15">15 dakika önce</option>
+        <option value="20">20 dakika önce</option>
+        <option value="30">30 dakika önce</option>
+        <option value="45">45 dakika önce</option>
+        <option value="60">60 dakika önce</option>
+      </select>
+    </label>
+    <label class="nf-sw"><input type="checkbox" id="nfAtTime"> <span>Vakit girince de bildir (sıradaki vakti de yazar)</span></label>
+    <div class="nf-label">Hangi vakitler için?</div>
+    <div class="nf-prayers" id="nfPrayers"></div>
+    <label class="nf-sw"><input type="checkbox" id="nfLock"> <span>Kilit ekranında bugünün vakitleri</span></label>
+    <p class="small">Kilit ekranındaki bildirim her gün gece yarısından sonra güncellenir. Tam listeyi görmek için bildirimi aşağı çekip genişletin.</p>
+    <div class="nf-actions"><button type="button" id="nfTest">10 sn sonra deneme bildirimi gönder</button></div>
+  </div>
+  <div id="nfStatus" class="small nf-status"></div>
+</div>
 </section>
 <!-- ▲▲▲ NAMAZ VAKİTLERİ BÖLÜMÜ SONU ▲▲▲ -->
 
@@ -673,6 +714,7 @@ function showVakitler(){
       localStorage.setItem('sonVakit',JSON.stringify({il,ilce,tarih,timings:t}));
       updateNextPrayer();
     }catch(e){}
+    if(window.nfReschedule)window.nfReschedule();
   };
 })();
 
@@ -743,6 +785,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   };
   const notify=document.getElementById('npNotify');
   if(notify)notify.onclick=async()=>{
+    if(window.nfIsNative&&window.nfIsNative()){
+      document.querySelector('nav button[data-tab="vakitler"]').click();
+      setTimeout(()=>{const c=document.getElementById('nfCard');if(c)c.scrollIntoView({behavior:'smooth'})},80);
+      return;
+    }
     if(!('Notification' in window)){toast('Bu tarayıcı bildirim desteklemiyor.');return}
     const perm=await Notification.requestPermission();
     if(perm!=='granted'){toast('Bildirim izni verilmedi.');return}
@@ -768,6 +815,233 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 // İlk açılışta kartları çiz
 render('all','');
+</script>
+<script>
+// === HATIRLATICI VE KİLİT EKRANI BİLDİRİMLERİ (yalnızca Android uygulaması) ===
+(function(){
+const PR=[
+  {key:'Imsak',name:'İmsak',before:'İmsak vaktine',at:'İmsak vakti girdi',hint:'Sabah namazı vakti'},
+  {key:'Sunrise',name:'Güneş',before:'Güneşin doğmasına',at:'Güneş doğdu',hint:'Sabah namazının vakti çıktı'},
+  {key:'Dhuhr',name:'Öğle',before:'Öğle vaktine',at:'Öğle vakti girdi'},
+  {key:'Asr',name:'İkindi',before:'İkindi vaktine',at:'İkindi vakti girdi'},
+  {key:'Maghrib',name:'Akşam',before:'Akşam vaktine',at:'Akşam vakti girdi'},
+  {key:'Isha',name:'Yatsı',before:'Yatsı vaktine',at:'Yatsı vakti girdi'}
+];
+const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const DAYS=7, CH_REM='vakit-hatirlatma', CH_LIST='vakit-liste', TEST_ID=999;
+const SKEY='nfAyar';
+const DEF={enabled:false,lead:15,atTime:false,lock:true,prayers:{Imsak:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true}};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SKEY)||'null')||{};
+    return Object.assign({},DEF,s,{prayers:Object.assign({},DEF.prayers,s.prayers||{})});
+  }catch(e){return JSON.parse(JSON.stringify(DEF))}
+}
+function save(s){try{localStorage.setItem(SKEY,JSON.stringify(s))}catch(e){}}
+
+function LN(){
+  try{
+    const C=window.Capacitor;
+    if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.LocalNotifications)return C.Plugins.LocalNotifications;
+  }catch(e){}
+  return null;
+}
+window.nfIsNative=()=>!!LN();
+
+function status(msg,warn){const el=$('nfStatus');if(el){el.textContent=msg||'';el.style.color=warn?'#9a4a12':''}}
+function dayKey(d){return pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()}
+function dayNum(d){return Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate(),12).getTime()/86400000)}
+// Bildirim kimliği: gün başına 20 yer ayrılır (0-5 önceden, 6-11 vakit girince, 12 günlük liste)
+function idOf(d,slot){return 1000+(dayNum(d)%10000)*20+slot}
+function parseHM(str){const m=/(\d{1,2}):(\d{2})/.exec(str||'');return m?[+m[1],+m[2]]:null}
+function at(day,hm){return new Date(day.getFullYear(),day.getMonth(),day.getDate(),hm[0],hm[1],0,0)}
+const fmt=hm=>pad(hm[0])+':'+pad(hm[1]);
+
+async function monthData(lat,lng,y,m){
+  const key=`cal0_${lat}_${lng}_${y}_${m}`;
+  try{const c=localStorage.getItem(key);if(c)return JSON.parse(c)}catch(e){}
+  try{
+    const r=await fetch(`https://api.aladhan.com/v1/calendar/${y}/${m}?latitude=${lat}&longitude=${lng}&method=13&school=0`);
+    const j=await r.json();
+    if(j&&Array.isArray(j.data)&&j.data.length){
+      const o={};
+      j.data.forEach(d=>{if(d&&d.date&&d.date.gregorian&&d.timings)o[d.date.gregorian.date]=d.timings});
+      try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}
+      return o;
+    }
+  }catch(e){}
+  return null;
+}
+
+async function ensureChannels(ln){
+  await ln.createChannel({id:CH_REM,name:'Vakit hatırlatmaları',description:'Namaz vaktinden önce ve vakit girince',importance:4,visibility:1,vibration:true});
+  await ln.createChannel({id:CH_LIST,name:'Günlük vakit listesi',description:'Kilit ekranında bugünün namaz vakitleri',importance:2,visibility:1,vibration:false});
+}
+
+let busy=false,again=false;
+function schedule(){
+  if(busy){again=true;return Promise.resolve()}
+  busy=true;
+  return doSchedule().catch(e=>status('Zamanlama hatası: '+((e&&e.message)||e),true)).finally(()=>{busy=false;if(again){again=false;schedule()}});
+}
+window.nfReschedule=()=>{if(load().enabled)schedule()};
+
+async function doSchedule(){
+  const ln=LN();
+  if(!ln)return;
+  const s=load();
+  // Önce bu uygulamanın daha önce zamanladıklarını temizle
+  const pend=await ln.getPending();
+  const mine=(pend.notifications||[]).filter(n=>n.id>=1000);
+  if(mine.length)await ln.cancel({notifications:mine.map(n=>({id:n.id}))});
+  try{
+    const dv=await ln.getDeliveredNotifications();
+    const old=(dv.notifications||[]).filter(n=>n.id>=1000&&(n.id-1000)%20===12);
+    if(old.length)await ln.removeDeliveredNotifications({notifications:old.map(n=>({id:n.id}))});
+  }catch(e){}
+  if(!s.enabled){status('Hatırlatıcılar kapalı.');return}
+
+  const perm=await ln.checkPermissions();
+  if(perm.display!=='granted'){status('Bildirim izni verilmemiş. Telefon ayarlarından Namaz Rehberi için bildirimleri açın.',true);return}
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem('sonVakit')||'null')}catch(e){}
+  const coord=saved&&ilIlceKoordinat[saved.il]&&ilIlceKoordinat[saved.il][saved.ilce];
+  if(!coord){status('Önce il ve ilçe seçip "Vakitleri Göster"e basın.',true);return}
+  await ensureChannels(ln);
+
+  const base=new Date();base.setHours(0,0,0,0);
+  const days=[];
+  const months={};
+  for(let i=0;i<=DAYS;i++){
+    const d=new Date(base.getFullYear(),base.getMonth(),base.getDate()+i);
+    const mk=d.getFullYear()+'-'+(d.getMonth()+1);
+    if(!(mk in months))months[mk]=await monthData(coord.lat,coord.lng,d.getFullYear(),d.getMonth()+1);
+    let t=months[mk]&&months[mk][dayKey(d)];
+    if(!t&&saved.tarih===dayKey(d))t=saved.timings;
+    const list=t?PR.map(p=>({p,hm:parseHM(t[p.key])})):null;
+    days.push({d,list:list&&list.every(x=>x.hm)?list.map(x=>({p:x.p,hm:x.hm,when:at(d,x.hm)})):null});
+  }
+  if(!days[0].list){status('Vakitler alınamadı. İnternete bağlanıp tekrar deneyin.',true);return}
+
+  const now=Date.now(),lead=Number(s.lead)||0,notifs=[];
+  const place=saved.ilce;
+  for(let i=0;i<DAYS;i++){
+    const {d,list}=days[i];
+    if(!list)continue;
+    list.forEach((it,j)=>{
+      if(!s.prayers[it.p.key])return;
+      if(lead>0){
+        const when=it.when.getTime()-lead*60000;
+        if(when>now+3000){
+          notifs.push({id:idOf(d,j),channelId:CH_REM,
+            title:`${it.p.before} ${lead} dk kaldı`,
+            body:`${it.p.name} ${fmt(it.hm)} · ${place}`,
+            schedule:{at:new Date(when),allowWhileIdle:true}});
+        }
+      }
+      if(s.atTime&&it.when.getTime()>now+3000){
+        const nx=list[j+1]||(days[i+1]&&days[i+1].list&&days[i+1].list[0]);
+        const nxLabel=nx?`Sıradaki: ${nx.p.name} ${fmt(nx.hm)}`:'';
+        notifs.push({id:idOf(d,6+j),channelId:CH_REM,
+          title:it.p.at,
+          body:[it.p.hint,nxLabel].filter(Boolean).join(' · ')||place,
+          schedule:{at:it.when,allowWhileIdle:true}});
+      }
+    });
+    if(s.lock){
+      const title=`${d.getDate()} ${AYLAR[d.getMonth()]} ${GUNLER[d.getDay()]} · ${place}`;
+      const one=list.map(x=>`${x.p.name} ${fmt(x.hm)}`).join(' · ');
+      const many=list.map(x=>`${x.p.name}: ${fmt(x.hm)}`).join('\n');
+      const n={id:idOf(d,12),channelId:CH_LIST,title,body:one,largeBody:many,summaryText:'Namaz vakitleri',autoCancel:false};
+      if(i>0){
+        const mid=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,1,0,0);
+        n.schedule={at:mid,allowWhileIdle:true};
+      }
+      notifs.push(n);
+    }
+  }
+  if(notifs.length)await ln.schedule({notifications:notifs});
+  let exactOk=true;
+  try{exactOk=(await ln.checkExactNotificationSetting()).exact_alarm==='granted'}catch(e){}
+  const pending=notifs.filter(n=>n.schedule).length;
+  status(`${pending} bildirim zamanlandı (önümüzdeki ${DAYS} gün)${s.lock?' · kilit ekranı listesi güncellendi':''}.`+(exactOk?'':' Tam saat izni kapalı; bildirimler birkaç dakika kayabilir.'),!exactOk);
+}
+
+function renderUI(){
+  const ln=LN(),s=load();
+  const box=$('nfPrayers');
+  if(!box)return;
+  if(!box.children.length){
+    box.innerHTML=PR.map(p=>`<label><input type="checkbox" data-k="${p.key}"> ${p.name}</label>`).join('');
+    box.querySelectorAll('input').forEach(i=>i.onchange=()=>{const x=load();x.prayers[i.dataset.k]=i.checked;save(x);schedule()});
+  }
+  box.querySelectorAll('input').forEach(i=>i.checked=!!s.prayers[i.dataset.k]);
+  $('nfEnabled').checked=s.enabled&&!!ln;
+  $('nfLead').value=String(s.lead);
+  $('nfAtTime').checked=!!s.atTime;
+  $('nfLock').checked=!!s.lock;
+  $('nfOptions').classList.toggle('off',!ln||!s.enabled);
+  if(!ln){
+    $('nfEnabled').disabled=true;
+    $('nfInfo').textContent='Hatırlatıcılar ve kilit ekranı bildirimi yalnızca Android uygulamasında çalışır. Tarayıcıda bu bölüm kapalıdır.';
+    return;
+  }
+  let saved=null;try{saved=JSON.parse(localStorage.getItem('sonVakit')||'null')}catch(e){}
+  $('nfInfo').textContent=saved?`Konum: ${saved.il} · ${saved.ilce}. Konumu değiştirirseniz vakitleri yeniden gösterin; hatırlatıcılar otomatik güncellenir.`:'Önce yukarıdan il ve ilçe seçip "Vakitleri Göster"e basın.';
+}
+
+function bind(){
+  const ln=LN();
+  $('nfEnabled').onchange=async()=>{
+    const s=load(),on=$('nfEnabled').checked;
+    if(!ln){$('nfEnabled').checked=false;return}
+    if(on){
+      let perm=await ln.checkPermissions();
+      if(perm.display!=='granted')perm=await ln.requestPermissions();
+      if(perm.display!=='granted'){
+        $('nfEnabled').checked=false;
+        status('Bildirim izni verilmedi. Telefon ayarlarından Namaz Rehberi için bildirimleri açabilirsiniz.',true);
+        return;
+      }
+      try{
+        const ex=await ln.checkExactNotificationSetting();
+        if(ex.exact_alarm!=='granted'){
+          status('Bildirimlerin tam vaktinde çalması için açılan ekranda "Alarmlar ve hatırlatıcılar" iznini verin, sonra uygulamaya dönün.',true);
+          await ln.changeExactNotificationSetting();
+        }
+      }catch(e){}
+    }
+    s.enabled=on;save(s);renderUI();schedule();
+  };
+  $('nfLead').onchange=()=>{const s=load();s.lead=Number($('nfLead').value);save(s);schedule()};
+  $('nfAtTime').onchange=()=>{const s=load();s.atTime=$('nfAtTime').checked;save(s);schedule()};
+  $('nfLock').onchange=()=>{const s=load();s.lock=$('nfLock').checked;save(s);schedule()};
+  $('nfTest').onclick=async()=>{
+    if(!ln)return;
+    try{
+      let perm=await ln.checkPermissions();
+      if(perm.display!=='granted')perm=await ln.requestPermissions();
+      if(perm.display!=='granted'){status('Bildirim izni verilmedi.',true);return}
+      await ensureChannels(ln);
+      await ln.schedule({notifications:[{id:TEST_ID,channelId:CH_REM,title:'Deneme bildirimi',body:'Telefonu kilitleyin; bu bildirim kilit ekranında görünmeli.',schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true}}]});
+      status('10 saniye sonra bir bildirim gelecek. Telefonu şimdi kilitleyip kilit ekranında görünüp görünmediğine bakın.');
+    }catch(e){status('Deneme bildirimi zamanlanamadı: '+((e&&e.message)||e),true)}
+  };
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderUI();
+  bind();
+  if(LN()&&load().enabled)schedule();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&LN()&&load().enabled)schedule();
+});
+})();
 </script>
 </body>
 </html>
