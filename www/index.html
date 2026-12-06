@@ -19,8 +19,13 @@ header{background:linear-gradient(160deg,#173d35,#24594c 70%,#2f7a63);color:#fff
 header h1{margin:4px 0 6px;font-size:2.2rem;letter-spacing:.01em}
 header p{margin:0;color:#d9e7df}
 .eyebrow{display:inline-block;font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:#f0d9a6;font-weight:700}
-nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fffaf0ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
+.navwrap{position:sticky;top:0;z-index:10;background:#fffaf0ee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav,.subnav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar,.subnav::-webkit-scrollbar{display:none}
+.subnav{display:none;padding-top:0;border-top:1px dashed var(--line);padding-top:8px}
+.subnav.show{display:flex}
+.subnav button{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.84rem;cursor:pointer;white-space:nowrap}
+.subnav button.active{background:#173d35;border-color:#173d35;color:#fff}
 nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap}
 nav button.active{background:var(--green);border-color:var(--green);color:#fff}
 main{max-width:880px;margin:0 auto;padding:20px 16px 40px}
@@ -126,7 +131,10 @@ a{color:#24594c}
 </style></head>
 <body>
 <header><div class="wrap"><div class="eyebrow">Hanefî mezhebine göre</div><h1>Namaz Rehberi</h1><p>Oku · Anlamını öğren · Namazın hareketlerini tanı</p></div></header>
-<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="baslangic">Başlangıç</button><button data-tab="sureler">Sureler</button><button data-tab="ruku">Rükû & Secde</button><button data-tab="oturus">Oturuş & Selam</button><button data-tab="kilinis">Namazın kılınışı</button><button data-tab="husu">Huşû & Dua</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
+<div class="navwrap">
+<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="namaz">Namaz</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
+<div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button></div>
+</div>
 <main>
 <section class="home" id="home">
 <div class="intro"><b>Bu rehber nasıl kullanılır?</b><br>Bir başlık seç. Her metinde Arapça yazılışı, Türkçe okunuşu ve anlamı ayrı ayrı gösterilir. İçerik Hanefî uygulamasını esas alan genel bir öğrenme rehberidir; mezhep içindeki ayrıntılar ve özel durumlar için ehil bir hocaya danış.</div>
@@ -157,7 +165,7 @@ a{color:#24594c}
 <section id="vakitlerSection" style="display:none">
 <div class="intro">
   <b>Namaz Vakitleri</b><br>
-  İl ve ilçe seçerek o günün vakitlerini görebilirsiniz. Vakitler Diyanet İşleri Başkanlığı hesaplama yöntemine (Aladhan API, method=13) göre hesaplanır ve Hanefî mezhebi (ikindi) esas alınır. Vakitler için internet bağlantısı gerekir; çevrimdışıyken son başarılı çekim gösterilir.
+  İl ve ilçe seçerek o günün vakitlerini görebilirsiniz. Vakitler Diyanet İşleri Başkanlığı hesaplama yöntemine (Aladhan API, method=13) göre hesaplanır; ikindi vakti Diyanet takviminde ilan edilen vakittir. Vakitler için internet bağlantısı gerekir; çevrimdışıyken son başarılı çekim gösterilir.
 </div>
 <div class="vakit-controls">
   <select id="ilSelect" aria-label="İl seçin"><option value="">İl seçin…</option></select>
@@ -466,22 +474,39 @@ function fallbackCopy(text,done){const a=document.createElement('textarea');a.va
 
 document.getElementById('back').onclick=()=>{stopQiraat();if('speechSynthesis' in window)speechSynthesis.cancel();detail.classList.remove('show');home.classList.remove('hide');document.getElementById('vakitlerSection').style.display='none';window.scrollTo(0,0)};
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+const subnav=document.getElementById('subnav');
+let lastSub='baslangic';
+function resetView(){
   stopQiraat();
-  document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n===b));
   document.getElementById('vakitlerSection').style.display='none';
   home.classList.remove('hide');
   detail.classList.remove('show');
-  const tab=b.dataset.tab;
+}
+function openSub(sub){
+  lastSub=sub;
+  subnav.querySelectorAll('button').forEach(n=>n.classList.toggle('active',n.dataset.sub===sub));
+  resetView();
+  if(sub==='sureler'){document.querySelector('[data-filter="sure"]').click()}
+  else if(sub==='baslangic'){document.querySelector('[data-filter="dua"]').click()}
+  else if(sub==='ruku'){document.querySelector('[data-filter="hareket"]').click()}
+  else if(sub==='oturus'){render('all','');tiles.innerHTML=items.filter(x=>['tahiyyat','salli','barik','rabbena','rabbena2','selam'].includes(x.id)).map(card).join('');bindCards()}
+  else if(sub==='kilinis'){showGuide()}
+  else if(sub==='husu'){showHusu()}
+}
+function openTab(tab){
+  const navBtn=document.querySelector(`nav button[data-tab="${tab}"]`);
+  document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n===navBtn));
+  subnav.classList.toggle('show',tab==='namaz');
+  if(tab==='namaz'){openSub(lastSub);return}
+  resetView();
+  subnav.querySelectorAll('button').forEach(n=>n.classList.remove('active'));
   if(tab==='home'){document.querySelector('[data-filter="all"]').click();document.getElementById('search').focus()}
-  else if(tab==='sureler'){document.querySelector('[data-filter="sure"]').click()}
-  else if(tab==='baslangic'){document.querySelector('[data-filter="dua"]').click()}
-  else if(tab==='ruku'){document.querySelector('[data-filter="hareket"]').click()}
-  else if(tab==='oturus'){render('all','');tiles.innerHTML=items.filter(x=>['tahiyyat','salli','barik','rabbena','rabbena2','selam'].includes(x.id)).map(card).join('');bindCards()}
-  else if(tab==='kilinis'){showGuide()}
-  else if(tab==='husu'){showHusu()}
   else if(tab==='vakitler'){showVakitler()}
-});
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+subnav.querySelectorAll('button').forEach(b=>b.onclick=()=>openSub(b.dataset.sub));
+const husuCardEl=document.getElementById('husuCard');
+if(husuCardEl)husuCardEl.onclick=()=>{openTab('namaz');openSub('husu');window.scrollTo(0,0)};
 
 document.querySelectorAll('.filter button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter button').forEach(n=>n.classList.toggle('active',n===b));render(b.dataset.filter,document.getElementById('search').value)});
 document.getElementById('search').oninput=e=>render(document.querySelector('.filter button.active').dataset.filter,e.target.value);
@@ -604,7 +629,7 @@ function showVakitler(){
     const tarih=`${gun}-${ay}-${yil}`;
     const cacheKey=`vakit_${il}_${ilce}_${tarih}`;
     vakitSonuc.innerHTML='<div class="vakit-now">Vakitler yükleniyor…</div>';
-    const url=`https://api.aladhan.com/v1/timings/${tarih}?latitude=${lat}&longitude=${lng}&method=13&school=1`;
+    const url=`https://api.aladhan.com/v1/timings/${tarih}?latitude=${lat}&longitude=${lng}&method=13&school=0`;
     let data=null,fromCache=false;
     try{
       const res=await fetch(url);
@@ -642,7 +667,7 @@ function showVakitler(){
       <div class="vakit-card">
         ${rows.map(([n,v])=>`<div class="vakit-row"><span class="v-name">${n}</span><span class="v-time">${v}</span></div>`).join('')}
       </div>
-      <p class="vakit-note">Hesaplama: Aladhan API · method=13 (Diyanet) · school=1 (Hanefî ikindi)${tz?` · ${tz}`:''}${hijri?` · ${hijri}`:''}</p>
+      <p class="vakit-note">Hesaplama: Aladhan API · method=13 (Diyanet) · ikindi: Diyanet takvimi${tz?` · ${tz}`:''}${hijri?` · ${hijri}`:''}</p>
     `;
     try{
       localStorage.setItem('sonVakit',JSON.stringify({il,ilce,tarih,timings:t}));
