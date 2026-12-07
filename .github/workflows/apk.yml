@@ -49,6 +49,13 @@ jobs:
         mkdir -p android/app/src/main/res/drawable
         cp resources/ic_stat_namaz.xml android/app/src/main/res/drawable/ic_stat_namaz.xml
 
+    - name: App launcher icon
+      run: |
+        R=android/app/src/main/res
+        find "$R" -name 'ic_launcher*' \( -name '*.webp' -o -name '*.png' -o -name '*.xml' \) -path '*mipmap*' -delete
+        cp -r resources/icon/android/. "$R"/
+        ls "$R"/mipmap-xxxhdpi
+
     - name: Capacitor sync
       run: npx cap sync android
 

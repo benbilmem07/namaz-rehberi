@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A7A63"/><stop offset="1" stop-color="#173D35"/></linearGradient></defs><rect width="108" height="108" fill="url(#b)"/>
+<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF6E6"/><stop offset="1" stop-color="#E6DDC2"/></linearGradient></defs>
+<!-- minareler -->
+<g fill="url(#g2)">
+<rect x="25" y="50" width="5" height="32"/><path d="M24 50 L27.5 41 L31 50Z"/><rect x="23.5" y="58" width="8" height="1.8"/>
+<rect x="78" y="50" width="5" height="32"/><path d="M77 50 L80.5 41 L84 50Z"/><rect x="76.5" y="58" width="8" height="1.8"/>
+<!-- kubbe -->
+<path d="M34 72 C34 58 43 49 54 49 C65 49 74 58 74 72Z"/>
+<rect x="31" y="72" width="46" height="10" rx="1"/>
+</g>
+<!-- kapı kemeri -->
+<path d="M49 82 V76 C49 72.5 51 71 54 71 C57 71 59 72.5 59 76 V82Z" fill="#1F5546"/>
+<!-- hilal -->
+<path d="M54 30.5 a6.2 6.2 0 1 0 4.2 10.4 a5 5 0 1 1 -4.2 -10.4Z" fill="#E3B65A" transform="translate(0,-3)"/>
+<rect x="53.4" y="37.5" width="1.2" height="12" fill="#E3B65A"/>
+</svg>
