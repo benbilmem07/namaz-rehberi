@@ -769,7 +769,7 @@ function showVakitler(){
       vakitSonuc.innerHTML='<div class="warn">Vakitler alınamadı. İnternet bağlantını kontrol edin. Daha önce başarıyla çekilmiş bir kayıt da bulunamadı.</div>';
       return;
     }
-    const t=data.data.timings;
+    const t=fixT(data.data.timings);
     const rows=[
       ['İmsak',t.Imsak],
       ['Güneş',t.Sunrise],
@@ -800,6 +800,8 @@ function showVakitler(){
 })();
 
 // === SIRADAKİ NAMAZ VE GERİ SAYIM ===
+// Diyanet'te İmsak = Fecr (Fajr). Aladhan'ın 'Imsak' alanı Fecr'den 10 dk öncedir; Fajr kullanılır.
+function fixT(t){if(t&&t.Fajr&&/\d/.test(t.Fajr)){t=Object.assign({},t);t.Imsak=t.Fajr}return t}
 const PRAYER_ORDER=[
   {key:'Imsak',name:'İmsak'},
   {key:'Sunrise',name:'Güneş'},
@@ -820,6 +822,7 @@ function updateNextPrayer(){
   let saved=null;
   try{saved=JSON.parse(localStorage.getItem('sonVakit')||'null')}catch(e){}
   if(!saved||!saved.timings)return;
+  saved.timings=fixT(saved.timings);
   const card=document.getElementById('nextPrayerCard');
   if(!card)return;
   const now=new Date();
@@ -977,6 +980,7 @@ async function collectDays(count,saved,coord,from){
     if(!(mk in months))months[mk]=await monthData(coord.lat,coord.lng,d.getFullYear(),d.getMonth()+1);
     let t=months[mk]&&months[mk][dayKey(d)];
     if(!t&&saved&&saved.tarih===dayKey(d))t=saved.timings;
+    t=fixT(t);
     const list=t?PR.map(p=>({p,hm:parseHM(t[p.key])})):null;
     days.push({d,list:list&&list.every(x=>x.hm)?list.map(x=>({p:x.p,hm:x.hm,when:at(d,x.hm)})):null});
   }
