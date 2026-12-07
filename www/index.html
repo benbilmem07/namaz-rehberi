@@ -72,7 +72,7 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .bvCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
 .bvCard:last-child{border-bottom:0}.bvCard:hover,.bvCard:active{background:#f6f0e0}
 .bvCard img{width:76px;height:76px;flex:none;border-radius:14px;object-fit:cover;background:#e6dfcc}
-.bvTxt{display:flex;flex-direction:column;gap:4px;min-width:0}.bvTxt b{font-size:1.02rem;color:#173d35}.bvKisa{font-size:.98rem}
+.bvTxt{display:flex;flex-direction:column;gap:4px;min-width:0}.bvTxt b{font-size:1.02rem;color:#173d35}.bvKisa{font-size:.95rem;line-height:1.45}
 .station.vacip{border-left-color:#a7803f}
 .station.sunnet{border-left-color:#3f7d8a}
 .station.nafile{border-left-color:#8aa396}
@@ -708,12 +708,12 @@ return [
 ];})();
 function bvShell(html){home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';document.getElementById('detailContent').innerHTML=html;window.scrollTo(0,0)}
 function showBesVakit(){
-  bvShell(`<div class="tag">Hanefî mezhebine göre</div><h2>Beş vakit namaz</h2><div class="bvList">`+bvNamazlar.map(n=>`<button type="button" class="bvCard" data-bv="${n.id}"><img src="img/bv_${n.id}.webp" alt="" loading="lazy" style="object-position:${n.pos}"><span class="bvTxt"><b>${n.ad} (${n.rekat} Rekât)</b><span class="bvKisa">${n.kisa}</span><span class="small">Kısa tanıtım ve ayrıntılı kılınış rehberi</span></span></button>`).join('')+`</div>`);
+  bvShell(`<div class="tag">Hanefî mezhebine göre</div><h2>Beş vakit namaz</h2><div class="bvList">`+bvNamazlar.map(n=>`<button type="button" class="bvCard" data-bv="${n.id}"><img src="img/bv_${n.id}.webp" alt="" loading="lazy" style="object-position:${n.pos}"><span class="bvTxt"><b>${n.ad} (${n.rekat} Rekât)</b><span class="bvKisa">${n.ozet}</span><span class="small">Kısa tanıtım ve ayrıntılı kılınış rehberi</span></span></button>`).join('')+`</div>`);
   document.querySelectorAll('.bvCard').forEach(b=>b.onclick=()=>showBesVakitDetay(b.dataset.bv));
 }
 function showBesVakitDetay(id){
   const n=bvNamazlar.find(x=>x.id===id);if(!n)return;
-  bvShell(`<button type="button" class="back" id="bvGeri">← Beş vakit namaz</button><div class="tag">${n.baslik||n.ad+' · '+n.rekat+' rekât'}</div><h2>${n.ad}nın Kılınışı</h2><div class="intro">${n.ozet}</div><div class="intro">${n.giris}</div>`+
+  bvShell(`<button type="button" class="back" id="bvGeri">← Beş vakit namaz</button><div class="tag">${n.baslik||n.ad+' · '+n.rekat+' rekât'}</div><h2>${n.ad}nın Kılınışı</h2><div class="intro">${n.giris}</div>`+
   n.bolumler.map(b=>`<h3 class="grp">${b.h}</h3>${b.not?`<p class="small">${b.not}</p>`:''}`+b.adimlar.map((a,i)=>`<article class="station"><span class="num">${i+1}</span><h3>${a.t}</h3><p>${a.d}</p></article>`).join('')).join(''));
   document.getElementById('bvGeri').onclick=showBesVakit;
 }
