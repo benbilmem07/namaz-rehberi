@@ -637,7 +637,37 @@ ${st}
 <p class="small">Bu bölüm genel bir öğrenme rehberidir. Hanefî mezhebi içindeki görüş farkları ve özel durumlar için ehil bir hocaya veya Diyanet'in fetva hattına danış.</p>`;window.scrollTo(0,0)}
 
 // ===== Beş vakit namaz =====
-const bvNamazlar=[
+const bvNamazlar=(()=>{
+const SUB='Sübhâneke, Eûzü-Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.';
+const R='Ayağa kalkılır; Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.';
+const SON='Son oturuşta Ettehiyyâtü, Salli, Bârik ve Rabbenâ duaları okunup selam verilir.';
+const SON2='Oturulup Ettehiyyâtü, Salli, Bârik ve Rabbenâ duaları okunarak selam verilir.';
+const FD='Yalnızca Besmele ve Fâtiha okunur';
+const niyet=(v,tur)=>`“Niyet ettim Allah rızası için bugünkü ${v} namazının ${tur} kılmaya” diye niyet edilip tekbir alınır. `;
+const kamet='Erkekler kamet getirir. ';
+const sunnet4=(v,tur)=>[
+ {t:'Niyet ve 1. Rekât',d:niyet(v,tur)+SUB},
+ {t:'2. Rekât ve İlk Oturuş',d:R+' İlk oturuşta yalnızca Ettehiyyâtü okunup 3. rekâta kalkılır.'},
+ {t:'3. Rekât',d:'Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
+ {t:'4. Rekât, Son Oturuş ve Selam',d:R+' '+SON}];
+const sunnet4g=(v,tur,ilkOt)=>[
+ {t:'Niyet ve 1. Rekât',d:niyet(v,tur)+SUB},
+ {t:'2. Rekât ve İlk Oturuş',d:R+' '+ilkOt},
+ {t:'3. Rekât',d:'Ayağa kalkıldığında önce Sübhâneke okunur, ardından Eûzü-Besmele, Fâtiha ve zamm-ı sûre okunarak rükû ve iki secde yapılır.'},
+ {t:'4. Rekât, Son Oturuş ve Selam',d:R+' '+SON}];
+const farz4=(v,ogle)=>[
+ {t:'Kamet, Niyet ve 1. Rekât',d:kamet+niyet(v,'farzını')+SUB},
+ {t:'2. Rekât ve İlk Oturuş',d:R+(ogle?' İlk oturuşta yalnızca Ettehiyyâtü okunup 3. rekâta kalkılır.':' İlk oturuşta yalnızca Ettehiyyâtü okunur.')},
+ {t:'3. Rekât',d:ogle?FD+' (zamm-ı sûre eklenmez); rükû ve iki secde yapılır.':FD+' (zamm-ı sûre yok); rükû ve iki secde yapılır.'},
+ {t:'4. Rekât, Son Oturuş ve Selam',d:(ogle?'Ayağa kalkılır; yalnızca Besmele ve Fâtiha okunur (zamm-ı sûre eklenmez); rükû ve iki secde yapılır. ':FD+' (zamm-ı sûre yok); rükû ve iki secde yapılır. ')+SON}];
+const sunnet2=(v,tur)=>[
+ {t:'Niyet ve 1. Rekât',d:niyet(v,tur)+SUB},
+ {t:'2. Rekât, Son Oturuş ve Selam',d:R+' '+SON2}];
+const vitir=[
+ {t:'Niyet ve 1. Rekât',d:'“Niyet ettim Allah rızası için bugünkü vitir namazını kılmaya” diye niyet edilip tekbir alınır. '+SUB},
+ {t:'2. Rekât ve İlk Oturuş',d:R+' İlk oturuşta yalnızca Ettehiyyâtü okunup 3. rekâta kalkılır.'},
+ {t:'3. Rekât (Kunut Tekbiri), Son Oturuş ve Selam',d:'Ayağa kalkılır; Besmele, Fâtiha ve zamm-ı sûre okunur. Rükûya eğilmeden önce “Allâhu Ekber” diyerek eller kulak hizasına kaldırılır ve tekrar bağlanır. Ayakta Kunut duaları okunduktan sonra rükû ve iki secde yapılır. '+SON}];
+return [
 {id:'sabah',ad:'Sabah Namazı',rekat:4,
  ozet:'Sabah namazı, güne Allah’ı anarak başlamanın ve O’nun huzurunda kulluğumuzu göstermenin en güzel yoludur. Bu namaz, kalbe huzur verir, bereketi artırır ve müminin gününe manevi bir aydınlık katar.',
  giris:'Sabah namazı önce 2 rekât sünnet, ardından 2 rekât farz olarak kılınır.',
@@ -649,18 +679,37 @@ const bvNamazlar=[
   {h:'B. 2 Rekât Farz',adimlar:[
    {t:'Kamet, Niyet ve 1. Rekât',d:'Erkekler kamet getirir. “Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya” diye niyet edilip tekbir alınır. Sübhâneke, Eûzü-Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
    {t:'2. Rekât',d:'Ayağa kalkılır; Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
-   {t:'Son Oturuş ve Selam',d:'Oturulur; Ettehiyyâtü, Allâhumme Salli, Allâhumme Bârik ve Rabbenâ duaları okunup sağa ve sola selam verilir.'}]}
- ]}
-];
+   {t:'Son Oturuş ve Selam',d:'Oturulur; Ettehiyyâtü, Allâhumme Salli, Allâhumme Bârik ve Rabbenâ duaları okunup sağa ve sola selam verilir.'}]}]},
+{id:'ogle',ad:'Öğle Namazı',rekat:10,
+ ozet:'Öğle namazı, günlük hayatın telaşı içinde Allah’ı hatırlamak ve O’na yönelmek için güzel bir fırsattır. Günün ortasında ruhumuza huzur verir, kalbimizi manevi yönden güçlendirir.',
+ giris:'Öğle namazı sırasıyla 4 rekât ilk sünnet, 4 rekât farz ve 2 rekât son sünnet olarak kılınır.',
+ bolumler:[{h:'4 Rekât İlk Sünnet',adimlar:sunnet4('öğle','ilk sünnetini')},{h:'4 Rekât Farz',adimlar:farz4('öğle',true)},{h:'2 Rekât Son Sünnet',adimlar:sunnet2('öğle','son sünnetini')}]},
+{id:'ikindi',ad:'İkindi Namazı',rekat:8,
+ ozet:'İkindi namazı, günün sonuna yaklaşırken Rabbimizi unutmamayı ve kulluk görevimizi ihmal etmemeyi hatırlatır. Müminin sabrını, şükrünü ve manevi bağlılığını pekiştirir.',
+ giris:'İkindi namazı 4 rekât sünnet ve 4 rekât farz olarak kılınır. İkindinin sünneti gayr-i müekked olduğu için ilk oturuşu ve 3. rekât başlangıcı öğle sünnetinden farklıdır.',
+ bolumler:[{h:'4 Rekât Sünnet',adimlar:sunnet4g('ikindi','sünnetini','İlk oturuşta Ettehiyyâtü ile birlikte Allâhumme Salli ve Allâhumme Bârik duaları da okunur.')},{h:'4 Rekât Farz',adimlar:farz4('ikindi',false)}]},
+{id:'aksam',ad:'Akşam Namazı',rekat:5,
+ ozet:'Akşam namazı, geçen günün nimetleri için Allah’a şükretmenin ve O’na sığınmanın güzel bir vesilesidir. Günün yorgunluğunu geride bırakırken kalbe huzur ve gönle ferahlık verir.',
+ giris:'Akşam namazında önce 3 rekât farz, ardından 2 rekât sünnet kılınır.',
+ bolumler:[{h:'3 Rekât Farz',adimlar:[
+   {t:'Kamet, Niyet ve 1. Rekât',d:kamet+niyet('akşam','farzını')+SUB},
+   {t:'2. Rekât ve İlk Oturuş',d:R+' İlk oturuşta yalnızca Ettehiyyâtü okunup 3. rekâta kalkılır.'},
+   {t:'3. Rekât, Son Oturuş ve Selam',d:FD+' (zamm-ı sûre yok); rükû ve iki secde yapılır. '+SON}]},
+  {h:'2 Rekât Sünnet',adimlar:sunnet2('akşam','sünnetini')}]},
+{id:'yatsi',ad:'Yatsı Namazı',rekat:10,baslik:'Yatsı Namazı (10 Rekât) ve Vitir Namazı (3 Rekât)',
+ ozet:'Yatsı namazı, günü Allah’a kulluk ederek tamamlamanın ve O’na tevekkül etmenin güzel bir ifadesidir. Müminin gönlünü huzurla doldurur ve geceyi ibadet bilinciyle karşılamasına vesile olur.',
+ giris:'Yatsı namazı 4 rekât ilk sünnet, 4 rekât farz ve 2 rekât son sünnet olarak kılınır; ardından vacip olan 3 rekât vitir namazı eda edilir.',
+ bolumler:[{h:'4 Rekât İlk Sünnet',not:'Yatsının ilk sünneti de ikindi sünneti gibi gayr-i müekked sünnettir:',adimlar:sunnet4g('yatsı','ilk sünnetini','İlk oturuşta Ettehiyyâtü, Allâhumme Salli ve Allâhumme Bârik duaları okunur.')},{h:'4 Rekât Farz',adimlar:farz4('yatsı',false)},{h:'2 Rekât Son Sünnet',adimlar:sunnet2('yatsı','son sünnetini')},{h:'3 Rekât Vitir Namazı (Vacip)',adimlar:vitir}]}
+];})();
 function bvShell(html){home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';document.getElementById('detailContent').innerHTML=html;window.scrollTo(0,0)}
 function showBesVakit(){
-  bvShell(`<div class="tag">Hanefî mezhebine göre</div><h2>Beş vakit namaz</h2>`+bvNamazlar.map(n=>`<button class="feature bvCard" data-bv="${n.id}"><h3>${n.ad} (${n.rekat} Rekât)</h3><div class="small">${n.ozet}</div><div class="tag" style="margin-top:10px">Detaylı bilgi için dokunun</div></button>`).join(''));
+  bvShell(`<div class="tag">Hanefî mezhebine göre</div><h2>Beş vakit namaz</h2>`+bvNamazlar.map(n=>`<button class="feature bvCard" data-bv="${n.id}"><h3>${n.baslik||n.ad+' ('+n.rekat+' Rekât)'}</h3><div class="small">${n.ozet}</div><div class="tag" style="margin-top:10px">Detaylı bilgi için dokunun</div></button>`).join(''));
   document.querySelectorAll('.bvCard').forEach(b=>b.onclick=()=>showBesVakitDetay(b.dataset.bv));
 }
 function showBesVakitDetay(id){
   const n=bvNamazlar.find(x=>x.id===id);if(!n)return;
-  bvShell(`<button type="button" class="back" id="bvGeri">← Beş vakit namaz</button><div class="tag">${n.ad} · ${n.rekat} rekât</div><h2>${n.ad}nın Kılınışı</h2><div class="intro">${n.giris}</div>`+
-  n.bolumler.map(b=>`<h3 class="grp">${b.h}</h3>`+b.adimlar.map((a,i)=>`<article class="station"><span class="num">${i+1}</span><h3>${a.t}</h3><p>${a.d}</p></article>`).join('')).join(''));
+  bvShell(`<button type="button" class="back" id="bvGeri">← Beş vakit namaz</button><div class="tag">${n.baslik||n.ad+' · '+n.rekat+' rekât'}</div><h2>${n.ad}nın Kılınışı</h2><div class="intro">${n.giris}</div>`+
+  n.bolumler.map(b=>`<h3 class="grp">${b.h}</h3>${b.not?`<p class="small">${b.not}</p>`:''}`+b.adimlar.map((a,i)=>`<article class="station"><span class="num">${i+1}</span><h3>${a.t}</h3><p>${a.d}</p></article>`).join('')).join(''));
   document.getElementById('bvGeri').onclick=showBesVakit;
 }
 
