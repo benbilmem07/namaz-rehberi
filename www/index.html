@@ -154,7 +154,7 @@ a{color:#24594c}
 <header><div class="wrap"><div class="eyebrow">Hanefî mezhebine göre</div><h1>Namaz Rehberi</h1><p>Oku · Anlamını öğren · Namazın hareketlerini tanı</p></div></header>
 <div class="navwrap">
 <nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="namaz">Namaz</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
-<div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button><button data-sub="turler">Namaz Türleri</button></div>
+<div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button><button data-sub="besvakit">Beş Vakit Namaz</button></div>
 </div>
 <main>
 <section class="home" id="home">
@@ -543,7 +543,7 @@ function openSub(sub){
   else if(sub==='oturus'){render('all','');tiles.innerHTML=items.filter(x=>['tahiyyat','salli','barik','rabbena','rabbena2','selam'].includes(x.id)).map(card).join('');bindCards()}
   else if(sub==='kilinis'){showGuide()}
   else if(sub==='husu'){showHusu()}
-  else if(sub==='turler'){showTurler()}
+  else if(sub==='besvakit'){showBesVakit()}
 }
 function openTab(tab){
   const navBtn=document.querySelector(`nav button[data-tab="${tab}"]`);
@@ -636,75 +636,33 @@ ${st}
 </ul>
 <p class="small">Bu bölüm genel bir öğrenme rehberidir. Hanefî mezhebi içindeki görüş farkları ve özel durumlar için ehil bir hocaya veya Diyanet'in fetva hattına danış.</p>`;window.scrollTo(0,0)}
 
-// ===== Namaz türleri (Hanefî): farz, vâcip, sünnet, nafile =====
-const turSections=[
-{cls:'',title:'1. Farz namazlar',def:'Allah’ın kesin olarak emrettiği namazlardır. Yapılması büyük sevap, mazeretsiz terk edilmesi ise büyük günahtır.',groups:[
- {h:'Farz-ı ayn: her Müslümana bireysel olarak farz olanlar',items:[
-  {t:'Beş vakit namaz',rk:'Sabah 2 · Öğle 4 · İkindi 4 · Akşam 3 · Yatsı 4 rekât',d:'Yolculuk (seferîlik) hâlinde dört rekâtlı farzlar ikişer rekât kılınır; sabah ve akşam namazlarında kısaltma yapılmaz.',src:'el-Kâsânî, Bedâiu’s-Sanâî, c. 1, “Salâtü’l-Müsâfir”'},
-  {t:'Cuma namazı',rk:'2 rekât',d:'Cuma günü öğle vaktinde, şartları taşıyan kimselere cemaatle kılınması farz olan namazdır.',src:'Kur’an-ı Kerim, Cuma Suresi, 9; el-Hidâye, “Salâtü’l-Cuma”'}]},
- {h:'Farz-ı kifâye: toplumun bir kısmının kılmasıyla diğerlerinden düşenler',items:[
-  {t:'Cenaze namazı',rk:'4 tekbir',d:'Vefat eden bir Müslüman için ayakta, rükû ve secde yapılmadan dört tekbirle kılınan, dua niteliğindeki namazdır. Bir grup Müslüman kıldığında diğerlerinden sorumluluk düşer.',src:'el-İhtiyâr, “Salâtü’l-Cenâiz”'}]}]},
-{cls:'vacip',title:'2. Vâcip namazlar',def:'Hanefî mezhebine özgü olan bu kategori, farz kadar kesin olmamakla birlikte çok güçlü delillerle sabit olan emirlerdir. Terk edilmesi günahtır ve vakti geçerse kazası gerekir.',groups:[{h:'',items:[
-  {t:'Vitir namazı',rk:'3 rekât',d:'Yatsı namazından sonra kılınır. Üçüncü rekâtta rükûdan önce tekbir alınır ve Kunut duaları okunur.',src:'el-Hidâye, “Bâbü’l-Vitr”'},
-  {t:'Bayram namazları',rk:'2’şer rekât',d:'Ramazan ve Kurban bayramlarının ilk günü güneş doğduktan sonra cemaatle kılınır.',src:'el-İhtiyâr, “Salâtü’l-Îdeyn”'},
-  {t:'Adak (nezir) namazı',rk:'',d:'Kişinin Allah’a söz vererek kendi üzerine borç kıldığı namazdır.',src:'İbn Âbidîn, Reddü’l-Muhtâr, “Bâbü’n-Nezr”'},
-  {t:'Bozulan nafile namazın kazası',rk:'',d:'Başlanıp herhangi bir sebeple bozulan nafile namazı yeniden kılmak Hanefî mezhebine göre vâciptir.',src:'el-Hidâye, “Bâbü’n-Nevâfil”'}]}]},
-{cls:'sunnet',title:'3. Sünnet namazlar',def:'Peygamber Efendimizin (s.a.v.) farz namazlara bağlı olarak kıldığı namazlardır.',groups:[{h:'',items:[
-  {t:'Sünnet-i müekkede (kuvvetli sünnet)',rk:'',d:'Peygamberimizin devamlı kıldığı, mazeretsiz bırakılması hoş karşılanmayan namazlardır: <b>Sabah sünneti</b> (2), <b>Öğle</b> ilk (4) ve son (2), <b>Akşam</b> son (2), <b>Yatsı</b> son (2), <b>Cuma</b> ilk (4) ve son (4), Ramazan gecelerinde kılınan <b>Teravih</b> namazı (20 rekât).',src:'İbn Âbidîn, Reddü’l-Muhtâr, “Bâbü’l-Vitr ve’n-Nevâfil”'},
-  {t:'Sünnet-i gayr-i müekkede (mendup sünnet)',rk:'',d:'Peygamberimizin bazen kılıp bazen terk ettiği namazlardır: <b>İkindi</b> ilk sünneti (4) ve <b>Yatsı</b> ilk sünneti (4). İlk oturuşta Salli-Bârik okunur, 3. rekâta kalkınca Sübhaneke ile başlanır.',src:'el-İhtiyâr, “Bâbü’n-Nevâfil”'}]}]},
-{cls:'nafile',title:'4. Nafile (gönüllü) namazlar',def:'Kulun Allah’a yakınlaşmak için gönüllü kıldığı namazlardır.',groups:[
- {h:'Vakte bağlı nafileler',items:[
-  {t:'Teheccüd',rk:'2–8 rekât',d:'Yatsıdan sonra uyuyup gece kalkarak kılınan namazdır.',src:'Sahîh-i Buhârî, Teheccüd 1; el-Hidâye'},
-  {t:'İşrak',rk:'2 rekât',d:'Güneş doğup kerahet vakti çıktıktan (yaklaşık 45 dakika) sonra kılınan namazdır.',src:'Sünen-i Tirmizî, Cuma 59'},
-  {t:'Duha (kuşluk)',rk:'2–12 rekât',d:'Güneşin yükselmesinden öğleye yaklaşık 45 dakika kalana kadar kılınan namazdır.',src:'Sahîh-i Müslim, Müsâfirîn 78; Reddü’l-Muhtâr'},
-  {t:'Evvabin',rk:'2–6 rekât',d:'Akşam namazından sonra kılınan namazdır.',src:'Sünen-i Tirmizî, Mevâkît 204; Reddü’l-Muhtâr'}]},
- {h:'Sebebe bağlı nafileler',items:[
-  {t:'Tahiyyetü’l-mescid',rk:'2 rekât',d:'Camiye girince oturmadan kılınan namazdır.',src:'Sahîh-i Buhârî, Salât 60'},
-  {t:'Abdest ve gusül şükrü',rk:'2 rekât',d:'Abdest veya gusül sonrası kılınan namazdır.',src:'Sahîh-i Müslim, Tahâret 17'},
-  {t:'Tevbe namazı',rk:'2 rekât',d:'Günah işlendikten sonra bağışlanma için kılınan namazdır.',src:'Sünen-i Ebû Dâvûd, Vitir 26'},
-  {t:'Sefer namazı',rk:'2 rekât',d:'Yolculuğa çıkarken ve dönerken kılınan namazdır.',src:'İbn Âbidîn, Reddü’l-Muhtâr'},
-  {t:'Küsuf ve hüsuf namazı',rk:'2 rekât',d:'Güneş (küsuf) ve Ay (hüsuf) tutulmalarında kılınan namazdır.',src:'Sahîh-i Buhârî, Küsûf 1; el-İhtiyâr'},
-  {t:'Tesbih namazı',rk:'4 rekât',d:'Özel tesbihatla kılınan namazdır.',src:'Sünen-i Ebû Dâvûd, Tatavvu 14; Sünen-i Tirmizî, Vitir 19'}]}]}
+// ===== Beş vakit namaz =====
+const bvNamazlar=[
+{id:'sabah',ad:'Sabah Namazı',rekat:4,
+ ozet:'Sabah namazı, güne Allah’ı anarak başlamanın ve O’nun huzurunda kulluğumuzu göstermenin en güzel yoludur. Bu namaz, kalbe huzur verir, bereketi artırır ve müminin gününe manevi bir aydınlık katar.',
+ giris:'Sabah namazı önce 2 rekât sünnet, ardından 2 rekât farz olarak kılınır.',
+ bolumler:[
+  {h:'A. 2 Rekât Sünnet',adimlar:[
+   {t:'Niyet ve 1. Rekât',d:'“Niyet ettim Allah rızası için bugünkü sabah namazının sünnetini kılmaya” diye niyet edilip iftitah tekbiri alınır. Sırasıyla Sübhâneke, Eûzü-Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
+   {t:'2. Rekât',d:'Ayağa kalkılır; Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
+   {t:'Son Oturuş ve Selam',d:'Oturulur; Ettehiyyâtü, Allâhumme Salli, Allâhumme Bârik ve Rabbenâ duaları okunup önce sağa, sonra sola selam verilir.'}]},
+  {h:'B. 2 Rekât Farz',adimlar:[
+   {t:'Kamet, Niyet ve 1. Rekât',d:'Erkekler kamet getirir. “Niyet ettim Allah rızası için bugünkü sabah namazının farzını kılmaya” diye niyet edilip tekbir alınır. Sübhâneke, Eûzü-Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
+   {t:'2. Rekât',d:'Ayağa kalkılır; Besmele, Fâtiha ve zamm-ı sûre okunur; rükû ve iki secde yapılır.'},
+   {t:'Son Oturuş ve Selam',d:'Oturulur; Ettehiyyâtü, Allâhumme Salli, Allâhumme Bârik ve Rabbenâ duaları okunup sağa ve sola selam verilir.'}]}
+ ]}
 ];
-function showTurler(){home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';
-const card=(x,cls)=>`<article class="station ${cls}"><h3>${x.t}${x.rk?` <span class="rk">${x.rk}</span>`:''}</h3><p>${x.d}</p><div class="src">Kaynak: ${x.src}</div></article>`;
-const body=turSections.map(s=>`<h2>${s.title}</h2><div class="intro">${s.def}</div>`+s.groups.map(g=>(g.h?`<h3 class="grp">${g.h}</h3>`:'')+g.items.map(x=>card(x,s.cls)).join('')).join('')).join('');
-document.getElementById('detailContent').innerHTML=`<div class="tag">Hanefî mezhebine göre</div><h2>Namaz türleri</h2>
-<div class="intro">Namaz, kulun Rabbiyle kurduğu en doğrudan bağdır. Günlük hayatta kıldığımız namazların her biri aynı derecede sorumluluk taşımaz: kimileri kesin bir emir, kimileri Peygamber Efendimizin (s.a.v.) güzel bir tavsiyesi, kimileri ise kulun kendi gönlünden koparak Allah’a yakınlaşmak için kıldığı ibadetlerdir. Hanefî mezhebinde namazlar dinî bağlayıcılık derecesine göre dört ana başlıkta toplanır: <b>farz, vâcip, sünnet ve nafile</b>. <span class="small">(el-Mevsılî, el-İhtiyâr; el-Mergînânî, el-Hidâye, “Salât” bölümleri)</span></div>
-<h2>Günün namazları ve rekâtları</h2>
-<div class="tablewrap"><table class="summary"><thead><tr><th>Vakit</th><th>Farzdan önceki sünnet</th><th>Farz</th><th>Farzdan sonraki sünnet</th><th>Vitir</th></tr></thead><tbody>
-<tr><td>Sabah</td><td>2 (müekkede)</td><td><b>2</b></td><td>–</td><td>–</td></tr>
-<tr><td>Öğle</td><td>4 (müekkede)</td><td><b>4</b></td><td>2 (müekkede)</td><td>–</td></tr>
-<tr><td>İkindi</td><td>4 (gayr-i müekkede)</td><td><b>4</b></td><td>–</td><td>–</td></tr>
-<tr><td>Akşam</td><td>–</td><td><b>3</b></td><td>2 (müekkede)</td><td>–</td></tr>
-<tr><td>Yatsı</td><td>4 (gayr-i müekkede)</td><td><b>4</b></td><td>2 (müekkede)</td><td>3 (vâcip)</td></tr>
-</tbody></table></div>
-<p class="small">Tablo, aşağıdaki bölümlerdeki bilgilerden derlenmiştir. Cuma, bayram ve teravih namazları ilgili başlıklarda ayrıca anlatılmıştır.</p>
-${body}
-<h2>5. İstihare ve Hâcet namazları</h2>
-<div class="intro">Bu iki namaz nafile namazlardandır; biri bir işte hayırlısını dilemek, diğeri bir ihtiyacın giderilmesini istemek için kılınır. Her ikisi de kerahet vakitleri dışında her zaman kılınabilir.</div>
-<article class="station nafile"><h3>İstihare namazı <span class="rk">2 rekât</span></h3>
-<p><b>Hükmü:</b> Diyanet’e göre mendup; çoğunluğa göre sünnettir.</p>
-<p><b>Kılınışı:</b> 1. rekâtta Fâtiha’dan sonra Kâfirûn, 2. rekâtta Fâtiha’dan sonra İhlâs suresi okunur (Hanefî, Mâlikî, Şâfiî). Namazdan sonra istihare duası okunur; dua “bu iş” denilen yerde kişinin kastettiği işi anarak yapılır.</p>
-<p><b>Kimler için:</b> Mübah ve mendup işlerde yapılır; farz, vâcip, haram ve mekruh işlerde istihare yapılmaz. Namaz kılınamıyorsa Hanbelîler dışındaki üç mezhepte yalnız dua yeterlidir.</p>
-<div class="warn">Rüyada renk görmeye göre karar vermek şahsî tecrübeye dayanır, dinî delili yoktur (TDV İslâm Ansiklopedisi). Esas olan, namaz ve duadan sonra kalpte oluşan meyil veya sıkıntı ile işin kolaylaşmasıdır. Kararsızlık sürerse yedi güne kadar tekrar görüşü Enes rivayetine dayanır ve zayıftır; sabit sünnet gibi sunulmamalıdır.</div>
-<h3 class="grp">İstihare duası</h3>
-<div class="arabic">اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ. اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي، فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِيَ الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ</div>
-<dl><dt>Okunuşu</dt><dd>Allâhümme innî estehîruke bi-ılmike ve estakdiruke bi-kudretike ve es'eluke min fadlikel azîm. Fe-inneke takdiru ve lâ akdir, ve ta'lemu ve lâ a'lem, ve ente allâmül ğuyûb. Allâhümme in künte ta'lemu enne hâzel emre hayrun lî fî dînî ve meâşî ve âkıbeti emrî fakdurhü lî ve yessirhü lî sümme bârik lî fîh. Ve in künte ta'lemu enne hâzel emre şerrun lî fî dînî ve meâşî ve âkıbeti emrî fasrifhü annî vasrifnî anh, vakdur liyel hayra haysü kâne sümme ardınî bih.</dd>
-<dt>Anlamı</dt><dd>Allahım! Senin ilminle senden hayırlısını diliyorum, kudretinle güç istiyorum ve büyük lütfundan istiyorum. Sen güç yetirirsin, ben yetiremem; sen bilirsin, ben bilemem; gaybları en iyi bilen sensin. Allahım! Bu işin dinim, hayatım ve işimin sonu için hayırlı olduğunu biliyorsan onu bana nasip et, kolaylaştır ve onda bana bereket ver. Eğer bu işin dinim, hayatım ve işimin sonu için kötü olduğunu biliyorsan onu benden, beni de ondan uzaklaştır; hayır neredeyse onu bana takdir et, sonra beni ona razı kıl.</dd></dl>
-<div class="src">Kaynak: Buhârî, Teheccüd 25 (1162), Daavât 48 (6382), Tevhîd 10 (7390); Ebû Dâvûd 1538; Tirmizî 480; Nesâî 3253 (bazı baskılarda 3255); İbn Mâce 1383. Dua metni Câbir b. Abdullah rivayetidir. Not: Taberânî, el-Mu’cemü’l-Kebîr 10421 rivayetinde iki rekât namaz zikredilmez.</div></article>
-<article class="station nafile"><h3>Hâcet namazı <span class="rk">2, 4 veya 12 rekât</span></h3>
-<p><b>Hükmü:</b> Müstehap nafile.</p>
-<p><b>Rekât görüşleri:</b> 2 rekât (bir Hanefî kavli; Mâlikî, Hanbelî ve Şâfiî’nin meşhur görüşü); 4 rekât (Hanefî mezhebinin genel görüşü olarak aktarılır; Kuveyt Fıkıh Ansiklopedisi 27/213, İbn Âbidîn 2/27-28 atfıyla); 12 rekât (İmam Gazâlî ve Hanefî mezhebindeki başka bir görüş).</p>
-<p><b>4 rekâtlık kılınış:</b> Yatsıdan sonra kılınır. 1. rekâtta Fâtiha ve 3 kez Âyetü’l-Kürsî; diğer üç rekâtın her birinde Fâtiha, İhlâs, Felak ve Nâs okunur. Namazdan sonra dua edilir ve ihtiyaç Allah’a arz edilir.</p>
-<p><b>Vakit:</b> Kerahet vakitleri dışında her zaman.</p>
-<div class="warn">Rekât ve sûre düzeni fıkhî uygulamadır; Peygamberimize nispet edilebilecek sahih bir hadisle sabit değildir. Namazdan sonra okunacak dua için TDV İslâm İlmihali 1’e başvurulabilir. Zayıf rivayetlere dayanan dualar bu bölüme alınmamıştır. İbn Mâce 1385’te (Osman b. Huneyf) iki rekât namaz ve dua geçer ve isnadı sahih bulunmuştur. 12 rekâtlık hacette secdede okunan özel zikirler doğrulanamadığı için buraya alınmadı.</div>
-<div class="src">Kaynaklar: Kur’ân Ansiklopedisi, “Hacet Namazı”; Sorularla İslâmiyet (Kuveyt Fıkıh Ansiklopedisi 27/212-213, İbn Âbidîn 2/27-28 atfıyla); TDV, İslâm İlmihali 1 (4 rekâtlık kılınış). Hadis kaydı: İbn Mâce 1385.</div></article>
-<article class="station nafile"><h3>Sıkıntı anında namaz (Salâtü’l-Feza) <span class="rk">en az 2 rekât</span></h3><p>Peygamberimizin sıkıntılı bir işle karşılaşınca namaza yöneldiği rivayetine dayanır (Ebû Dâvûd 1319; Elbânî hasen, Zübeyr Ali Zâî zayıf bulmuştur). Bu adla bilinen namaz için kesin rekât sayısı ve özel dua düzeni açık delille gösterilemez. Namazdan sonra kerb duası okunabilir:</p>
-<div class="arabic">لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ</div>
-<p class="small">Lâ ilâhe illallâhü’l-azîmü’l-halîm. Lâ ilâhe illallâhü rabbü’l-arşi’l-azîm. Lâ ilâhe illallâhü rabbü’s-semâvâti ve rabbü’l-ardı ve rabbü’l-arşi’l-kerîm.<br>Azîm ve Halîm olan Allah’tan başka ilâh yoktur. Büyük Arş’ın Rabbi olan Allah’tan başka ilâh yoktur. Göklerin Rabbi, yerin Rabbi ve şerefli Arş’ın Rabbi olan Allah’tan başka ilâh yoktur.</p>
-<div class="src">Kaynak: Ebû Dâvûd 1319 (namaz); Buhârî, Daavât 27 ve Müslim, Zikir 83 (kerb duası, İbn Abbâs, sahih)</div></article>
-<p class="small">Bu bölüm genel bir öğrenme rehberidir. Mezhep içindeki görüş farkları ve özel durumlar için ehil bir hocaya veya Diyanet’in fetva hattına danış.</p>`;window.scrollTo(0,0)}
+function bvShell(html){home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';document.getElementById('detailContent').innerHTML=html;window.scrollTo(0,0)}
+function showBesVakit(){
+  bvShell(`<div class="tag">Hanefî mezhebine göre</div><h2>Beş vakit namaz</h2>`+bvNamazlar.map(n=>`<button class="feature bvCard" data-bv="${n.id}"><h3>${n.ad} (${n.rekat} Rekât)</h3><div class="small">${n.ozet}</div><div class="tag" style="margin-top:10px">Detaylı bilgi için dokunun</div></button>`).join(''));
+  document.querySelectorAll('.bvCard').forEach(b=>b.onclick=()=>showBesVakitDetay(b.dataset.bv));
+}
+function showBesVakitDetay(id){
+  const n=bvNamazlar.find(x=>x.id===id);if(!n)return;
+  bvShell(`<button type="button" class="back" id="bvGeri">← Beş vakit namaz</button><div class="tag">${n.ad} · ${n.rekat} rekât</div><h2>${n.ad}nın Kılınışı</h2><div class="intro">${n.giris}</div>`+
+  n.bolumler.map(b=>`<h3 class="grp">${b.h}</h3>`+b.adimlar.map((a,i)=>`<article class="station"><span class="num">${i+1}</span><h3>${a.t}</h3><p>${a.d}</p></article>`).join('')).join(''));
+  document.getElementById('bvGeri').onclick=showBesVakit;
+}
 
 function showVakitler(){
   home.classList.add('hide');
