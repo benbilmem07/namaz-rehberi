@@ -1332,7 +1332,7 @@ function renderGunun(){
   const n=gun(new Date(2026,11,7),today0());
   const g=GUNLUK[((n%GUNLUK.length)+GUNLUK.length)%GUNLUK.length];
   const ayir=t=>{const m=t.match(/^[“"]?([\s\S]*?)[”"]?\s*\(([^()]*)\)\s*$/);return m?[m[1].trim(),m[2].trim()]:[t,'']};
-  [['dcAyet',g[0]],['dcHadis',g[1]],['dcDua',g[2]]].forEach(([id,t])=>{const [m,k]=ayir(t);$(id).textContent='“'+m+'”';$(id+'Src').textContent=k});
+  [['dcAyet',g[0]],['dcHadis',g[1]],['dcDua',g[2]]].forEach(([id,t])=>{const blk=$(id).parentNode;blk.style.display=t?'':'none';if(!t)return;const [m,k]=ayir(t);$(id).textContent='“'+m+'”';$(id+'Src').textContent=k});
   const h=$('dcHadis'),mo=$('dcMore');h.classList.add('clamp');
   mo.style.display=h.scrollHeight>h.clientHeight+2||h.textContent.length>220?'':'none';mo.textContent='Devamını oku';
   mo.onclick=()=>{const k=h.classList.toggle('clamp');mo.textContent=k?'Devamını oku':'Daha az göster'};
