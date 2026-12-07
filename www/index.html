@@ -68,6 +68,17 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .station .num{display:inline-block;background:var(--green);color:#fff;border-radius:20px;font-size:.75rem;font-weight:700;padding:2px 10px;margin-bottom:6px}
 .station.hacet .num{background:#a7803f}
 .station dl{margin:8px 0 0}.station dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8a744f;font-weight:750;margin-top:10px}.station dd{margin:2px 0 0}
+.todaybox,.datebox,.dailybox{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.dailybox{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.dailybox .arabic{font-size:1.6rem;line-height:2}.dailybox h3{margin:6px 0 2px}.dc-more{margin-top:8px;color:#24594c}
+.tb-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:10px;color:#173d35}
+.tt-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center}
+.tt-grid div{border-radius:10px;padding:8px 2px;background:#f4f0e3}.tt-grid span{display:block;font-size:.7rem;color:#5b6b63}.tt-grid b{font-size:.95rem;font-variant-numeric:tabular-nums}
+.tt-grid .cur{background:#173d35;color:#fff}.tt-grid .cur span{color:#f0d9a6}.tt-grid .nxt{outline:2px solid #2f7a63}
+.db-g{font-size:1.2rem;font-weight:750;color:#173d35}.db-h{color:#8a6a2b;font-weight:650;margin-top:2px}
+.db-sub{margin:12px 0 4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:#8a6a2b;font-weight:700}
+.db-list{list-style:none;margin:0 0 8px;padding:0}.db-list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eee7d6}.db-list li:last-child{border:0}
+.db-list .when{white-space:nowrap;color:#24594c;font-weight:650;font-size:.9rem}.db-list .sub{display:block;font-size:.8rem;color:#6b7a72}
 .howto ul{margin:8px 0 10px;padding-left:20px}.howto li{margin:6px 0}
 .bvList{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;overflow:hidden}
 .bvCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
@@ -184,6 +195,14 @@ a{color:#24594c}
     <button type="button" class="secondary" id="npNotify">Hatırlatıcı kur</button>
   </div>
 </div>
+
+<div class="todaybox" id="todayTimes" style="display:none"><div class="tb-head"><b>Bugünün vakitleri</b><span class="small" id="ttLoc"></span></div><div class="tt-grid" id="ttGrid"></div></div>
+
+<div class="datebox"><div class="db-top"><div><div class="db-g" id="dbG">—</div><div class="db-h" id="dbH"></div></div></div>
+<div class="db-sub">Yaklaşan mübarek günler</div><ul class="db-list" id="dbList"></ul>
+<div class="small">Tarihler Diyanet İşleri Başkanlığı dinî günler takvimine göre derlenmiştir; kandil geceleri, listedeki günün akşamı başlar. Ay başları hilal gözlemine göre bir gün değişebilir.</div></div>
+
+<button type="button" class="dailybox" id="dailyCard" style="display:none"><div class="tag" id="dcTag">Günün duası</div><h3 id="dcName"></h3><div class="arabic" id="dcAr" lang="ar"></div><div class="small" id="dcRead"></div><div id="dcMeaning"></div><div class="small dc-more">Tamamını açmak için dokun</div></button>
 
 <button class="feature" id="husuCard"><div class="tag">Yeni bölüm</div><h3>Namazda huşû, niyet ve dua yerleri</h3><div class="small">Namazın her duruşunda kalben ne düşünülür, hacet ve dualar nerede sunulur? Hanefî kaynaklarına göre derlendi.</div></button>
 <input class="search" id="search" placeholder="Sure veya dua ara…" aria-label="Sure veya dua ara">
@@ -1233,6 +1252,88 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'&&LN()&&anyOn())schedule();
 });
+})();
+</script>
+<script>
+/* ===== Ana sayfa: bugünün vakitleri, tarih ve mübarek günler, günün duası/ayeti ===== */
+(function(){
+const AY_H=['Muharrem','Safer','Rebiülevvel','Rebiülâhir','Cemaziyelevvel','Cemaziyelâhir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
+// Diyanet takviminden ay başlangıçları (1 Muharrem 1448 → 1 Rebiülevvel 1449)
+const AY_BASLARI=[['2026-06-16',1448,0],['2026-07-16',1448,1],['2026-08-14',1448,2],['2026-09-13',1448,3],['2026-10-12',1448,4],['2026-11-11',1448,5],['2026-12-10',1448,6],['2027-01-09',1448,7],['2027-02-08',1448,8],['2027-03-09',1448,9],['2027-04-07',1448,10],['2027-05-07',1448,11],['2027-06-06',1449,0],['2027-07-05',1449,1],['2027-08-03',1449,2]];
+const AY_SON='2027-09-01'; // Rebiülevvel 1449'un en erken bitişi; bundan sonrası için hicrî tarih gösterilmez
+const GUNLER=[
+ {d:'2026-12-10',n:'Regaib Kandili',k:'kandil'},
+ {d:'2027-01-04',n:'Miraç Kandili',k:'kandil'},
+ {d:'2027-01-22',n:'Berat Kandili',k:'kandil'},
+ {d:'2027-02-08',n:'Ramazan başlangıcı (ilk oruç)',not:'İlk teravih 7 Şubat akşamı'},
+ {d:'2027-03-05',n:'Kadir Gecesi',k:'kandil'},
+ {d:'2027-03-08',n:'Ramazan Bayramı arifesi'},
+ {d:'2027-03-09',e:'2027-03-11',n:'Ramazan Bayramı'},
+ {d:'2027-05-15',n:'Kurban Bayramı arifesi'},
+ {d:'2027-05-16',e:'2027-05-19',n:'Kurban Bayramı'},
+ {d:'2027-06-06',n:'Hicrî yılbaşı (1 Muharrem 1449)'},
+ {d:'2027-06-15',n:'Aşure Günü'},
+ {d:'2027-08-13',n:'Mevlid Kandili',k:'kandil'},
+ {d:'2027-11-29',n:'Üç Aylar başlangıcı'},
+ {d:'2027-12-02',n:'Regaib Kandili',k:'kandil'},
+ {d:'2027-12-24',n:'Miraç Kandili',k:'kandil'}
+];
+const pd=iso=>{const[a,b,c]=iso.split('-').map(Number);return new Date(a,b-1,c)};
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const gun=(a,b)=>Math.round((b-a)/86400000);
+const $=id=>document.getElementById(id);
+
+function hicri(t){
+  if(t<pd(AY_BASLARI[0][0])||t>=pd(AY_SON))return '';
+  let k=null;for(const a of AY_BASLARI){if(pd(a[0])<=t)k=a}
+  return (gun(pd(k[0]),t)+1)+' '+AY_H[k[2]]+' '+k[1];
+}
+function renderTarih(){
+  const t=today0();
+  if(!$('dbG'))return;
+  $('dbG').textContent=t.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'});
+  const h=hicri(t);$('dbH').textContent=h;$('dbH').style.display=h?'':'none';
+  const up=GUNLER.filter(g=>pd(g.e||g.d)>=t).slice(0,4);
+  $('dbList').innerHTML=up.length?up.map(g=>{
+    const a=pd(g.d),b=pd(g.e||g.d);let w;
+    if(t>=a&&t<=b)w=a<b?'Şimdi':(g.k==='kandil'?'Bu akşam':'Bugün');
+    else{const n=gun(t,a);w=n===1?(g.k==='kandil'?'Yarın akşam':'Yarın'):n+' gün sonra'}
+    const tar=a.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})+(a<b?' – '+b.toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):'');
+    return `<li><span>${g.n}<span class="sub">${tar}${g.not?' · '+g.not:''}</span></span><span class="when">${w}</span></li>`}).join(''):'<li><span class="sub">Takvim güncellemesi gerekiyor; yeni sürümde eklenecek.</span></li>';
+}
+function renderVakitler(){
+  let s=null;try{s=JSON.parse(localStorage.getItem('sonVakit')||'null')}catch(e){}
+  const box=$('todayTimes');if(!box)return;
+  if(!s||!s.timings){box.style.display='none';return}
+  const T=fixT(s.timings),now=new Date();
+  const at=k=>{const [h,m]=String(T[k]).split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d};
+  let cur=-1;PRAYER_ORDER.forEach((p,i)=>{if(at(p.key)<=now)cur=i});
+  const nxt=cur+1<PRAYER_ORDER.length?cur+1:-1;
+  $('ttGrid').innerHTML=PRAYER_ORDER.map((p,i)=>`<div class="${i===cur?'cur':i===nxt?'nxt':''}"><span>${p.name}</span><b>${String(T[p.key]).slice(0,5)}</b></div>`).join('');
+  $('ttLoc').textContent=s.il+' · '+s.ilce;
+  box.style.display='block';
+}
+function renderGunun(){
+  const c=$('dailyCard');if(!c||typeof items==='undefined')return;
+  const t=today0();const n=Math.floor((t-new Date(2026,0,1))/86400000);
+  const pool=items.filter(x=>x&&(x.kind==='dua'||(x.kind==='sure'&&typeof surahVerseData!=='undefined'&&surahVerseData[x.id])));
+  if(!pool.length)return;
+  const x=pool[((n%pool.length)+pool.length)%pool.length];
+  let ar=x.ar,read=x.read,meaning=x.meaning,tag='Günün duası',name=x.name;
+  if(x.kind==='sure'){
+    const v=surahVerseData[x.id],av=x.ar.split('۝').map(a=>a.trim()).filter(Boolean);
+    if(av.length!==v.read.length||av.length!==v.meaning.length)return;
+    const i=n%av.length;ar=av[i];read=v.read[i];meaning=v.meaning[i];tag='Günün ayeti';name=x.name+', '+(i+1)+'. ayet';
+  }
+  $('dcTag').textContent=tag;$('dcName').textContent=name;$('dcAr').textContent=ar;$('dcRead').textContent=read;$('dcMeaning').textContent=meaning;
+  c.style.display='block';c.onclick=()=>show(x.id);
+}
+function all(){renderTarih();renderVakitler();renderGunun()}
+const orig=window.updateNextPrayer;
+if(typeof orig==='function')window.updateNextPrayer=function(){orig.apply(this,arguments);renderVakitler()};
+document.addEventListener('DOMContentLoaded',all);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)all()});
+setInterval(()=>{renderVakitler();renderTarih()},60000);
 })();
 </script>
 </body>
