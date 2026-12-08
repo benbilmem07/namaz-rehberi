@@ -243,6 +243,9 @@ a{color:#24594c}
 <div class="nf-card" id="nfCard">
   <h3>Hatırlatıcı ve kilit ekranı</h3>
   <p class="small" id="nfInfo">Vakit öncesi hatırlatma ve kilit ekranında günlük vakit listesi için önce yukarıdan il/ilçe seçip vakitleri gösterin.</p>
+  <label class="nf-sw"><input type="checkbox" id="nfDaily"> <span><b>Günün içeriği:</b> her gün saat 11:00'de bildirim (1. gün ayet, 2. gün hadis, 3. gün dua)</span></label>
+  <div id="nfDailyStatus" class="small nf-status"></div>
+  <hr class="nf-hr">
   <label class="nf-sw"><input type="checkbox" id="nfLive"> <span><b>Canlı sayaç:</b> kilit ekranında ve bildirimde mevcut vakti, sıradaki vakte kalan süreyi ve günün tüm vakitlerini göster</span></label>
   <div id="nfLiveStatus" class="small nf-status"></div>
   <hr class="nf-hr">
@@ -968,8 +971,9 @@ const PR=[
 const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
 const DAYS=7, CH_REM='vakit-hatirlatma', CH_LIST='vakit-liste', TEST_ID=999;
+const CH_DAILY='gunun-icerigi', DAILY_BASE=90000000, DAILY_DAYS=30, DAILY_HOUR=11;
 const SKEY='nfAyar';
-const DEF={enabled:false,live:false,lead:15,atTime:false,lock:true,prayers:{Imsak:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true}};
+const DEF={enabled:false,live:false,daily:false,lead:15,atTime:false,lock:true,prayers:{Imsak:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true}};
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 
@@ -1098,6 +1102,43 @@ async function doCountdown(){
   liveStatus(`Canlı sayaç açık · ${saved.ilce} · yaklaşık ${Math.floor(future/6)} günlük vakit yüklendi.`+(exactOk?'':' Tam saat izni kapalı; vakit değişimi birkaç dakika gecikebilir.'),!exactOk);
 }
 
+function dailyParts(t){
+  const m=String(t).match(/^[“"]?([\s\S]*?)[”"]?\s*\(([^()]*)\)\s*$/);
+  return m?[m[1].trim(),m[2].trim()]:[String(t),''];
+}
+function dailyStatus(msg,warn){const el=$('nfDailyStatus');if(el){el.textContent=msg||'';el.style.color=warn?'#9a4a12':''}}
+// Günün içeriği: her gün 11:00; 1. gün ayet, 2. gün hadis, 3. gün dua (1. gün = 7 Aralık 2026). Önümüzdeki 30 gün önceden zamanlanır.
+async function doDaily(){
+  const ln=LN();
+  if(!ln)return;
+  const s=load();
+  try{
+    const pend=await ln.getPending();
+    const mine=(pend.notifications||[]).filter(n=>n.id>=DAILY_BASE);
+    if(mine.length)await ln.cancel({notifications:mine.map(n=>({id:n.id}))});
+  }catch(e){}
+  if(!s.daily){dailyStatus('');return}
+  const perm=await ln.checkPermissions();
+  if(perm.display!=='granted'){dailyStatus('Bildirim izni verilmemiş. Telefon ayarlarından Namaz Rehberi için bildirimleri açın.',true);return}
+  if(!window.GUNLUK||!GUNLUK.length){dailyStatus('İçerik yüklenemedi.',true);return}
+  await ln.createChannel({id:CH_DAILY,name:'Günün içeriği',description:'Her gün 11:00: ayet, hadis veya dua',importance:3,visibility:1,vibration:false});
+  const now=Date.now(),list=[],TITLES=['Günün ayeti','Günün hadisi','Günün duası'];
+  const start=Date.UTC(2026,11,7)/86400000;
+  for(let i=0;i<DAILY_DAYS;i++){
+    const d=new Date();d.setDate(d.getDate()+i);
+    const at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),DAILY_HOUR,0,0,0);
+    if(at.getTime()<=now+3000)continue;
+    const dayNum=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+    const n=dayNum-start,type=((n%3)+3)%3,row=GUNLUK[((n%GUNLUK.length)+GUNLUK.length)%GUNLUK.length];
+    if(!row||!row[type])continue;
+    const [text,src]=dailyParts(row[type]);
+    list.push({id:DAILY_BASE+dayNum,channelId:CH_DAILY,title:TITLES[type],body:'“'+text+'”'+(src?' — '+src:''),
+      largeBody:'“'+text+'”'+(src?'\n\n'+src:''),summaryText:TITLES[type],schedule:{at,allowWhileIdle:true}});
+  }
+  if(list.length)await ln.schedule({notifications:list});
+  dailyStatus(`Her gün 11:00'de bildirim gelecek · önümüzdeki ${list.length} gün zamanlandı.`);
+}
+
 let busy=false,again=false;
 function schedule(){
   if(busy){again=true;return Promise.resolve()}
@@ -1105,9 +1146,10 @@ function schedule(){
   return (async()=>{
     try{await doSchedule()}catch(e){status('Zamanlama hatası: '+((e&&e.message)||e),true)}
     try{await doCountdown()}catch(e){liveStatus('Sayaç hatası: '+((e&&e.message)||e),true)}
+    try{await doDaily()}catch(e){dailyStatus('Günün içeriği bildirimi zamanlanamadı: '+((e&&e.message)||e),true)}
   })().finally(()=>{busy=false;if(again){again=false;schedule()}});
 }
-function anyOn(){const s=load();return !!(s.enabled||s.live)}
+function anyOn(){const s=load();return !!(s.enabled||s.live||s.daily)}
 window.nfReschedule=()=>{if(anyOn())schedule()};
 
 async function doSchedule(){
@@ -1116,11 +1158,11 @@ async function doSchedule(){
   const s=load();
   // Önce bu uygulamanın daha önce zamanladıklarını temizle
   const pend=await ln.getPending();
-  const mine=(pend.notifications||[]).filter(n=>n.id>=1000);
+  const mine=(pend.notifications||[]).filter(n=>n.id>=1000&&n.id<DAILY_BASE);
   if(mine.length)await ln.cancel({notifications:mine.map(n=>({id:n.id}))});
   try{
     const dv=await ln.getDeliveredNotifications();
-    const old=(dv.notifications||[]).filter(n=>n.id>=1000&&(n.id-1000)%20===12);
+    const old=(dv.notifications||[]).filter(n=>n.id>=1000&&n.id<DAILY_BASE&&(n.id-1000)%20===12);
     if(old.length)await ln.removeDeliveredNotifications({notifications:old.map(n=>({id:n.id}))});
   }catch(e){}
   if(!s.enabled){status('Hatırlatıcılar kapalı.');return}
@@ -1192,6 +1234,8 @@ function renderUI(){
   box.querySelectorAll('input').forEach(i=>i.checked=!!s.prayers[i.dataset.k]);
   $('nfEnabled').checked=s.enabled&&!!ln;
   $('nfLive').checked=s.live&&!!CD()&&!!ln;
+  $('nfDaily').checked=!!s.daily&&!!ln;
+  if(!ln)$('nfDaily').disabled=true;
   $('nfLead').value=String(s.lead);
   $('nfAtTime').checked=!!s.atTime;
   $('nfLock').checked=!!s.lock;
@@ -1243,6 +1287,20 @@ function bind(){
     }
     s.live=on;save(s);schedule();
   };
+  $('nfDaily').onchange=async()=>{
+    const s=load(),on=$('nfDaily').checked;
+    if(!ln){$('nfDaily').checked=false;return}
+    if(on){
+      let ok=false;
+      try{ok=await ensureNotifAccess(ln)}catch(e){}
+      if(!ok){
+        $('nfDaily').checked=false;
+        dailyStatus('Bildirim izni verilmedi. Telefon ayarlarından Namaz Rehberi için bildirimleri açabilirsiniz.',true);
+        return;
+      }
+    }
+    s.daily=on;save(s);schedule();
+  };
   $('nfLead').onchange=()=>{const s=load();s.lead=Number($('nfLead').value);save(s);schedule()};
   $('nfAtTime').onchange=()=>{const s=load();s.atTime=$('nfAtTime').checked;save(s);schedule()};
   $('nfLock').onchange=()=>{const s=load();s.lock=$('nfLock').checked;save(s);schedule()};
@@ -1275,7 +1333,7 @@ document.addEventListener('visibilitychange',()=>{
 (function(){
 const AY_H=['Muharrem','Safer','Rebiülevvel','Rebiülâhir','Cemaziyelevvel','Cemaziyelâhir','Recep','Şaban','Ramazan','Şevval','Zilkade','Zilhicce'];
 // Diyanet takviminden ay başlangıçları (1 Muharrem 1448 → 1 Rebiülevvel 1449)
-const AY_BASLARI=[['2026-06-16',1448,0],['2026-07-16',1448,1],['2026-08-14',1448,2],['2026-09-13',1448,3],['2026-10-12',1448,4],['2026-11-11',1448,5],['2026-12-10',1448,6],['2027-01-09',1448,7],['2027-02-08',1448,8],['2027-03-09',1448,9],['2027-04-07',1448,10],['2027-05-07',1448,11],['2027-06-06',1449,0],['2027-07-05',1449,1],['2027-08-03',1449,2]];
+const AY_BASLARI=[['2026-06-16',1448,0],['2026-07-16',1448,1],['2026-08-14',1448,2],['2026-09-13',1448,3],['2026-10-12',1448,4],['2026-11-10',1448,5],['2026-12-10',1448,6],['2027-01-09',1448,7],['2027-02-08',1448,8],['2027-03-09',1448,9],['2027-04-07',1448,10],['2027-05-07',1448,11],['2027-06-06',1449,0],['2027-07-05',1449,1],['2027-08-03',1449,2]];
 const AY_SON='2027-09-01'; // Rebiülevvel 1449'un en erken bitişi; bundan sonrası için hicrî tarih gösterilmez
 const GUNLER=[
  {d:'2026-12-10',n:'Regaib Kandili',k:'kandil'},
