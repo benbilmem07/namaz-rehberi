@@ -862,7 +862,7 @@ window.addEventListener('scroll',()=>{
   if(resumeTimer||!detail.classList.contains('show'))return;
   resumeTimer=setTimeout(()=>{
     resumeTimer=null;
-    const root=document.querySelector('#detailContent .qAyetler');if(!root)return;
+    const root=document.querySelector('#detailContent .qAyetler');if(!root||window.scrollY<150)return;
     const no=Number(root.dataset.sure);
     for(const el of root.querySelectorAll('.qAyet')){if(el.getBoundingClientRect().bottom>90){resumeYaz(no,Number(el.dataset.ayah));break}}
   },400);
@@ -899,7 +899,6 @@ async function showSure(no,ayah){
   document.getElementById('stopAudio').onclick=stopQiraat;
   document.querySelectorAll('[data-audio-ayah]').forEach(b=>b.onclick=()=>playSingleAyah(no,Number(b.dataset.audioAyah)));
   const hedef=(ayah>1)?document.getElementById('ay'+ayah):null;
-  resumeYaz(no,ayah>1?ayah:1);
   if(hedef){hedef.scrollIntoView();window.scrollBy(0,-70)}else window.scrollTo(0,0);
 }
 
