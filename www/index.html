@@ -28,6 +28,7 @@ nav::-webkit-scrollbar,.subnav::-webkit-scrollbar{display:none}
 .subnav button.active{background:#173d35;border-color:#173d35;color:#fff}
 nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;white-space:nowrap}
 nav button.active{background:var(--green);border-color:var(--green);color:#fff}
+@media(max-width:480px){nav{gap:5px}nav button{padding:7px 9px;font-size:.8rem}}
 main{max-width:880px;margin:0 auto;padding:20px 16px 40px}
 h2{font-size:1.4rem;margin:26px 0 12px;color:#173d35}
 h3{margin:4px 0 6px;font-size:1.08rem}
@@ -86,6 +87,9 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .howto summary::-webkit-details-marker{display:none}.howto summary::after{content:"";width:9px;height:9px;border-right:2px solid #24594c;border-bottom:2px solid #24594c;transform:rotate(45deg);transition:transform .2s;margin-right:4px}
 .howto[open] summary::after{transform:rotate(-135deg)}.howto>ul,.howto>.small{margin-left:16px;margin-right:16px}.howto>.small{display:block;padding-bottom:14px}
 .howto ul{margin:8px 0 10px;padding-left:20px}.howto li{margin:6px 0}
+.farzlar{margin:8px 0 0;padding-left:22px}.farzlar li{margin:4px 0;font-weight:650;color:#173d35}
+.abdestList{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
+.abdestStep{margin:0;width:100%;max-width:340px}.abdestStep img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #e3dcc9;box-shadow:0 2px 8px rgba(23,61,53,.08)}
 .bvList{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;overflow:hidden}
 .bvCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
 .bvCard:last-child{border-bottom:0}.bvCard:hover,.bvCard:active{background:#f6f0e0}
@@ -176,7 +180,7 @@ a{color:#24594c}
 <body>
 <header><div class="wrap"><div class="eyebrow">Hanefî mezhebine göre</div><h1>Namaz Rehberi</h1><p>Oku · Anlamını öğren · Namazın hareketlerini tanı</p></div></header>
 <div class="navwrap">
-<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="namaz">Namaz</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
+<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="namaz">Namaz</button><button data-tab="abdest">Abdest</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
 <div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button><button data-sub="besvakit">Beş Vakit Namaz</button></div>
 </div>
 <main>
@@ -604,6 +608,7 @@ function openTab(tab){
   resetView();
   subnav.querySelectorAll('button').forEach(n=>n.classList.remove('active'));
   if(tab==='home'){document.getElementById('home').dataset.mode='home';document.querySelector('[data-filter="all"]').click()}
+  else if(tab==='abdest'){showAbdest()}
   else if(tab==='vakitler'){showVakitler()}
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
@@ -762,6 +767,30 @@ function showBesVakitDetay(id){
   bvShell(`<button type="button" class="back" id="bvGeri">← Beş vakit namaz</button><div class="tag">${n.baslik||n.ad+' · '+n.rekat+' rekât'}</div><h2>${n.ad}nın Kılınışı</h2><div class="intro">${n.giris}</div>`+
   n.bolumler.map(b=>`<h3 class="grp">${b.h}</h3>${b.not?`<p class="small">${b.not}</p>`:''}`+b.adimlar.map((a,i)=>`<article class="station"><span class="num">${i+1}</span><h3>${a.t}</h3><p>${a.d}</p></article>`).join('')).join(''));
   document.getElementById('bvGeri').onclick=showBesVakit;
+}
+
+// ===== Abdest =====
+const abdestAdimlar=[
+{t:'Niyet ve Besmele',d:'Eûzü besmele çekilir ve “Niyet ettim Allah rızası için abdest almaya” diyerek niyet edilir.'},
+{t:'Elleri yıkamak',d:'Eller bileklere kadar üç defa yıkanır, parmak araları ovulur.'},
+{t:'Ağıza su vermek (Mazmaza)',d:'Sağ elle ağza üç kere su verilip çalkalanır.'},
+{t:'Burna su vermek (İstinşak)',d:'Sağ elle buruna üç kere su çekilir, sol elle temizlenir.'},
+{t:'Yüzü yıkamak (Farz)',d:'Alından çene altına, kulak yumuşaklarına kadar tüm yüz üç kere yıkanır.'},
+{t:'Kolları yıkamak (Farz)',d:'Önce sağ, sonra sol kol dirseklerle beraber üçer defa yıkanır.'},
+{t:'Başı meshetmek (Farz – en az 1/4)',d:'Islak elle başın en az dörtte biri (veya tamamı) meshedilir.'},
+{t:'Kulak ve boynu meshetmek',d:'Kulakların içi ve arkası meshedilir, ellerin arkasıyla boyun sıvazlanır.'},
+{t:'Ayakları yıkamak (Farz)',d:'Önce sağ, sonra sol ayak topuklarla beraber parmak araları ovularak yıkanır.'}];
+function showAbdest(){
+  home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';
+  document.getElementById('detailContent').innerHTML=`<div class="tag">Hanefî mezhebine göre</div><h2>Abdest</h2>
+<div class="hanefi"><b>Hanefî mezhebinde abdestin 4 farzı</b><ol class="farzlar"><li>Yüzü yıkamak</li><li>Kolları dirseklerle beraber yıkamak</li><li>Başın dörtte birini meshetmek</li><li>Ayakları topuklarla beraber yıkamak</li></ol></div>
+<h2>Abdestin alınışı</h2>
+<div class="abdestList">${abdestAdimlar.map((a,i)=>`<figure class="abdestStep"><img src="img/abdest_${i+1}.webp" alt="${i+1}. ${a.t}. ${a.d}" loading="lazy" width="268" height="265"></figure>`).join('')}</div>
+<h2>Abdestten sonra okunacak dua</h2>
+<article class="station"><div class="arabic" lang="ar">أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
+<dl><dt>Okunuşu</dt><dd>Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh. Ve eşhedü enne Muhammeden abdühû ve resûlüh.</dd>
+<dt>Anlamı</dt><dd>Allah’tan başka ilah olmadığına, O’nun tek olduğuna ve ortağı bulunmadığına şahitlik ederim. Yine şahitlik ederim ki Muhammed O’nun kulu ve elçisidir.</dd></dl></article>`;
+  window.scrollTo(0,0);
 }
 
 function showVakitler(){
