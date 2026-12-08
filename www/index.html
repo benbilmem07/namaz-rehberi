@@ -70,6 +70,8 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .station .num{display:inline-block;background:var(--green);color:#fff;border-radius:20px;font-size:.75rem;font-weight:700;padding:2px 10px;margin-bottom:6px}
 .station.hacet .num{background:#a7803f}
 .station dl{margin:8px 0 0}.station dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8a744f;font-weight:750;margin-top:10px}.station dd{margin:2px 0 0}
+.resume{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.resume-t{font-weight:700;color:#173d35;font-size:1.05rem}.resume-s{color:#6b7a72;font-size:.9rem;margin-top:2px}
 .todaybox,.datebox,.dailybox{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;padding:14px 16px;margin-bottom:14px}
 .dc-blk{padding:10px 0;border-top:1px solid #eee7d6}.dc-blk:first-of-type{border-top:0}
 .dc-txt{margin-top:6px;line-height:1.55}.dc-txt.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -231,6 +233,8 @@ a{color:#24594c}
 <div class="dc-blk"><div class="tag">Günün ayeti</div><div class="dc-txt" id="dcAyet"></div><div class="dc-src" id="dcAyetSrc"></div></div>
 <div class="dc-blk"><div class="tag">Günün hadisi</div><div class="dc-txt clamp" id="dcHadis"></div><div class="dc-src" id="dcHadisSrc"></div><button type="button" class="dc-more" id="dcMore">Devamını oku</button></div>
 <div class="dc-blk"><div class="tag">Günün duası</div><div class="dc-txt" id="dcDua"></div><div class="dc-src" id="dcDuaSrc"></div></div></div>
+
+<button type="button" class="dailybox resume" id="resumeCard" style="display:none"><div class="db-sub" style="margin-top:0">Kur’an-ı Kerim</div><div class="resume-t">Kaldığın yerden devam et</div><div class="resume-s" id="resumeS"></div></button>
 
 <button class="feature" id="husuCard"><div class="tag">Yeni bölüm</div><h3>Namazda huşû, niyet ve dua yerleri</h3><div class="small">Namazın her duruşunda kalben ne düşünülür, hacet ve dualar nerede sunulur? Hanefî kaynaklarına göre derlendi.</div></button>
 </div>
@@ -593,7 +597,7 @@ function speakText(text){if(!('speechSynthesis' in window)){toast('Bu tarayıcı
 function copyText(text){const done=()=>toast('Okunuş kopyalandı');if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done))}else fallbackCopy(text,done)}
 function fallbackCopy(text,done){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Kopyalanamadı')}a.remove()}
 
-document.getElementById('back').onclick=()=>{stopQiraat();if('speechSynthesis' in window)speechSynthesis.cancel();detail.classList.remove('show');home.classList.remove('hide');document.getElementById('vakitlerSection').style.display='none';window.scrollTo(0,0)};
+document.getElementById('back').onclick=()=>{const at=document.querySelector('nav button.active');if(at&&['kuran','abdest','vakitler'].includes(at.dataset.tab)){stopQiraat();openTab('home');return}renderResume();stopQiraat();if('speechSynthesis' in window)speechSynthesis.cancel();detail.classList.remove('show');home.classList.remove('hide');document.getElementById('vakitlerSection').style.display='none';window.scrollTo(0,0)};
 
 const subnav=document.getElementById('subnav');
 let lastSub='baslangic';
@@ -622,7 +626,7 @@ function openTab(tab){
   if(tab==='namaz'){document.getElementById('home').dataset.mode='namaz';openSub(lastSub);return}
   resetView();
   subnav.querySelectorAll('button').forEach(n=>n.classList.remove('active'));
-  if(tab==='home'){document.getElementById('home').dataset.mode='home';document.querySelector('[data-filter="all"]').click()}
+  if(tab==='home'){renderResume();document.getElementById('home').dataset.mode='home';document.querySelector('[data-filter="all"]').click()}
   else if(tab==='abdest'){showAbdest()}
   else if(tab==='kuran'){showKuranListe()}
   else if(tab==='vakitler'){showVakitler()}
@@ -841,7 +845,29 @@ function showKuranListe(q){
   draw(q);
   const inp=document.getElementById('qSearch');inp.value=q||'';inp.oninput=()=>draw(inp.value);
 }
-async function showSure(no){
+// ---- Kaldığın yerden devam et ----
+const RESUME_KEY='quranResume';
+function resumeOku(){try{const v=JSON.parse(localStorage.getItem(RESUME_KEY)||'null');if(v&&v.no>=1&&v.no<=114&&v.ayah>=1&&v.ayah<=SURE_AYET[v.no-1])return v}catch(e){}return null}
+function resumeYaz(no,ayah){try{localStorage.setItem(RESUME_KEY,JSON.stringify({no,ayah}))}catch(e){}}
+function renderResume(){
+  const c=document.getElementById('resumeCard');if(!c)return;
+  const v=resumeOku();
+  if(!v){c.style.display='none';return}
+  document.getElementById('resumeS').textContent=`${SURE_ADLARI[v.no-1]} Suresi · ${v.ayah}. ayet`;
+  c.style.display='block';
+  c.onclick=()=>{document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('active',n.dataset.tab==='kuran'));subnav.classList.remove('show');showSure(v.no,v.ayah)};
+}
+let resumeTimer=null;
+window.addEventListener('scroll',()=>{
+  if(resumeTimer||!detail.classList.contains('show'))return;
+  resumeTimer=setTimeout(()=>{
+    resumeTimer=null;
+    const root=document.querySelector('#detailContent .qAyetler');if(!root)return;
+    const no=Number(root.dataset.sure);
+    for(const el of root.querySelectorAll('.qAyet')){if(el.getBoundingClientRect().bottom>90){resumeYaz(no,Number(el.dataset.ayah));break}}
+  },400);
+},{passive:true});
+async function showSure(no,ayah){
   stopQiraat();
   kuranShell(`<button type="button" class="back" id="qGeri">← Sureler</button><h2>${SURE_ADLARI[no-1]} Suresi</h2><p class="small">Yükleniyor…</p>`);
   document.getElementById('qGeri').onclick=()=>showKuranListe();
@@ -855,7 +881,7 @@ async function showSure(no){
   veri.forEach((v,i)=>{if(v[1])cur=i;bas[i]=cur});
   let html='';
   veri.forEach((v,i)=>{
-    html+=`<div class="qAyet"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button>`;
+    html+=`<div class="qAyet" data-ayah="${i+1}" id="ay${i+1}"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button>`;
     const son=(i===veri.length-1)||bas[i+1]!==bas[i];
     if(son){
       const b0=bas[i];
@@ -865,16 +891,19 @@ async function showSure(no){
   });
   const onceki=no>1?`<button type="button" class="secondary" id="qOnceki">← ${SURE_ADLARI[no-2]}</button>`:'';
   const sonraki=no<114?`<button type="button" class="secondary" id="qSonraki">${SURE_ADLARI[no]} →</button>`:'';
-  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>. Türkçe meal: Diyanet İşleri Başkanlığı.</p>`;
+  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler" data-sure="${no}">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>. Türkçe meal: Diyanet İşleri Başkanlığı.</p>`;
   document.getElementById('qGeri').onclick=()=>showKuranListe();
   if(onceki)document.getElementById('qOnceki').onclick=()=>showSure(no-1);
   if(sonraki)document.getElementById('qSonraki').onclick=()=>showSure(no+1);
   document.getElementById('playSurah').onclick=()=>playSurahAudio(no,veri.length);
   document.getElementById('stopAudio').onclick=stopQiraat;
   document.querySelectorAll('[data-audio-ayah]').forEach(b=>b.onclick=()=>playSingleAyah(no,Number(b.dataset.audioAyah)));
-  window.scrollTo(0,0);
+  const hedef=(ayah>1)?document.getElementById('ay'+ayah):null;
+  resumeYaz(no,ayah>1?ayah:1);
+  if(hedef){hedef.scrollIntoView();window.scrollBy(0,-70)}else window.scrollTo(0,0);
 }
 
+renderResume();
 function showVakitler(){
   home.classList.add('hide');
   detail.classList.remove('show');
