@@ -245,6 +245,7 @@ a{color:#24594c}
   <p class="small" id="nfInfo">Vakit öncesi hatırlatma ve kilit ekranında günlük vakit listesi için önce yukarıdan il/ilçe seçip vakitleri gösterin.</p>
   <label class="nf-sw"><input type="checkbox" id="nfDaily"> <span><b>Günün içeriği:</b> her gün saat 11:00'de bildirim (1. gün ayet, 2. gün hadis, 3. gün dua)</span></label>
   <div id="nfDailyStatus" class="small nf-status"></div>
+  <p class="small">Bildirimler kısa bir “ping” sesiyle gelir. Sesi kapatmak ya da bildirimin sessiz devam etmesini istiyorsan bildirime uzun bas veya telefonun Ayarlar › Bildirimler › Namaz Rehberi bölümünden “Vakit hatırlatmaları”, “Günün içeriği”, “Günlük vakit listesi” ve “Sıradaki vakte kalan süre” kategorilerini ayrı ayrı kapat ya da sessize al.</p>
   <hr class="nf-hr">
   <label class="nf-sw"><input type="checkbox" id="nfLive"> <span><b>Canlı sayaç:</b> kilit ekranında ve bildirimde mevcut vakti, sıradaki vakte kalan süreyi ve günün tüm vakitlerini göster</span></label>
   <div id="nfLiveStatus" class="small nf-status"></div>
@@ -970,8 +971,8 @@ const PR=[
 ];
 const AYLAR=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-const DAYS=7, CH_REM='vakit-hatirlatma', CH_LIST='vakit-liste', TEST_ID=999;
-const CH_DAILY='gunun-icerigi', DAILY_BASE=90000000, DAILY_DAYS=30, DAILY_HOUR=11;
+const DAYS=7, CH_REM='vakit-hatirlatma-v2', CH_LIST='vakit-liste', TEST_ID=999;
+const CH_DAILY='gunun-icerigi-v2', SND='ping.wav', DAILY_BASE=90000000, DAILY_DAYS=30, DAILY_HOUR=11;
 const SKEY='nfAyar';
 const DEF={enabled:false,live:false,daily:false,lead:15,atTime:false,lock:true,prayers:{Imsak:true,Sunrise:false,Dhuhr:true,Asr:true,Maghrib:true,Isha:true}};
 const $=id=>document.getElementById(id);
@@ -1063,7 +1064,10 @@ async function ensureNotifAccess(ln){
 }
 
 async function ensureChannels(ln){
-  await ln.createChannel({id:CH_REM,name:'Vakit hatırlatmaları',description:'Namaz vaktinden önce ve vakit girince',importance:4,visibility:1,vibration:true});
+  // Eski kanallar telefonda kalıp ayarlar ekranını kalabalıklaştırmasın (kanal sesi sonradan değiştirilemez).
+  try{await ln.deleteChannel({id:'vakit-hatirlatma'})}catch(e){}
+  // Kısa "ping" sesi (res/raw/ping.wav, ~0,5 sn). Telefon ayarlarından kategori bazında kapatılabilir veya sessize alınabilir.
+  await ln.createChannel({id:CH_REM,name:'Vakit hatırlatmaları',description:'Namaz vaktinden önce ve vakit girince. Sesi kapatmak veya bildirimi sessize almak için kanal ayarlarını kullanın.',importance:4,visibility:1,sound:SND,vibration:false});
   await ln.createChannel({id:CH_LIST,name:'Günlük vakit listesi',description:'Kilit ekranında bugünün namaz vakitleri',importance:2,visibility:1,vibration:false});
 }
 
@@ -1121,7 +1125,8 @@ async function doDaily(){
   const perm=await ln.checkPermissions();
   if(perm.display!=='granted'){dailyStatus('Bildirim izni verilmemiş. Telefon ayarlarından Namaz Rehberi için bildirimleri açın.',true);return}
   if(!window.GUNLUK||!GUNLUK.length){dailyStatus('İçerik yüklenemedi.',true);return}
-  await ln.createChannel({id:CH_DAILY,name:'Günün içeriği',description:'Her gün 11:00: ayet, hadis veya dua',importance:3,visibility:1,vibration:false});
+  try{await ln.deleteChannel({id:'gunun-icerigi'})}catch(e){}
+  await ln.createChannel({id:CH_DAILY,name:'Günün içeriği',description:'Her gün 11:00: ayet, hadis veya dua. Sesi kapatmak veya bildirimi sessize almak için kanal ayarlarını kullanın.',importance:3,visibility:1,sound:SND,vibration:false});
   const now=Date.now(),list=[],TITLES=['Günün ayeti','Günün hadisi','Günün duası'];
   const start=Date.UTC(2026,11,7)/86400000;
   for(let i=0;i<DAILY_DAYS;i++){
@@ -1132,7 +1137,7 @@ async function doDaily(){
     const n=dayNum-start,type=((n%3)+3)%3,row=GUNLUK[((n%GUNLUK.length)+GUNLUK.length)%GUNLUK.length];
     if(!row||!row[type])continue;
     const [text,src]=dailyParts(row[type]);
-    list.push({id:DAILY_BASE+dayNum,channelId:CH_DAILY,title:TITLES[type],body:'“'+text+'”'+(src?' — '+src:''),
+    list.push({id:DAILY_BASE+dayNum,channelId:CH_DAILY,sound:SND,title:TITLES[type],body:'“'+text+'”'+(src?' — '+src:''),
       largeBody:'“'+text+'”'+(src?'\n\n'+src:''),summaryText:TITLES[type],schedule:{at,allowWhileIdle:true}});
   }
   if(list.length)await ln.schedule({notifications:list});
@@ -1188,7 +1193,7 @@ async function doSchedule(){
       if(lead>0){
         const when=it.when.getTime()-lead*60000;
         if(when>now+3000){
-          notifs.push({id:idOf(d,j),channelId:CH_REM,
+          notifs.push({id:idOf(d,j),channelId:CH_REM,sound:SND,
             title:`${it.p.before} ${lead} dk kaldı`,
             body:`${it.p.name} ${fmt(it.hm)} · ${place}`,
             schedule:{at:new Date(when),allowWhileIdle:true}});
@@ -1197,7 +1202,7 @@ async function doSchedule(){
       if(s.atTime&&it.when.getTime()>now+3000){
         const nx=list[j+1]||(days[i+1]&&days[i+1].list&&days[i+1].list[0]);
         const nxLabel=nx?`Sıradaki: ${nx.p.name} ${fmt(nx.hm)}`:'';
-        notifs.push({id:idOf(d,6+j),channelId:CH_REM,
+        notifs.push({id:idOf(d,6+j),channelId:CH_REM,sound:SND,
           title:it.p.at,
           body:[it.p.hint,nxLabel].filter(Boolean).join(' · ')||place,
           schedule:{at:it.when,allowWhileIdle:true}});
@@ -1311,7 +1316,7 @@ function bind(){
       if(perm.display!=='granted')perm=await ln.requestPermissions();
       if(perm.display!=='granted'){status('Bildirim izni verilmedi.',true);return}
       await ensureChannels(ln);
-      await ln.schedule({notifications:[{id:TEST_ID,channelId:CH_REM,title:'Deneme bildirimi',body:'Telefonu kilitleyin; bu bildirim kilit ekranında görünmeli.',schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true}}]});
+      await ln.schedule({notifications:[{id:TEST_ID,channelId:CH_REM,sound:SND,title:'Deneme bildirimi',body:'Telefonu kilitleyin; bu bildirim kilit ekranında görünmeli.',schedule:{at:new Date(Date.now()+10000),allowWhileIdle:true}}]});
       status('10 saniye sonra bir bildirim gelecek. Telefonu şimdi kilitleyip kilit ekranında görünüp görünmediğine bakın.');
     }catch(e){status('Deneme bildirimi zamanlanamadı: '+((e&&e.message)||e),true)}
   };

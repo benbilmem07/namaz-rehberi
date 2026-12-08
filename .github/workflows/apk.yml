@@ -56,6 +56,11 @@ jobs:
         cp -r resources/icon/android/. "$R"/
         ls "$R"/mipmap-xxxhdpi
 
+    - name: Notification sound
+      run: |
+        mkdir -p android/app/src/main/res/raw
+        cp resources/sound/ping.wav android/app/src/main/res/raw/ping.wav
+
     - name: Capacitor sync
       run: npx cap sync android
 
