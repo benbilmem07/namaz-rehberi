@@ -92,7 +92,7 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .howto ul{margin:8px 0 10px;padding-left:20px}.howto li{margin:6px 0}
 .farzlar{margin:8px 0 0;padding-left:22px}.farzlar li{margin:4px 0;font-weight:650;color:#173d35}
 .abdestList{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
-.abdestStep{margin:0;width:100%;max-width:340px}.abdestStep img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #e3dcc9;box-shadow:0 2px 8px rgba(23,61,53,.08)}
+.abdestStep{margin:0;width:100%;max-width:560px}.abdestStep img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #e3dcc9;box-shadow:0 2px 8px rgba(23,61,53,.08)}
 .qSearch{width:100%;margin:6px 0 12px}
 .qList{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;overflow:hidden}
 .qRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:11px 14px;cursor:pointer;font:inherit;color:inherit}
@@ -805,7 +805,7 @@ function showAbdest(){
   document.getElementById('detailContent').innerHTML=`<div class="tag">Hanefî mezhebine göre</div><h2>Abdest</h2>
 <div class="hanefi"><b>Hanefî mezhebinde abdestin 4 farzı</b><ol class="farzlar"><li>Yüzü yıkamak</li><li>Kolları dirseklerle beraber yıkamak</li><li>Başın dörtte birini meshetmek</li><li>Ayakları topuklarla beraber yıkamak</li></ol></div>
 <h2>Abdestin alınışı</h2>
-<div class="abdestList">${abdestAdimlar.map((a,i)=>`<figure class="abdestStep"><img src="img/abdest_${i+1}.webp" alt="${i+1}. ${a.t}. ${a.d}" loading="lazy" width="268" height="265"></figure>`).join('')}</div>
+<div class="abdestList">${abdestAdimlar.map((a,i)=>`<figure class="abdestStep"><img src="img/abdest_${i+1}.webp" alt="${i+1}. ${a.t}. ${a.d}" loading="lazy" width="1024" height="1024"></figure>`).join('')}</div>
 <h2>Abdestten sonra okunacak dua</h2>
 <article class="station"><div class="arabic" lang="ar">أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
 <dl><dt>Okunuşu</dt><dd>Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh. Ve eşhedü enne Muhammeden abdühû ve resûlüh.</dd>
