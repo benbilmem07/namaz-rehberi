@@ -43,7 +43,8 @@ h3{margin:4px 0 6px;font-size:1.08rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .tile{display:block;text-align:left;width:100%;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;font:inherit;color:inherit;box-shadow:0 2px 8px #1b3d320c;transition:transform .15s,border-color .15s}
 .tile:hover{transform:translateY(-2px);border-color:var(--green2)}
-.tile .ar{font-family:"Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right;color:#24594c;font-size:1.15rem;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@font-face{font-family:"Amiri Quran";src:url("fonts/AmiriQuran-arabic.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.tile .ar{font-family:"Amiri Quran","Noto Naskh Arabic","Amiri",serif;direction:rtl;text-align:right;color:#24594c;font-size:1.15rem;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:20px}
 .hide{display:none!important}
 .detail{display:none}.detail.show{display:block}
@@ -51,7 +52,7 @@ h3{margin:4px 0 6px;font-size:1.08rem}
 .recitation{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 3px 12px #1b3d3210}
 .label{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:#8a744f;font-weight:750;margin-top:16px}
 .label:first-child{margin-top:0}
-.arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:2.05rem;line-height:2.1;direction:rtl;text-align:right;color:#182e27;margin:6px 0}
+.arabic{font-family:"Amiri Quran","Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:2.05rem;line-height:2.1;direction:rtl;text-align:right;color:#182e27;margin:6px 0}
 .translation{background:#eef3ef;border-radius:12px;padding:12px 14px;margin-top:6px}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .controls button{border:0;background:var(--green);color:#fff;border-radius:12px;padding:10px 15px;font:inherit;cursor:pointer}
@@ -90,6 +91,19 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .farzlar{margin:8px 0 0;padding-left:22px}.farzlar li{margin:4px 0;font-weight:650;color:#173d35}
 .abdestList{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
 .abdestStep{margin:0;width:100%;max-width:340px}.abdestStep img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #e3dcc9;box-shadow:0 2px 8px rgba(23,61,53,.08)}
+.qSearch{width:100%;margin:6px 0 12px}
+.qList{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;overflow:hidden}
+.qRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:11px 14px;cursor:pointer;font:inherit;color:inherit}
+.qRow:last-child{border-bottom:0}.qRow:active,.qRow:hover{background:#f6f0e0}
+.qNo{flex:none;width:36px;height:36px;border-radius:50%;background:#173d35;color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700}
+.qTxt{display:flex;flex-direction:column;min-width:0}.qTxt b{color:#173d35}.qTxt span{font-size:.85rem;color:#6b7a72}
+.qBes{font-family:"Amiri Quran","Noto Naskh Arabic",serif;direction:rtl;text-align:center;font-size:1.9rem;color:#173d35;margin:8px 0 16px;line-height:2}
+.qAyet{padding:14px 0;border-top:1px solid #eee7d6}.qAyet:first-of-type{border-top:0}
+.qAyetNo{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:#8a6a2b;margin-bottom:4px}
+.qMeal{background:#f4f0e3;border-radius:12px;padding:10px 12px;margin:8px 0 4px;line-height:1.6}
+.qMeal .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#8a6a2b;font-weight:700;margin-bottom:2px}
+.qNav{display:flex;gap:8px;margin:16px 0}.qNav button{flex:1}
+.qCredit{margin-top:18px}
 .bvList{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;overflow:hidden}
 .bvCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
 .bvCard:last-child{border-bottom:0}.bvCard:hover,.bvCard:active{background:#f6f0e0}
@@ -107,7 +121,7 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .summary th,.summary td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.summary th{background:var(--green);color:#fff;font-weight:650}
 .tablewrap{overflow-x:auto}
 .warn{background:#fbf0e6;border:1px solid #ecd3b8;border-radius:14px;padding:14px 18px}.warn li{margin:6px 0}
-.ar-inline{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:1.35rem;direction:rtl;display:block;text-align:right;color:#182e27;line-height:1.9}
+.ar-inline{font-family:"Amiri Quran","Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:1.35rem;direction:rtl;display:block;text-align:right;color:#182e27;line-height:1.9}
 footer{padding:24px 16px;background:#173d35;color:#e3ebe6;text-align:center;font-size:.85rem}
 a{color:#24594c}
 @media(max-width:600px){h1{font-size:1.65rem}.movement-layout{grid-template-columns:1fr}.arabic{font-size:1.75rem}.tile{padding:14px}}
@@ -117,7 +131,7 @@ a{color:#24594c}
 .verse-item:first-child{padding-top:4px}
 .verse-item:last-child{border-bottom:0;padding-bottom:4px}
 .verse-number{display:inline-block;font-size:.74rem;font-weight:750;letter-spacing:.04em;color:#8a6a2f;background:#f6e9cc;border-radius:999px;padding:3px 10px;margin-bottom:8px}
-.verse-arabic{font-family:"Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:2rem;line-height:2.15;direction:rtl;text-align:right;color:#182e27;margin:2px 0 8px;overflow-wrap:anywhere}
+.verse-arabic{font-family:"Amiri Quran","Noto Naskh Arabic","Amiri","Times New Roman",serif;font-size:2rem;line-height:2.15;direction:rtl;text-align:right;color:#182e27;margin:2px 0 8px;overflow-wrap:anywhere}
 .verse-reading{font-size:1rem;line-height:1.7;margin:0 0 8px;color:var(--ink)}
 .verse-meaning{background:#eef3ef;border-radius:10px;padding:10px 13px;line-height:1.65}
 .verse-meaning .label{margin:0 0 3px}
@@ -180,7 +194,7 @@ a{color:#24594c}
 <body>
 <header><div class="wrap"><div class="eyebrow">Hanefî mezhebine göre</div><h1>Namaz Rehberi</h1><p>Oku · Anlamını öğren · Namazın hareketlerini tanı</p></div></header>
 <div class="navwrap">
-<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="namaz">Namaz</button><button data-tab="abdest">Abdest</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
+<nav id="nav"><button class="active" data-tab="home">Ana sayfa</button><button data-tab="abdest">Abdest</button><button data-tab="namaz">Namaz</button><button data-tab="kuran">Kur’an-ı Kerim</button><button data-tab="vakitler">Namaz Vakitleri</button></nav>
 <div class="subnav" id="subnav" aria-label="Namaz alt başlıkları"><button data-sub="baslangic">Başlangıç</button><button data-sub="sureler">Sureler</button><button data-sub="ruku">Rükû & Secde</button><button data-sub="oturus">Oturuş & Selam</button><button data-sub="kilinis">Namazın kılınışı</button><button data-sub="husu">Huşû & Dua</button><button data-sub="besvakit">Beş Vakit Namaz</button></div>
 </div>
 <main>
@@ -511,13 +525,14 @@ function card(x){return `<button class="tile" data-id="${x.id}"><div class="tag"
 function render(filter='all',q=''){const list=items.filter(x=>(filter==='all'||x.kind===filter)&&(x.name+' '+(x.where||'')).toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr')));tiles.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Aramana uygun sonuç bulunamadı.</div>';bindCards()}
 function bindCards(){tiles.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.id))}
 
+function audioPanelHtml(){return `<div class="audio-study"><h3>🎧 Kıraat dinleme ve çalışma</h3><p class="small">Ayetleri Arapça tilavet kaydından dinle. Öğrenmek için ayeti tek tek açabilir veya tekrar sayısını seçerek sureyi baştan sona takip edebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim (öğretici)</option><option value="Husary_128kbps">Mahmud Halil el-Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Muhammed Sıddık el-Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Muhammed Sıddık el-Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî · Murattal</option></select></label><label>Her ayeti tekrar et<select id="repeatSelect"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3" selected>3 kez</option><option value="5">5 kez</option><option value="10">10 kez</option></select></label><button type="button" id="playSurah">▶ Sureyi dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><audio id="qiraatPlayer" controls preload="none"></audio><p class="audio-credit">Ses kayıtları EveryAyah üzerinden aktarılır. Husarî Muallim kaydı özellikle takip ve tekrar ederek öğrenmeye uygundur. <a href="https://everyayah.com/recitations_ayat.html" target="_blank" rel="noopener">Kayıt arşivi ve okuyucu listesi</a>.</p></div>`}
 function show(id){
 const x=items.find(i=>i&&i.id===id);if(!x)return;
 home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';
 const verseData=x.kind==='sure'?surahVerseData[x.id]:null;
 const arabicVerses=x.kind==='sure'?x.ar.split('۝').map(v=>v.trim()).filter(Boolean):[];
 const hasVerseData=!!verseData&&arabicVerses.length===verseData.read.length&&arabicVerses.length===verseData.meaning.length;
-const surahAudioPanel=hasVerseData?`<div class="audio-study"><h3>🎧 Kıraat dinleme ve çalışma</h3><p class="small">Ayetleri Arapça tilavet kaydından dinle. Öğrenmek için ayeti tek tek açabilir veya tekrar sayısını seçerek sureyi baştan sona takip edebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim (öğretici)</option><option value="Husary_128kbps">Mahmud Halil el-Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Muhammed Sıddık el-Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Muhammed Sıddık el-Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî · Murattal</option></select></label><label>Her ayeti tekrar et<select id="repeatSelect"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3" selected>3 kez</option><option value="5">5 kez</option><option value="10">10 kez</option></select></label><button type="button" id="playSurah">▶ Sureyi dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><audio id="qiraatPlayer" controls preload="none"></audio><p class="audio-credit">Ses kayıtları EveryAyah üzerinden aktarılır. Husarî Muallim kaydı özellikle takip ve tekrar ederek öğrenmeye uygundur. <a href="https://everyayah.com/recitations_ayat.html" target="_blank" rel="noopener">Kayıt arşivi ve okuyucu listesi</a>.</p></div>`:'';
+const surahAudioPanel=hasVerseData?audioPanelHtml():'';
 const recitationContent=hasVerseData?`${surahAudioPanel}<div class="verse-list">${arabicVerses.map((ar,i)=>`<section class="verse-item"><div class="verse-number">${i+1}. Ayet</div><div class="verse-arabic" lang="ar" dir="rtl">${ar}</div><p class="verse-reading"><b>Türkçe okunuş:</b><br>${verseData.read[i]}</p><div class="verse-meaning"><div class="label">Türkçe meali</div>${verseData.meaning[i]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button></section>`).join('')}</div>`:`<div class="label">1 · Arapçası</div><div class="arabic" lang="ar">${x.ar}</div><div class="label">2 · Türkçe okunuşu</div><p>${x.read}</p><div class="label">3 · Türkçe meali</div><div class="translation">${x.meaning}</div>`;
 document.getElementById('detailContent').innerHTML=`<div class="tag">${x.where||''}</div><h2>${x.name}</h2><article class="recitation">${recitationContent}${x.note?`<p class="small">${x.note}</p>`:''}${hasVerseData?'':`${x.kind==='sure'?`<div class="controls"><button data-act="ar">🔊 Arapçasını dinle</button><button class="secondary" data-act="speak">Türkçe okunuşu seslendir</button><button class="secondary" data-act="copy">Okunuşu kopyala</button></div>`:''}${quranRef[x.id]?`<div class="audio-study"><h3>🎧 Kur'an kıraatiyle dinle</h3><p class="small">Bu dua Kur'an âyetidir; gerçek kıraat kaydını dinleyebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim</option><option value="Husary_128kbps">Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî</option></select></label><button type="button" id="refPlay">▶ Dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><audio id="qiraatPlayer" controls preload="none"></audio></div>`:''}${x.kind==='sure'?`<p class="small">“Arapçasını dinle” cihazının Arapça sesli okuma özelliğini kullanır; bir kârînin kaydı değil, bilgisayar sesidir ve telaffuzu kusurlu olabilir. Doğru okuyuş için bir hocadan dinlemeni öneririm.</p>`:''}`}</article>`;
 if(hasVerseData){
@@ -609,6 +624,7 @@ function openTab(tab){
   subnav.querySelectorAll('button').forEach(n=>n.classList.remove('active'));
   if(tab==='home'){document.getElementById('home').dataset.mode='home';document.querySelector('[data-filter="all"]').click()}
   else if(tab==='abdest'){showAbdest()}
+  else if(tab==='kuran'){showKuranListe()}
   else if(tab==='vakitler'){showVakitler()}
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
@@ -790,6 +806,72 @@ function showAbdest(){
 <article class="station"><div class="arabic" lang="ar">أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</div>
 <dl><dt>Okunuşu</dt><dd>Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh. Ve eşhedü enne Muhammeden abdühû ve resûlüh.</dd>
 <dt>Anlamı</dt><dd>Allah’tan başka ilah olmadığına, O’nun tek olduğuna ve ortağı bulunmadığına şahitlik ederim. Yine şahitlik ederim ki Muhammed O’nun kulu ve elçisidir.</dd></dl></article>`;
+  window.scrollTo(0,0);
+}
+
+// ===== Kur'an-ı Kerim =====
+const SURE_ADLARI=["Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide","En'âm","A'râf","Enfâl","Tevbe","Yûnus","Hûd","Yûsuf","Ra'd","İbrâhîm","Hicr","Nahl","İsrâ","Kehf","Meryem","Tâhâ","Enbiyâ","Hac","Mü'minûn","Nûr","Furkân","Şuarâ","Neml","Kasas","Ankebût","Rûm","Lokmân","Secde","Ahzâb","Sebe'","Fâtır","Yâsîn","Sâffât","Sâd","Zümer","Mü'min","Fussilet","Şûrâ","Zuhruf","Duhân","Câsiye","Ahkâf","Muhammed","Fetih","Hucurât","Kâf","Zâriyât","Tûr","Necm","Kamer","Rahmân","Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine","Saff","Cuma","Münâfikûn","Teğâbün","Talâk","Tahrîm","Mülk","Kalem","Hâkka","Meâric","Nûh","Cin","Müzzemmil","Müddessir","Kıyâme","İnsan","Mürselât","Nebe'","Nâziât","Abese","Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc","Târık","A'lâ","Gâşiye","Fecr","Beled","Şems","Leyl","Duhâ","İnşirâh","Tîn","Alak","Kadir","Beyyine","Zilzâl","Âdiyât","Kâria","Tekâsür","Asr","Hümeze","Fîl","Kureyş","Mâûn","Kevser","Kâfirûn","Nasr","Tebbet","İhlâs","Felak","Nâs"];
+const SURE_AYET=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const trLower=t=>t.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
+const trFold=t=>trLower(t).replace(/[âîûô]/g,m=>({â:'a',î:'i',û:'u',ô:'o'}[m])).replace(/[’'`]/g,'').replace(/ı/g,'i');
+function quranYukle(no){
+  return new Promise((res,rej)=>{
+    if(window.QURAN&&window.QURAN[no]){res(window.QURAN[no]);return}
+    const sc=document.createElement('script');
+    sc.src='quran/'+String(no).padStart(3,'0')+'.js';
+    sc.onload=()=>window.QURAN&&window.QURAN[no]?res(window.QURAN[no]):rej(new Error('veri yok'));
+    sc.onerror=()=>rej(new Error('yüklenemedi'));
+    document.head.appendChild(sc);
+  });
+}
+function kuranShell(html){home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';document.getElementById('detailContent').innerHTML=html;window.scrollTo(0,0)}
+function showKuranListe(q){
+  stopQiraat();
+  kuranShell(`<div class="tag">Kur’an-ı Kerim</div><h2>Sureler</h2>
+<p class="small">Arapça metin ve Diyanet İşleri Başkanlığı Türkçe meali. Bir sureye dokunarak ayetleri okuyabilir ve dinleyebilirsin.</p>
+<input class="search qSearch" id="qSearch" type="search" placeholder="Sure adı veya numarası ara" autocomplete="off">
+<div class="qList" id="qList"></div>
+<p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Uthmani Minimal, CC BY 3.0). Türkçe meal: Diyanet İşleri Başkanlığı (Tanzil.net üzerinden). Metinler değiştirilmeden kullanılmıştır.</p>`);
+  const box=document.getElementById('qList');
+  const draw=f=>{
+    const k=trFold(f||'').trim();
+    box.innerHTML=SURE_ADLARI.map((ad,i)=>({ad,no:i+1,n:SURE_AYET[i]})).filter(x=>!k||trFold(x.ad).includes(k)||String(x.no)===k).map(x=>`<button type="button" class="qRow" data-no="${x.no}"><span class="qNo">${x.no}</span><span class="qTxt"><b>${x.ad} Suresi</b><span>${x.n} ayet</span></span></button>`).join('')||'<p class="small" style="padding:14px">Sonuç bulunamadı.</p>';
+    box.querySelectorAll('.qRow').forEach(b=>b.onclick=()=>showSure(Number(b.dataset.no)));
+  };
+  draw(q);
+  const inp=document.getElementById('qSearch');inp.value=q||'';inp.oninput=()=>draw(inp.value);
+}
+async function showSure(no){
+  stopQiraat();
+  kuranShell(`<button type="button" class="back" id="qGeri">← Sureler</button><h2>${SURE_ADLARI[no-1]} Suresi</h2><p class="small">Yükleniyor…</p>`);
+  document.getElementById('qGeri').onclick=()=>showKuranListe();
+  let veri;
+  try{veri=await quranYukle(no)}catch(e){document.querySelector('#detailContent .small').textContent='Sure yüklenemedi. Uygulamayı yeniden başlatıp tekrar dene.';return}
+  if(!window.QURAN_BESMELE){try{await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='quran/besmele.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}catch(e){}}
+  const bes=(no!==1&&no!==9&&window.QURAN_BESMELE)?`<div class="qBes" lang="ar" dir="rtl">${window.QURAN_BESMELE}</div>`:'';
+  // Diyanet meali bazı yerlerde birkaç ayeti birlikte çevirir: meal bloğun ilk ayetinde, devamı boş gelir.
+  // Meal, bloğun son ayetinden sonra gösterilir.
+  const bas=[];let cur=0;
+  veri.forEach((v,i)=>{if(v[1])cur=i;bas[i]=cur});
+  let html='';
+  veri.forEach((v,i)=>{
+    html+=`<div class="qAyet"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button>`;
+    const son=(i===veri.length-1)||bas[i+1]!==bas[i];
+    if(son){
+      const b0=bas[i];
+      html+=`<div class="qMeal"><div class="label">Türkçe meali${b0<i?` · ${b0+1}–${i+1}. ayetler`:''}</div>${veri[b0][1]}</div>`;
+    }
+    html+='</div>';
+  });
+  const onceki=no>1?`<button type="button" class="secondary" id="qOnceki">← ${SURE_ADLARI[no-2]}</button>`:'';
+  const sonraki=no<114?`<button type="button" class="secondary" id="qSonraki">${SURE_ADLARI[no]} →</button>`:'';
+  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>. Türkçe meal: Diyanet İşleri Başkanlığı.</p>`;
+  document.getElementById('qGeri').onclick=()=>showKuranListe();
+  if(onceki)document.getElementById('qOnceki').onclick=()=>showSure(no-1);
+  if(sonraki)document.getElementById('qSonraki').onclick=()=>showSure(no+1);
+  document.getElementById('playSurah').onclick=()=>playSurahAudio(no,veri.length);
+  document.getElementById('stopAudio').onclick=stopQiraat;
+  document.querySelectorAll('[data-audio-ayah]').forEach(b=>b.onclick=()=>playSingleAyah(no,Number(b.dataset.audioAyah)));
   window.scrollTo(0,0);
 }
 
