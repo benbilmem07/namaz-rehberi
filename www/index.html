@@ -149,6 +149,7 @@ a{color:#24594c}
 .audio-study button.secondary,.verse-audio.secondary{background:#e9e0cc;color:var(--ink)}
 .verse-audio{font-size:.84rem;padding:6px 10px;margin-top:8px}
 .audio-study audio{width:100%;margin-top:8px}
+.offline{background:#eef3ef;border-radius:12px;padding:10px 12px;margin:10px 0}.off-t{font-weight:700;color:#173d35}.off-row{display:flex;gap:8px;flex-wrap:wrap}.off-bar{height:6px;background:#d5dfd8;border-radius:4px;margin-top:8px;overflow:hidden}.off-bar span{display:block;height:100%;width:0;background:#1f5546}
 .audio-credit{font-size:.78rem;color:var(--muted);margin:7px 0 0}
 
 /* Namaz vakitleri */
@@ -530,7 +531,7 @@ function card(x){return `<button class="tile" data-id="${x.id}"><div class="tag"
 function render(filter='all',q=''){const list=items.filter(x=>(filter==='all'||x.kind===filter)&&(x.name+' '+(x.where||'')).toLocaleLowerCase('tr').includes(q.toLocaleLowerCase('tr')));tiles.innerHTML=list.length?list.map(card).join(''):'<div class="empty">Aramana uygun sonuç bulunamadı.</div>';bindCards()}
 function bindCards(){tiles.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.dataset.id))}
 
-function audioPanelHtml(){return `<div class="audio-study"><h3>🎧 Kıraat dinleme ve çalışma</h3><p class="small">Ayetleri Arapça tilavet kaydından dinle. Öğrenmek için ayeti tek tek açabilir veya tekrar sayısını seçerek sureyi baştan sona takip edebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim (öğretici)</option><option value="Husary_128kbps">Mahmud Halil el-Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Muhammed Sıddık el-Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Muhammed Sıddık el-Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî · Murattal</option></select></label><label>Her ayeti tekrar et<select id="repeatSelect"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3" selected>3 kez</option><option value="5">5 kez</option><option value="10">10 kez</option></select></label><button type="button" id="playSurah">▶ Sureyi dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><audio id="qiraatPlayer" controls preload="none"></audio><p class="audio-credit">Ses kayıtları EveryAyah üzerinden aktarılır. Husarî Muallim kaydı özellikle takip ve tekrar ederek öğrenmeye uygundur. <a href="https://everyayah.com/recitations_ayat.html" target="_blank" rel="noopener">Kayıt arşivi ve okuyucu listesi</a>.</p></div>`}
+function audioPanelHtml(){return `<div class="audio-study"><h3>🎧 Kıraat dinleme ve çalışma</h3><p class="small">Ayetleri Arapça tilavet kaydından dinle. Öğrenmek için ayeti tek tek açabilir veya tekrar sayısını seçerek sureyi baştan sona takip edebilirsin.</p><div class="audio-options"><label>Karî / okuyucu<select id="reciterSelect"><option value="Husary_Muallim_128kbps">Mahmud Halil el-Husarî · Muallim (öğretici)</option><option value="Husary_128kbps">Mahmud Halil el-Husarî · Murattal</option><option value="Minshawy_Teacher_128kbps">Muhammed Sıddık el-Minşâvî · Muallim</option><option value="Minshawy_Murattal_128kbps">Muhammed Sıddık el-Minşâvî · Murattal</option><option value="Alafasy_128kbps">Mişârî Râşid el-Afâsî · Murattal</option></select></label><label>Her ayeti tekrar et<select id="repeatSelect"><option value="1">1 kez</option><option value="2">2 kez</option><option value="3" selected>3 kez</option><option value="5">5 kez</option><option value="10">10 kez</option></select></label><button type="button" id="playSurah">▶ Sureyi dinle</button><button type="button" class="secondary" id="stopAudio">Durdur</button></div><div class="offline" id="offlineBox" style="display:none"><div class="off-t">📥 Çevrimdışı dinleme</div><p class="small off-st"></p><div class="off-row"><button type="button" class="off-dl">⬇ İndir</button><button type="button" class="secondary off-del" style="display:none">Sil</button></div><div class="off-bar" style="display:none"><span></span></div></div><audio id="qiraatPlayer" controls preload="none"></audio><p class="audio-credit">Ses kayıtları EveryAyah üzerinden aktarılır. Husarî Muallim kaydı özellikle takip ve tekrar ederek öğrenmeye uygundur. <a href="https://everyayah.com/recitations_ayat.html" target="_blank" rel="noopener">Kayıt arşivi ve okuyucu listesi</a>.</p></div>`}
 function show(id){
 const x=items.find(i=>i&&i.id===id);if(!x)return;
 home.classList.add('hide');detail.classList.add('show');document.getElementById('vakitlerSection').style.display='none';
@@ -545,6 +546,7 @@ if(hasVerseData){
   const surahNo=surahNumbers[x.id];
   document.getElementById('playSurah').onclick=()=>playSurahAudio(surahNo,arabicVerses.length);
   document.getElementById('stopAudio').onclick=stopQiraat;
+  bindOffline(surahNo,arabicVerses.length);
   document.querySelectorAll('[data-audio-ayah]').forEach(b=>b.onclick=()=>playSingleAyah(surahNo,Number(b.dataset.audioAyah)));
 }else{
   if(x.kind==='sure'){
@@ -558,14 +560,79 @@ if(hasVerseData){
 window.scrollTo(0,0)}
 
 function speakArabic(text){if(!('speechSynthesis' in window)){toast('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();const clean=text.replace(/۝/g,' ');const go=()=>{const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));if(!v){toast('Cihazında Arapça ses bulunamadı. Ayarlar > Erişilebilirlik > Seslendirme bölümünden Arapça ses indirebilirsin.');return}const u=new SpeechSynthesisUtterance(clean);u.lang=v.lang;u.voice=v;u.rate=.7;speechSynthesis.speak(u)};if(speechSynthesis.getVoices().length)go();else{speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()};setTimeout(()=>{if(!speechSynthesis.getVoices().length)toast('Cihazında Arapça ses bulunamadı.')},1500)}}
+// ===== Çevrimdışı kıraat (yalnızca uygulamada) =====
+function globalAyah(surah,ayah){let g=ayah;for(let i=0;i<surah-1;i++)g+=SURE_AYET_G[i];return g}
+const FS=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem?C.Plugins.Filesystem:null};
+let kiraatBase=null;
+(async()=>{const fs=FS();if(!fs)return;try{const r=await fs.getUri({path:'kiraat',directory:'DATA'});kiraatBase=window.Capacitor.convertFileSrc(r.uri)}catch(e){}})();
+function dlGet(){try{return JSON.parse(localStorage.getItem('kiraatDl')||'{}')}catch(e){return {}}}
+function dlSet(o){try{localStorage.setItem('kiraatDl',JSON.stringify(o))}catch(e){}}
+let dlJob=null;
+const ayatDosya=(no,a)=>String(no).padStart(3,'0')+String(a).padStart(3,'0')+'.mp3';
+async function dosyaIndir(fs,folder,no,a){
+  const file=ayatDosya(no,a),path='kiraat/'+folder+'/'+file;
+  try{const st=await fs.stat({path,directory:'DATA'});if(st&&st.size>2000)return true}catch(e){}
+  const urls=['https://everyayah.com/data/'+folder+'/'+file];
+  const ed=mirrorEdition[folder]||'ar.alafasy';
+  urls.push('https://cdn.islamic.network/quran/audio/128/'+ed+'/'+globalAyah(no,a)+'.mp3');
+  for(const url of urls){
+    try{
+      await fs.downloadFile({url,path,directory:'DATA',recursive:true});
+      const st=await fs.stat({path,directory:'DATA'});
+      if(st&&st.size>2000)return true;
+      try{await fs.deleteFile({path,directory:'DATA'})}catch(e){}
+    }catch(e){}
+  }
+  return false;
+}
+function bindOffline(no,total){
+  const box=document.getElementById('offlineBox');if(!box)return;
+  const fs=FS();
+  if(!fs){box.style.display='none';return}
+  box.style.display='';
+  const st=box.querySelector('.off-st'),dl=box.querySelector('.off-dl'),del=box.querySelector('.off-del'),bar=box.querySelector('.off-bar'),fill=bar.firstElementChild,sel=document.getElementById('reciterSelect');
+  const key=()=>selectedReciter()+'|'+no;
+  const mb=Math.max(1,Math.round(total*0.12));
+  const refresh=()=>{
+    if(dlJob)return;
+    const ok=!!dlGet()[key()];
+    bar.style.display='none';
+    st.textContent=ok?'✓ Bu okuyucu ile bu sure telefona indirildi; internetsiz dinlenebilir.':`Seçili okuyucuyla ${total} ayet telefona indirilir (yaklaşık ${mb} MB). Sonra internetsiz dinleyebilirsin.`;
+    dl.style.display=ok?'none':'';dl.textContent='⬇ İndir';del.style.display=ok?'':'none';
+  };
+  refresh();
+  if(sel)sel.addEventListener('change',refresh);
+  dl.onclick=async()=>{
+    if(dlJob){dlJob.cancel=true;dl.textContent='İptal ediliyor…';return}
+    const folder=selectedReciter();const job=dlJob={cancel:false};
+    dl.textContent='İptal';bar.style.display='';fill.style.width='0';del.style.display='none';
+    let ok=true,msg='';
+    for(let a=1;a<=total;a++){
+      if(job.cancel){ok=false;break}
+      if(!(await dosyaIndir(fs,folder,no,a))){ok=false;msg='İndirilemedi. İnternet bağlantını kontrol edip tekrar dene (indirilenler korunur).';break}
+      fill.style.width=Math.round(a/total*100)+'%';st.textContent=`İndiriliyor… ${a}/${total} ayet`;
+    }
+    dlJob=null;
+    if(ok){const o=dlGet();o[folder+'|'+no]=total;dlSet(o);toast('İndirme tamamlandı.')}
+    if(!document.body.contains(box))return;
+    refresh();if(msg)st.textContent=msg;
+  };
+  del.onclick=async()=>{
+    const folder=selectedReciter();
+    for(let a=1;a<=total;a++){try{await fs.deleteFile({path:'kiraat/'+folder+'/'+ayatDosya(no,a),directory:'DATA'})}catch(e){}}
+    const o=dlGet();delete o[folder+'|'+no];dlSet(o);refresh();
+  };
+}
+
 let qiraatSequence=null;
 function selectedReciter(){return document.getElementById('reciterSelect')?.value||'Husary_Muallim_128kbps'}
 function qiraatSources(surah,ayah,folder){
   const file=String(surah).padStart(3,'0')+String(ayah).padStart(3,'0')+'.mp3';
   const list=['https://everyayah.com/data/'+folder+'/'+file];
-  const g=(surahStartGlobal[surah]||0)+ayah-1;
+  if(kiraatBase&&dlGet()[folder+'|'+surah])list.unshift(kiraatBase+'/'+folder+'/'+file);
+  const g=globalAyah(surah,ayah);
   const ed=mirrorEdition[folder]||'ar.alafasy';
-  if(surahStartGlobal[surah])list.push('https://cdn.islamic.network/quran/audio/128/'+ed+'/'+g+'.mp3');
+  if(g)list.push('https://cdn.islamic.network/quran/audio/128/'+ed+'/'+g+'.mp3');
   if(folder!=='Alafasy_128kbps')list.push('https://everyayah.com/data/Alafasy_128kbps/'+file);
   return list;
 }
@@ -817,6 +884,7 @@ function showAbdest(){
 
 // ===== Kur'an-ı Kerim =====
 const SURE_ADLARI=["Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide","En'âm","A'râf","Enfâl","Tevbe","Yûnus","Hûd","Yûsuf","Ra'd","İbrâhîm","Hicr","Nahl","İsrâ","Kehf","Meryem","Tâhâ","Enbiyâ","Hac","Mü'minûn","Nûr","Furkân","Şuarâ","Neml","Kasas","Ankebût","Rûm","Lokmân","Secde","Ahzâb","Sebe'","Fâtır","Yâsîn","Sâffât","Sâd","Zümer","Mü'min","Fussilet","Şûrâ","Zuhruf","Duhân","Câsiye","Ahkâf","Muhammed","Fetih","Hucurât","Kâf","Zâriyât","Tûr","Necm","Kamer","Rahmân","Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine","Saff","Cuma","Münâfikûn","Teğâbün","Talâk","Tahrîm","Mülk","Kalem","Hâkka","Meâric","Nûh","Cin","Müzzemmil","Müddessir","Kıyâme","İnsan","Mürselât","Nebe'","Nâziât","Abese","Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc","Târık","A'lâ","Gâşiye","Fecr","Beled","Şems","Leyl","Duhâ","İnşirâh","Tîn","Alak","Kadir","Beyyine","Zilzâl","Âdiyât","Kâria","Tekâsür","Asr","Hümeze","Fîl","Kureyş","Mâûn","Kevser","Kâfirûn","Nasr","Tebbet","İhlâs","Felak","Nâs"];
+window.SURE_AYET_G=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 const SURE_AYET=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 const trLower=t=>t.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase();
 const trFold=t=>trLower(t).replace(/[âîûô]/g,m=>({â:'a',î:'i',û:'u',ô:'o'}[m])).replace(/[’'`]/g,'').replace(/ı/g,'i');
@@ -899,6 +967,7 @@ async function showSure(no,ayah){
   if(sonraki)document.getElementById('qSonraki').onclick=()=>showSure(no+1);
   document.getElementById('playSurah').onclick=()=>playSurahAudio(no,veri.length);
   document.getElementById('stopAudio').onclick=stopQiraat;
+  bindOffline(no,veri.length);
   document.querySelectorAll('[data-audio-ayah]').forEach(b=>b.onclick=()=>playSingleAyah(no,Number(b.dataset.audioAyah)));
   const hedef=(ayah>1)?document.getElementById('ay'+ayah):null;
   if(hedef){hedef.scrollIntoView();window.scrollBy(0,-70)}else window.scrollTo(0,0);
