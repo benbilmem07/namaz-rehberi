@@ -5,6 +5,9 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,7 +28,7 @@ jobs:
         distribution: 'temurin'
 
     - name: Install dependencies
-      run: npm install
+      run: npm ci
 
     # Eklenti bildirimleri varsayılan olarak "özel" gönderir; kilit ekranında
     # içerik gizlenebilir. Namaz vakitleri hassas bilgi olmadığı için "açık" yapılır.
@@ -40,6 +43,16 @@ jobs:
     - name: Add Android platform
       run: |
         if [ ! -d android ]; then npx cap add android; fi
+
+    # Güvenlik sertleştirmesi: yedekten veri sızmasını ve düz HTTP trafiğini kapat.
+    - name: Harden Android manifest
+      run: |
+        M=android/app/src/main/AndroidManifest.xml
+        sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' "$M"
+        grep -q 'android:allowBackup="false"' "$M"
+        grep -q usesCleartextTraffic "$M" || sed -i '0,/<application/s//<application android:usesCleartextTraffic="false"/' "$M"
+        grep -q 'usesCleartextTraffic="false"' "$M"
+        grep -n 'allowBackup\|usesCleartextTraffic\|debuggable' "$M"
 
     - name: Android permissions and notification icon
       run: |
@@ -71,6 +84,33 @@ jobs:
       run: |
         cd android
         ./gradlew assembleDebug --stacktrace
+
+    # İmzalı (release) APK: yalnızca depoda imza anahtarı gizli bilgileri tanımlıysa üretilir.
+    # Gerekli secret'lar: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+    # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+    - name: Build signed release APK (if signing secrets exist)
+      env:
+        KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      run: |
+        if [ -z "$KS_B64" ]; then echo "İmza anahtarı tanımlı değil; release APK atlandı."; exit 0; fi
+        echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+        (cd android && ./gradlew assembleRelease --stacktrace)
+        BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+        "$BT/zipalign" -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+        "$BT/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASS --out "$RUNNER_TEMP/NamazRehberi-release.apk" "$RUNNER_TEMP/aligned.apk"
+        "$BT/apksigner" verify --print-certs "$RUNNER_TEMP/NamazRehberi-release.apk"
+        rm -f "$RUNNER_TEMP/release.jks"
+        echo "RELEASE_APK=$RUNNER_TEMP/NamazRehberi-release.apk" >> "$GITHUB_ENV"
+
+    - name: Upload signed release APK
+      if: env.RELEASE_APK != ''
+      uses: actions/upload-artifact@v4
+      with:
+        name: NamazRehberi-Release-APK
+        path: ${{ env.RELEASE_APK }}
 
     - name: Upload APK
       uses: actions/upload-artifact@v4

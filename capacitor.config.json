@@ -7,5 +7,14 @@
       "smallIcon": "ic_stat_namaz",
       "iconColor": "#1F5546"
     }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "captureInput": false
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
   }
 }

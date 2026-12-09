@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob: https://everyayah.com https://cdn.islamic.network; connect-src 'self' https://api.aladhan.com https://everyayah.com https://cdn.islamic.network; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Namaz Rehberi · Hanefî mezhebine göre</title>
 <meta name="description" content="Hanefî mezhebine göre namaz rehberi: sure ve duaların Arapçası, Türkçe okunuşu ve meali; namazın hareketleri, kılınışı, huşû ve dua yerleri.">
 <meta name="theme-color" content="#173d35">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--green:#1f5546;--green2:#2f7a63;--gold:#c49a4a;--paper:#fffdf8;--line:#e6dcc8;--muted:#6d7a73;--bg:#f4efe4;--ink:#1d2b26}
 *{box-sizing:border-box}
@@ -93,6 +92,8 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .farzlar{margin:8px 0 0;padding-left:22px}.farzlar li{margin:4px 0;font-weight:650;color:#173d35}
 .abdestList{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}
 .abdestStep{margin:0;width:100%;max-width:560px}.abdestStep img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #e3dcc9;box-shadow:0 2px 8px rgba(23,61,53,.08)}
+.guide-box{background:#fffdf8;border:1px solid #e3dcc9;border-radius:14px;padding:4px 14px 8px;margin:0 0 12px}.guide-box h3{margin:10px 0 4px;color:#173d35;font-size:1.05rem}.guide-box ul{margin:0;padding-left:18px;line-height:1.6}.guide-box li{margin:4px 0}
+.linkbtn{background:none;border:0;padding:6px 4px;margin-top:6px;font:inherit;color:#1f5546;text-decoration:underline;cursor:pointer}
 .qSearch{width:100%;margin:6px 0 12px}
 .qList{background:#fffdf8;border:1px solid #e3dcc9;border-radius:16px;overflow:hidden}
 .qRow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #eee7d6;padding:11px 14px;cursor:pointer;font:inherit;color:inherit}
@@ -301,7 +302,7 @@ a{color:#24594c}
 <!-- ▲▲▲ NAMAZ VAKİTLERİ BÖLÜMÜ SONU ▲▲▲ -->
 
 </main>
-<footer>Namaz Rehberi · Hanefî mezhebine göre genel bir öğrenme rehberidir. Ayrıntılar için ehil bir hocaya veya Diyanet İşleri Başkanlığı kaynaklarına başvurun.</footer>
+<footer>Namaz Rehberi · Hanefî mezhebine göre genel bir öğrenme rehberidir. Ayrıntılar için ehil bir hocaya veya Diyanet İşleri Başkanlığı kaynaklarına başvurun.<br><button type="button" class="linkbtn" id="gizlilikLink">Gizlilik ve güvenlik</button></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const items=[
@@ -666,7 +667,7 @@ function speakText(text){if(!('speechSynthesis' in window)){toast('Bu tarayıcı
 function copyText(text){const done=()=>toast('Okunuş kopyalandı');if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done))}else fallbackCopy(text,done)}
 function fallbackCopy(text,done){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('Kopyalanamadı')}a.remove()}
 
-document.getElementById('back').onclick=()=>{const at=document.querySelector('nav button.active');if(at&&['kuran','abdest','vakitler'].includes(at.dataset.tab)){stopQiraat();openTab('home');return}renderResume();stopQiraat();if('speechSynthesis' in window)speechSynthesis.cancel();detail.classList.remove('show');home.classList.remove('hide');document.getElementById('vakitlerSection').style.display='none';window.scrollTo(0,0)};
+document.getElementById('back').onclick=()=>{const at=document.querySelector('nav button.active');if(!at||['kuran','abdest','vakitler'].includes(at.dataset.tab)){stopQiraat();openTab('home');return}renderResume();stopQiraat();if('speechSynthesis' in window)speechSynthesis.cancel();detail.classList.remove('show');home.classList.remove('hide');document.getElementById('vakitlerSection').style.display='none';window.scrollTo(0,0)};
 
 const subnav=document.getElementById('subnav');
 let lastSub='baslangic';
@@ -974,6 +975,27 @@ async function showSure(no,ayah){
 }
 
 renderResume();
+function showGizlilik(){
+  kuranShell(`<div class="tag">Güven</div><h2>Gizlilik ve güvenlik</h2>
+<div class="guide-box"><h3>Verilerin sende kalır</h3><ul>
+<li>Hesap, üyelik, reklam, istatistik veya izleme aracı yoktur.</li>
+<li>Konum izni istenmez. İl ve ilçeyi sen seçersin; seçimin, son vakitler ve Kur’an’da kaldığın yer yalnızca telefonunda saklanır. Telefon yedeğine karışmaz, uygulamayı silince gider.</li></ul></div>
+<div class="guide-box"><h3>İnternete ne gider?</h3><ul>
+<li><b>Namaz vakitleri:</b> Seçtiğin ilçenin koordinatları <b>api.aladhan.com</b> servisine gönderilir. Servis, her internet isteğinde olduğu gibi IP adresini görebilir. Vakitler telefonda saklanır; internetsizken son kayıt kullanılır.</li>
+<li><b>Kıraat sesi:</b> Dinlediğin ayetin ses dosyası <b>everyayah.com</b> veya <b>cdn.islamic.network</b> adresinden alınır. İndirdiğin sureler internetsiz çalar.</li>
+<li>Başka hiçbir adrese istek yapılmaz. Yazı tipleri ve görseller uygulamanın içindedir.</li></ul></div>
+<div class="guide-box"><h3>İstenen izinler</h3><ul>
+<li><b>Bildirim:</b> Vakit hatırlatması, kalan süre ve günün ayet/hadis/duası için.</li>
+<li><b>Tam zamanlı alarm:</b> Hatırlatmaların vaktinde gelmesi için.</li>
+<li><b>Açılışta başlatma:</b> Telefon yeniden başlayınca hatırlatmaları geri kurmak için.</li></ul></div>
+<div class="guide-box"><h3>Alınan önlemler</h3><ul>
+<li>Şifresiz (HTTP) bağlantı kapalıdır; yalnızca HTTPS kullanılır.</li>
+<li>Dışarıdan gelen vakit bilgisi, ekrana yazılmadan önce doğrulanır ve temizlenir.</li>
+<li>Uygulama, izin verilen adresler dışındaki sunuculara bağlanamayacak şekilde kısıtlanmıştır.</li>
+<li>Uygulama içi hata ayıklama ve veri yedeği kapalıdır.</li></ul></div>
+<p class="small">Bir sorun görürsen lütfen bildir.</p>`);
+}
+document.getElementById('gizlilikLink').onclick=()=>{document.querySelectorAll('nav button').forEach(n=>n.classList.remove('active'));showGizlilik()};
 function showVakitler(){
   home.classList.add('hide');
   detail.classList.remove('show');
@@ -1051,13 +1073,13 @@ function showVakitler(){
     const hijri=data.data.date&&data.data.date.hijri?`${data.data.date.hijri.day} ${data.data.date.hijri.month.ar} ${data.data.date.hijri.year}`:'';
     vakitSonuc.innerHTML=`
       <div class="vakit-meta">
-        <h3>${il} · ${ilce}</h3>
+        <h3>${esc(il)} · ${esc(ilce)}</h3>
         <span class="small">${gun}.${ay}.${yil}${fromCache?' · çevrimdışı kayıt':''}</span>
       </div>
       <div class="vakit-card">
-        ${rows.map(([n,v])=>`<div class="vakit-row"><span class="v-name">${n}</span><span class="v-time">${v}</span></div>`).join('')}
+        ${rows.map(([n,v])=>`<div class="vakit-row"><span class="v-name">${n}</span><span class="v-time">${esc(v)}</span></div>`).join('')}
       </div>
-      <p class="vakit-note">Hesaplama: Aladhan API · method=13 (Diyanet) · ikindi: Diyanet takvimi${tz?` · ${tz}`:''}${hijri?` · ${hijri}`:''}</p>
+      <p class="vakit-note">Hesaplama: Aladhan API · method=13 (Diyanet) · ikindi: Diyanet takvimi${tz?` · ${esc(tz)}`:''}${hijri?` · ${esc(hijri)}`:''}</p>
     `;
     try{
       localStorage.setItem('sonVakit',JSON.stringify({il,ilce,tarih,timings:t}));
@@ -1069,7 +1091,12 @@ function showVakitler(){
 
 // === SIRADAKİ NAMAZ VE GERİ SAYIM ===
 // Diyanet'te İmsak = Fecr (Fajr). Aladhan'ın 'Imsak' alanı Fecr'den 10 dk öncedir; Fajr kullanılır.
-function fixT(t){if(t&&t.Fajr&&/\d/.test(t.Fajr)){t=Object.assign({},t);t.Imsak=t.Fajr}return t}
+// Dış kaynaktan (API / önbellek) gelen metni HTML'e koymadan önce temizle.
+function esc(v){return String(v==null?'':v).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]))}
+// Vakit değerleri yalnızca "SS:DD" olabilir; başka her şey atılır.
+function cleanT(t){const o={};if(!t||typeof t!=='object')return o;for(const k of Object.keys(t)){if(!/^[A-Za-z]{3,12}$/.test(k))continue;const m=/^(\d{1,2}):(\d{2})/.exec(String(t[k]));if(m&&+m[1]<24&&+m[2]<60)o[k]=pad2(m[1])+':'+m[2]}return o}
+function pad2(n){return String(n).padStart(2,'0')}
+function fixT(t){t=cleanT(t);if(t.Fajr)t.Imsak=t.Fajr;return t}
 const PRAYER_ORDER=[
   {key:'Imsak',name:'İmsak'},
   {key:'Sunrise',name:'Güneş'},
@@ -1231,7 +1258,7 @@ async function monthData(lat,lng,y,m){
     const j=await r.json();
     if(j&&Array.isArray(j.data)&&j.data.length){
       const o={};
-      j.data.forEach(d=>{if(d&&d.date&&d.date.gregorian&&d.timings)o[d.date.gregorian.date]=d.timings});
+      j.data.forEach(d=>{if(d&&d.date&&d.date.gregorian&&/^\d{2}-\d{2}-\d{4}$/.test(String(d.date.gregorian.date))&&d.timings)o[d.date.gregorian.date]=cleanT(d.timings)});
       try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}
       return o;
     }
@@ -1599,7 +1626,7 @@ function renderVakitler(){
   let cur=-1;PRAYER_ORDER.forEach((p,i)=>{if(at(p.key)<=now)cur=i});
   const nxt=cur+1<PRAYER_ORDER.length?cur+1:-1;
   $('ttGrid').innerHTML=PRAYER_ORDER.map((p,i)=>`<div class="${i===cur?'cur':i===nxt?'nxt':''}"><span>${p.name}</span><b>${String(T[p.key]).slice(0,5)}</b></div>`).join('');
-  $('ttLoc').textContent=s.il+' · '+s.ilce;
+  $('ttLoc').textContent=String(s.il||'')+' · '+String(s.ilce||'');
   box.style.display='block';
 }
 function renderGunun(){
