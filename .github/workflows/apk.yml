@@ -107,13 +107,13 @@ jobs:
 
     - name: Upload signed release APK
       if: env.RELEASE_APK != ''
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: NamazRehberi-Release-APK
         path: ${{ env.RELEASE_APK }}
 
     - name: Upload APK
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: NamazRehberi-Debug-APK
         path: android/app/build/outputs/apk/debug/app-debug.apk
