@@ -6,6 +6,9 @@
     "LocalNotifications": {
       "smallIcon": "ic_stat_namaz",
       "iconColor": "#1F5546"
+    },
+    "SystemBars": {
+      "style": "DARK"
     }
   },
   "android": {
@@ -16,5 +19,6 @@
   "server": {
     "androidScheme": "https",
     "cleartext": false
-  }
+  },
+  "backgroundColor": "#173d35"
 }

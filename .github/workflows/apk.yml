@@ -19,12 +19,12 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: '20'
+        node-version: '22'
 
-    - name: Setup JDK 17
+    - name: Setup JDK 21
       uses: actions/setup-java@v6
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
 
     - name: Install dependencies
@@ -35,7 +35,7 @@ jobs:
     # Satır bulunamazsa adım hata verir (eklenti sürümü değişirse sessizce atlanmaz).
     - name: Show notification content on lock screen
       run: |
-        F=node_modules/@capacitor/local-notifications/android/src/main/java/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.java
+        F=node_modules/@capacitor/local-notifications/android/src/main/kotlin/com/capacitorjs/plugins/localnotifications/LocalNotificationManager.kt
         grep -q 'NotificationCompat.VISIBILITY_PRIVATE' "$F"
         sed -i 's/NotificationCompat.VISIBILITY_PRIVATE/NotificationCompat.VISIBILITY_PUBLIC/' "$F"
         grep -q 'NotificationCompat.VISIBILITY_PUBLIC' "$F"
@@ -53,6 +53,25 @@ jobs:
         grep -q usesCleartextTraffic "$M" || sed -i '0,/<application/s//<application android:usesCleartextTraffic="false"/' "$M"
         grep -q 'usesCleartextTraffic="false"' "$M"
         grep -n 'allowBackup\|usesCleartextTraffic\|debuggable' "$M"
+
+    # Google Play: sürüm numarası her derlemede artmalı. versionCode = derleme numarası.
+    - name: Version code and name
+      env:
+        RUN_NO: ${{ github.run_number }}
+      run: |
+        G=android/app/build.gradle
+        sed -i "s/versionCode [0-9]*/versionCode $RUN_NO/" "$G"
+        sed -i 's/versionName "[^"]*"/versionName "1.0.0"/' "$G"
+        grep -n 'versionCode\|versionName\|targetSdk\|compileSdk\|minSdk' "$G" android/variables.gradle
+
+    # Çubukların (durum/gezinme) arkasında görünen pencere rengi: başlık rengiyle aynı.
+    - name: Window background color
+      run: |
+        R=android/app/src/main/res/values
+        printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="namaz_window_bg">#173D35</color>\n</resources>\n' > "$R/namaz_colors.xml"
+        grep -q 'name="AppTheme.NoActionBar"' "$R/styles.xml"
+        sed -i '/name="AppTheme.NoActionBar"/,/<\/style>/ s#</style>#    <item name="android:windowBackground">@color/namaz_window_bg</item>\n    </style>#' "$R/styles.xml"
+        grep -n 'windowBackground' "$R/styles.xml"
 
     - name: Android permissions and notification icon
       run: |
@@ -104,6 +123,30 @@ jobs:
         "$BT/apksigner" verify --print-certs "$RUNNER_TEMP/NamazRehberi-release.apk"
         rm -f "$RUNNER_TEMP/release.jks"
         echo "RELEASE_APK=$RUNNER_TEMP/NamazRehberi-release.apk" >> "$GITHUB_ENV"
+
+    # Google Play için imzalı AAB (yükleme anahtarı ile). Play uygulamayı kendi anahtarıyla yeniden imzalar.
+    - name: Build signed release AAB (if signing secrets exist)
+      env:
+        KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      run: |
+        if [ -z "$KS_B64" ]; then echo "İmza anahtarı tanımlı değil; AAB atlandı."; exit 0; fi
+        echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+        (cd android && ./gradlew bundleRelease --stacktrace)
+        AAB=android/app/build/outputs/bundle/release/app-release.aab
+        jarsigner -keystore "$RUNNER_TEMP/release.jks" -storepass:env KS_PASS -keypass:env KEY_PASS -sigalg SHA256withRSA -digestalg SHA-256 -signedjar "$RUNNER_TEMP/NamazRehberi-release.aab" "$AAB" "$KEY_ALIAS"
+        jarsigner -verify "$RUNNER_TEMP/NamazRehberi-release.aab"
+        rm -f "$RUNNER_TEMP/release.jks"
+        echo "RELEASE_AAB=$RUNNER_TEMP/NamazRehberi-release.aab" >> "$GITHUB_ENV"
+
+    - name: Upload signed release AAB
+      if: env.RELEASE_AAB != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: NamazRehberi-Play-AAB
+        path: ${{ env.RELEASE_AAB }}
 
     - name: Upload signed release APK
       if: env.RELEASE_APK != ''
