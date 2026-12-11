@@ -562,8 +562,10 @@ window.scrollTo(0,0)}
 
 function speakArabic(text){if(!('speechSynthesis' in window)){toast('Bu tarayıcı seslendirmeyi desteklemiyor.');return}speechSynthesis.cancel();const clean=text.replace(/۝/g,' ');const go=()=>{const voices=speechSynthesis.getVoices();const v=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('ar'));if(!v){toast('Cihazında Arapça ses bulunamadı. Ayarlar > Erişilebilirlik > Seslendirme bölümünden Arapça ses indirebilirsin.');return}const u=new SpeechSynthesisUtterance(clean);u.lang=v.lang;u.voice=v;u.rate=.7;speechSynthesis.speak(u)};if(speechSynthesis.getVoices().length)go();else{speechSynthesis.onvoiceschanged=()=>{speechSynthesis.onvoiceschanged=null;go()};setTimeout(()=>{if(!speechSynthesis.getVoices().length)toast('Cihazında Arapça ses bulunamadı.')},1500)}}
 // ===== Çevrimdışı kıraat (yalnızca uygulamada) =====
+// Ses sağlayıcılarının indirme/saklama izni netleşene kadar kapalı: yalnızca çevrimiçi dinleme.
+const OFFLINE_ENABLED=false;
 function globalAyah(surah,ayah){let g=ayah;for(let i=0;i<surah-1;i++)g+=SURE_AYET_G[i];return g}
-const FS=()=>{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem?C.Plugins.Filesystem:null};
+const FS=()=>{if(!OFFLINE_ENABLED)return null;const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.Filesystem?C.Plugins.Filesystem:null};
 let kiraatBase=null;
 (async()=>{const fs=FS();if(!fs)return;try{const r=await fs.getUri({path:'kiraat',directory:'DATA'});kiraatBase=window.Capacitor.convertFileSrc(r.uri)}catch(e){}})();
 function dlGet(){try{return JSON.parse(localStorage.getItem('kiraatDl')||'{}')}catch(e){return {}}}
@@ -982,7 +984,7 @@ function showGizlilik(){
 <li>Konum izni istenmez. İl ve ilçeyi sen seçersin; seçimin, son vakitler ve Kur’an’da kaldığın yer yalnızca telefonunda saklanır. Telefon yedeğine karışmaz, uygulamayı silince gider.</li></ul></div>
 <div class="guide-box"><h3>İnternete ne gider?</h3><ul>
 <li><b>Namaz vakitleri:</b> Seçtiğin ilçenin koordinatları <b>api.aladhan.com</b> servisine gönderilir. Servis, her internet isteğinde olduğu gibi IP adresini görebilir. Vakitler telefonda saklanır; internetsizken son kayıt kullanılır.</li>
-<li><b>Kıraat sesi:</b> Dinlediğin ayetin ses dosyası <b>everyayah.com</b> veya <b>cdn.islamic.network</b> adresinden alınır. İndirdiğin sureler internetsiz çalar.</li>
+<li><b>Kıraat sesi:</b> Dinlediğin ayetin ses dosyası <b>everyayah.com</b> veya <b>cdn.islamic.network</b> adresinden çevrimiçi olarak alınır; telefona kaydedilmez. Ses dinlemek için internet gerekir.</li>
 <li>Başka hiçbir adrese istek yapılmaz. Yazı tipleri ve görseller uygulamanın içindedir.</li></ul></div>
 <div class="guide-box"><h3>İstenen izinler</h3><ul>
 <li><b>Bildirim:</b> Vakit hatırlatması, kalan süre ve günün ayet/hadis/duası için.</li>

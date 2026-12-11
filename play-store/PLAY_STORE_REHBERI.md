@@ -41,7 +41,7 @@ Paket adı: `com.namazrehberi.app` · Hedef SDK: 36 (Android 16) · Min SDK: 24 
 | Gizlilik politikası (uygulama içi + web) | ✔ `Gizlilik ve güvenlik` sayfası ve `docs/privacy.html` |
 | Reklam / analitik / satın alma | ✔ Yok |
 
-**Gerçek cihazda denenmesi gerekenler:** bildirimler (Android 13+ izin penceresi), "Tam zamanlı alarm" izni akışı, kıraat indirme/çevrimdışı çalma, durum çubuğu ve gezinme çubuğu görünümü (Android 15/16).
+**Gerçek cihazda denenmesi gerekenler:** bildirimler (Android 13+ izin penceresi), "Tam zamanlı alarm" izni akışı, kıraat çevrimiçi çalma, durum çubuğu ve gezinme çubuğu görünümü (Android 15/16).
 
 ## 3. İzin bildirimleri (Play Console → Uygulama içeriği)
 
@@ -85,7 +85,7 @@ Bu bölümü gerçekten okuyun; Play'de askıya alınma nedeni en çok buradan �
 
 1. **Kur'an metni (Tanzil, Uthmani Minimal):** CC BY 3.0 benzeri koşullar: metin değiştirilmemeli, kaynak (tanzil.net bağlantısı) belirtilmeli. Uygulama bunu yapıyor. Tanzil metnini kullanırken lisans metninin tamamını (`quran/` dosyalarındaki başlık) bozmayın.
 2. **Diyanet meali:** Diyanet İşleri Başkanlığı mealinin telif/yeniden dağıtım izni **doğrulanmadı.** Mağazada ticari olmayan, ücretsiz dağıtım bile telif şikâyetine konu olabilir. Önerilen güvenli yol: Diyanet'ten yazılı izin almak ya da kamuya açık izinle yayımlanan bir mealle değiştirmek. Karar sizin; bu risk Play'in "Fikri mülkiyet" politikası kapsamındadır.
-3. **Kıraat sesleri (everyayah.com, islamic.network):** Kayıtlar okuyucuların/yayıncıların hakkıdır. Uygulama sesleri kendi paketine gömmüyor, ilgili sitelerden akış/indirme yapıyor. İndirme özelliği "kopyalama" sayılabilir. Yayın öncesi sitelerin kullanım koşullarını kontrol edin veya izin isteyin; belirsizlikte indirme özelliğini kapatmak daha güvenli.
+3. **Kıraat sesleri (everyayah.com, islamic.network):** Kayıtlar okuyucuların/yayıncıların hakkıdır. Uygulama sesleri pakete gömmez ve **telefona indirmez**; yalnızca çevrimiçi dinletir (indirme özelliği kodda duruyor ama `OFFLINE_ENABLED=false` ile kapalı). İndirmeyi açmadan önce sitelerin kullanım koşullarını kontrol edin veya yazılı izin alın.
 4. **Görseller:** Abdest ve namaz görsellerinin telif durumu sizdedir (kendi ürettiyseniz sorun yok; yapay zekâ ile ürettiyseniz ilgili aracın ticari kullanım şartlarına bakın).
 5. **Dini doğruluk:** Uygulama bir mezhebe göre "genel öğrenme rehberi"dir; ana sayfa altında uyarı mevcut. Mağaza metninde "fetva", "Diyanet'in resmî uygulaması" gibi iddialardan kaçının.
 6. **Tahmin edilen vakitler:** Vakitler Aladhan (Diyanet yöntemi) ile hesaplanır, Diyanet'in resmî takviminden birkaç dakika sapabilir. Mağaza metninde bu cümle var (aşağıda).
@@ -106,7 +106,7 @@ Namaz Rehberi, namazı yeni öğrenenler ve unuttuklarını tazelemek isteyenler
 • **Abdest:** Dokuz adımda görsellerle abdest, farzlar ve abdestten sonra okunacak dua.
 • **Namaz:** Beş vakit namazın kılınışı rekât rekât; okunacak sure ve dualar, Arapçası, Türkçe okunuşu ve anlamıyla.
 • **Kur'an-ı Kerim:** 114 surenin Arapça metni ve Diyanet İşleri Başkanlığı Türkçe meali. Sure arama, ayet ayet ve sure sure dinleme, "Kaldığın yerden devam et".
-• **Kıraat dinleme:** Seçtiğin okuyucuyla ayet ayet ya da tüm sure; istersen sureyi telefonuna indirip internetsiz dinle.
+• **Kıraat dinleme:** Seçtiğin okuyucuyla ayet ayet ya da tüm sure, çevrimiçi dinle.
 • **Namaz vakitleri:** İl ve ilçeni seç, günlük vakitleri gör. Vakit girişinde ve kalan süre için bildirim al.
 • **Ana sayfa:** Bugünün tarihi (miladi ve hicri), yaklaşan mübarek günler ve kandiller, her gün bir ayet, hadis ya da dua.
 • **Gizlilik:** Hesap yok, reklam yok, izleme yok. Konum izni istenmez; il ve ilçeyi sen seçersin.
@@ -129,7 +129,7 @@ Ekran görüntüleri uygulamanın gerçek arayüzünden alınmıştır. Yeni sü
 
 - [ ] Gizlilik politikası adresi çalışıyor ve Play Console'a girildi
 - [ ] Yükleme anahtarı oluşturuldu, dört gizli değer eklendi, yedeği güvenli yerde
-- [ ] İmzalı AAB üretildi, Dahili test'e yüklendi, gerçek cihazda denendi (bildirim, alarm izni, indirme, görünüm)
+- [ ] İmzalı AAB üretildi, Dahili test'e yüklendi, gerçek cihazda denendi (bildirim, alarm izni, kıraat çalma, görünüm)
 - [ ] Veri güvenliği, hedef kitle, içerik derecelendirme, reklam, izin beyanları dolduruldu
 - [ ] Diyanet meali ve kıraat sesleri için telif kararı verildi
 - [ ] Kapalı test şartı (gerekiyorsa) tamamlandı
