@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[96]=[["اقرَأ بِاسمِ رَبِّكَ الَّذى خَلَقَ","Yaratan Rabbinin adıyla oku!"],["خَلَقَ الإِنسـٰنَ مِن عَلَقٍ","O, insanı pıhtılaşmış kandan (alak'tan) yarattı."],["اقرَأ وَرَبُّكَ الأَكرَمُ","Oku! Kalemle öğreten, insana bilmediğini bildiren Rabbin, en büyük kerem sahibidir."],["الَّذى عَلَّمَ بِالقَلَمِ",""],["عَلَّمَ الإِنسـٰنَ ما لَم يَعلَم",""],["كَلّا إِنَّ الإِنسـٰنَ لَيَطغىٰ","Ama, insanoğlu kendini müstağni sayarak azgınlık eder."],["أَن رَءاهُ استَغنىٰ",""],["إِنَّ إِلىٰ رَبِّكَ الرُّجعىٰ","Dönüş şüphesiz Rabbinedir."],["أَرَءَيتَ الَّذى يَنهىٰ","Sen, namaz kılan kulu bundan menedeni gördün mü?"],["عَبدًا إِذا صَلّىٰ",""],["أَرَءَيتَ إِن كانَ عَلَى الهُدىٰ","Söyle bakalım, o kul doğru yolda giden veya Allah'a karşı gelmekten sakınmayı buyuran bir kimse olsun; veya söyle, yalanlayıp yüz çeviren birisi olsun"],["أَو أَمَرَ بِالتَّقوىٰ",""],["أَرَءَيتَ إِن كَذَّبَ وَتَوَلّىٰ",""],["أَلَم يَعلَم بِأَنَّ اللَّهَ يَرىٰ","Allah'ın her şeyi görmekte olduğunu bilmez mi?"],["كَلّا لَئِن لَم يَنتَهِ لَنَسفَعًا بِالنّاصِيَةِ","Ama bundan vazgeçmezse, and olsun ki, onu perçeminden,"],["ناصِيَةٍ كـٰذِبَةٍ خاطِئَةٍ","Yalancı ve günahkar perçeminden cehenneme sürükleriz."],["فَليَدعُ نادِيَهُ","O zaman, kafadarlarını çağırsın,"],["سَنَدعُ الزَّبانِيَةَ","Biz de zebanileri çağıracağız."],["كَلّا لا تُطِعهُ وَاسجُد وَاقتَرِب ۩","Sakın ona uyma; sen secde et, Rabbine yaklaş."]];
+(window.QURAN=window.QURAN||{})[96]=[["اقرَأ بِاسمِ رَبِّكَ الَّذى خَلَقَ"],["خَلَقَ الإِنسـٰنَ مِن عَلَقٍ"],["اقرَأ وَرَبُّكَ الأَكرَمُ"],["الَّذى عَلَّمَ بِالقَلَمِ"],["عَلَّمَ الإِنسـٰنَ ما لَم يَعلَم"],["كَلّا إِنَّ الإِنسـٰنَ لَيَطغىٰ"],["أَن رَءاهُ استَغنىٰ"],["إِنَّ إِلىٰ رَبِّكَ الرُّجعىٰ"],["أَرَءَيتَ الَّذى يَنهىٰ"],["عَبدًا إِذا صَلّىٰ"],["أَرَءَيتَ إِن كانَ عَلَى الهُدىٰ"],["أَو أَمَرَ بِالتَّقوىٰ"],["أَرَءَيتَ إِن كَذَّبَ وَتَوَلّىٰ"],["أَلَم يَعلَم بِأَنَّ اللَّهَ يَرىٰ"],["كَلّا لَئِن لَم يَنتَهِ لَنَسفَعًا بِالنّاصِيَةِ"],["ناصِيَةٍ كـٰذِبَةٍ خاطِئَةٍ"],["فَليَدعُ نادِيَهُ"],["سَنَدعُ الزَّبانِيَةَ"],["كَلّا لا تُطِعهُ وَاسجُد وَاقتَرِب ۩"]];

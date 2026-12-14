@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[90]=[["لا أُقسِمُ بِهـٰذَا البَلَدِ","Bu şehre (Mekke'ye) yemin ederim; ki sen bu şehirde oturmuşsun."],["وَأَنتَ حِلٌّ بِهـٰذَا البَلَدِ",""],["وَوالِدٍ وَما وَلَدَ","Doğurana ve doğurduğuna and olsun ki;"],["لَقَد خَلَقنَا الإِنسـٰنَ فى كَبَدٍ","İnsanoğlunu, zorluklara katlanacak şekilde yarattık."],["أَيَحسَبُ أَن لَن يَقدِرَ عَلَيهِ أَحَدٌ","İnsanoğlu, kendisine kimsenin güç yetiremeyeceğini mi sanıyor?"],["يَقولُ أَهلَكتُ مالًا لُبَدًا","\"Yığın yığın mal tüketmişimdir\" diyor."],["أَيَحسَبُ أَن لَم يَرَهُ أَحَدٌ","O, kimsenin kendisini görmediğini mi zannediyor?"],["أَلَم نَجعَل لَهُ عَينَينِ","Biz onun için iki göz, bir dil ve iki dudak var etmedik mi?"],["وَلِسانًا وَشَفَتَينِ",""],["وَهَدَينـٰهُ النَّجدَينِ","Biz ona eğri ve doğru iki yolu da göstermedik mi?"],["فَلَا اقتَحَمَ العَقَبَةَ","Ama o, zor geçidi aşmaya girişemedi."],["وَما أَدرىٰكَ مَا العَقَبَةُ","O zor geçidin ne olduğunu sen bilir misin?"],["فَكُّ رَقَبَةٍ","O geçit, bir köle ve esir azadetmek,"],["أَو إِطعـٰمٌ فى يَومٍ ذى مَسغَبَةٍ","Yahut, açlık gününde, yakını olan bir öksüzü, yahut toprağa serilmiş bir yoksulu doyurmaktır."],["يَتيمًا ذا مَقرَبَةٍ",""],["أَو مِسكينًا ذا مَترَبَةٍ",""],["ثُمَّ كانَ مِنَ الَّذينَ ءامَنوا وَتَواصَوا بِالصَّبرِ وَتَواصَوا بِالمَرحَمَةِ","Sonra, inanıp birbirlerine sabır tavsiye edenlerden, merhametlilerden olmayı tavsiye edenlerden olmaktır."],["أُولـٰئِكَ أَصحـٰبُ المَيمَنَةِ","İşte bunlar amel defterleri sağdan verilenlerdir."],["وَالَّذينَ كَفَروا بِـٔايـٰتِنا هُم أَصحـٰبُ المَشـَٔمَةِ","Ayetlerimizi inkar edenler, işte onlar amel defterleri sollarından verilenlerdir."],["عَلَيهِم نارٌ مُؤصَدَةٌ","Onlar her yönden ateşle kapatılacaklardır."]];
+(window.QURAN=window.QURAN||{})[90]=[["لا أُقسِمُ بِهـٰذَا البَلَدِ"],["وَأَنتَ حِلٌّ بِهـٰذَا البَلَدِ"],["وَوالِدٍ وَما وَلَدَ"],["لَقَد خَلَقنَا الإِنسـٰنَ فى كَبَدٍ"],["أَيَحسَبُ أَن لَن يَقدِرَ عَلَيهِ أَحَدٌ"],["يَقولُ أَهلَكتُ مالًا لُبَدًا"],["أَيَحسَبُ أَن لَم يَرَهُ أَحَدٌ"],["أَلَم نَجعَل لَهُ عَينَينِ"],["وَلِسانًا وَشَفَتَينِ"],["وَهَدَينـٰهُ النَّجدَينِ"],["فَلَا اقتَحَمَ العَقَبَةَ"],["وَما أَدرىٰكَ مَا العَقَبَةُ"],["فَكُّ رَقَبَةٍ"],["أَو إِطعـٰمٌ فى يَومٍ ذى مَسغَبَةٍ"],["يَتيمًا ذا مَقرَبَةٍ"],["أَو مِسكينًا ذا مَترَبَةٍ"],["ثُمَّ كانَ مِنَ الَّذينَ ءامَنوا وَتَواصَوا بِالصَّبرِ وَتَواصَوا بِالمَرحَمَةِ"],["أُولـٰئِكَ أَصحـٰبُ المَيمَنَةِ"],["وَالَّذينَ كَفَروا بِـٔايـٰتِنا هُم أَصحـٰبُ المَشـَٔمَةِ"],["عَلَيهِم نارٌ مُؤصَدَةٌ"]];

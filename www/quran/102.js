@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[102]=[["أَلهىٰكُمُ التَّكاثُرُ","Çoğunluk olmak iddianız sizi o kadar meşgul etti ki, mezarları ziyaretle oradakileri de sayacak kadar oldunuz."],["حَتّىٰ زُرتُمُ المَقابِرَ",""],["كَلّا سَوفَ تَعلَمونَ","Hayır; öyle olmayın; yakında bileceksiniz."],["ثُمَّ كَلّا سَوفَ تَعلَمونَ","Hayır; gözünüzü açın; yakında bileceksiniz."],["كَلّا لَو تَعلَمونَ عِلمَ اليَقينِ","Dikkat edin, şayet yaptığınızın sonucunu kesin olarak bir bilseniz!"],["لَتَرَوُنَّ الجَحيمَ","And olsun ki, cehennemi göreceksiniz."],["ثُمَّ لَتَرَوُنَّها عَينَ اليَقينِ","And olsun ki, onu gözünüzle kesin olarak göreceksiniz."],["ثُمَّ لَتُسـَٔلُنَّ يَومَئِذٍ عَنِ النَّعيمِ","Sonra o gün, size verilmiş olan her nimetten sorguya çekileceksiniz."]];
+(window.QURAN=window.QURAN||{})[102]=[["أَلهىٰكُمُ التَّكاثُرُ"],["حَتّىٰ زُرتُمُ المَقابِرَ"],["كَلّا سَوفَ تَعلَمونَ"],["ثُمَّ كَلّا سَوفَ تَعلَمونَ"],["كَلّا لَو تَعلَمونَ عِلمَ اليَقينِ"],["لَتَرَوُنَّ الجَحيمَ"],["ثُمَّ لَتَرَوُنَّها عَينَ اليَقينِ"],["ثُمَّ لَتُسـَٔلُنَّ يَومَئِذٍ عَنِ النَّعيمِ"]];

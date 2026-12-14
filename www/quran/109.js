@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[109]=[["قُل يـٰأَيُّهَا الكـٰفِرونَ","De ki: \"Ey inkarcılar!\""],["لا أَعبُدُ ما تَعبُدونَ","\"Ben sizin taptıklarınıza tapmam.\""],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ","\"Benim taptığıma da sizler tapmazsınız.\""],["وَلا أَنا۠ عابِدٌ ما عَبَدتُم","\"Ben de sizin taptığınıza tapacak değilim.\""],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ","\"Benim taptığıma da sizler tapmıyorsunuz.\""],["لَكُم دينُكُم وَلِىَ دينِ","\"Sizin dininiz size, benim dinim banadır.\""]];
+(window.QURAN=window.QURAN||{})[109]=[["قُل يـٰأَيُّهَا الكـٰفِرونَ"],["لا أَعبُدُ ما تَعبُدونَ"],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ"],["وَلا أَنا۠ عابِدٌ ما عَبَدتُم"],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ"],["لَكُم دينُكُم وَلِىَ دينِ"]];

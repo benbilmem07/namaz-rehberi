@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[92]=[["وَالَّيلِ إِذا يَغشىٰ","Kararıp ortalığı bürüdüğü zaman geceye and olsun."],["وَالنَّهارِ إِذا تَجَلّىٰ","Açılıp aydınlattığı zaman gündüze and olsun."],["وَما خَلَقَ الذَّكَرَ وَالأُنثىٰ","Erkeği ve dişiyi yaratana and olsun ki:"],["إِنَّ سَعيَكُم لَشَتّىٰ","Doğrusu sizin çalışmalarınız çeşitlidir."],["فَأَمّا مَن أَعطىٰ وَاتَّقىٰ","Elinde bulunandan verenin, Allah'a karşı gelmekten sakınanın, en güzel söz olan Allah'ın birliğini doğrulayanın işlerini kolaylaştırırız."],["وَصَدَّقَ بِالحُسنىٰ",""],["فَسَنُيَسِّرُهُ لِليُسرىٰ",""],["وَأَمّا مَن بَخِلَ وَاستَغنىٰ","Ama, cimrilik eden, kendini Allah'tan müstağni sayan, en güzel sözü yalanlayan kimsenin güçlüğe uğramasını kolaylaştırırız."],["وَكَذَّبَ بِالحُسنىٰ",""],["فَسَنُيَسِّرُهُ لِلعُسرىٰ",""],["وَما يُغنى عَنهُ مالُهُ إِذا تَرَدّىٰ","O kimse ölüp ateşe yuvarlandığı zaman, malı ona fayda vermez."],["إِنَّ عَلَينا لَلهُدىٰ","Bize düşen sadece doğru yolu göstermektir."],["وَإِنَّ لَنا لَلـٔاخِرَةَ وَالأولىٰ","Şüphesiz ahiret de, dünya da Bizimdir."],["فَأَنذَرتُكُم نارًا تَلَظّىٰ","Sizi alevler saçan ateşle uyardım;"],["لا يَصلىٰها إِلَّا الأَشقَى","Oraya, yalanlayıp yüz çevirmiş olan o en azgından başkası yaslanmaz."],["الَّذى كَذَّبَ وَتَوَلّىٰ",""],["وَسَيُجَنَّبُهَا الأَتقَى","Arınmak için malını veren, en çok sakınan kimse ise ondan uzak tutulur."],["الَّذى يُؤتى مالَهُ يَتَزَكّىٰ",""],["وَما لِأَحَدٍ عِندَهُ مِن نِعمَةٍ تُجزىٰ","O yaptığı iyiliği birinden karşılık görmek için değil, ancak yüce Rabbinin hoşnudluğunu (rızasını) gözeterek yapmıştır."],["إِلَّا ابتِغاءَ وَجهِ رَبِّهِ الأَعلىٰ",""],["وَلَسَوفَ يَرضىٰ","Elbette kendisi de hoşnut (razı) olacaktır."]];
+(window.QURAN=window.QURAN||{})[92]=[["وَالَّيلِ إِذا يَغشىٰ"],["وَالنَّهارِ إِذا تَجَلّىٰ"],["وَما خَلَقَ الذَّكَرَ وَالأُنثىٰ"],["إِنَّ سَعيَكُم لَشَتّىٰ"],["فَأَمّا مَن أَعطىٰ وَاتَّقىٰ"],["وَصَدَّقَ بِالحُسنىٰ"],["فَسَنُيَسِّرُهُ لِليُسرىٰ"],["وَأَمّا مَن بَخِلَ وَاستَغنىٰ"],["وَكَذَّبَ بِالحُسنىٰ"],["فَسَنُيَسِّرُهُ لِلعُسرىٰ"],["وَما يُغنى عَنهُ مالُهُ إِذا تَرَدّىٰ"],["إِنَّ عَلَينا لَلهُدىٰ"],["وَإِنَّ لَنا لَلـٔاخِرَةَ وَالأولىٰ"],["فَأَنذَرتُكُم نارًا تَلَظّىٰ"],["لا يَصلىٰها إِلَّا الأَشقَى"],["الَّذى كَذَّبَ وَتَوَلّىٰ"],["وَسَيُجَنَّبُهَا الأَتقَى"],["الَّذى يُؤتى مالَهُ يَتَزَكّىٰ"],["وَما لِأَحَدٍ عِندَهُ مِن نِعمَةٍ تُجزىٰ"],["إِلَّا ابتِغاءَ وَجهِ رَبِّهِ الأَعلىٰ"],["وَلَسَوفَ يَرضىٰ"]];

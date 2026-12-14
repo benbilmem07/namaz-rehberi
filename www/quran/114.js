@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[114]=[["قُل أَعوذُ بِرَبِّ النّاسِ","De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""],["مَلِكِ النّاسِ",""],["إِلـٰهِ النّاسِ",""],["مِن شَرِّ الوَسواسِ الخَنّاسِ",""],["الَّذى يُوَسوِسُ فى صُدورِ النّاسِ",""],["مِنَ الجِنَّةِ وَالنّاسِ",""]];
+(window.QURAN=window.QURAN||{})[114]=[["قُل أَعوذُ بِرَبِّ النّاسِ"],["مَلِكِ النّاسِ"],["إِلـٰهِ النّاسِ"],["مِن شَرِّ الوَسواسِ الخَنّاسِ"],["الَّذى يُوَسوِسُ فى صُدورِ النّاسِ"],["مِنَ الجِنَّةِ وَالنّاسِ"]];

@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[81]=[["إِذَا الشَّمسُ كُوِّرَت","Güneş dürülüp ışığı kalmadığı zaman;"],["وَإِذَا النُّجومُ انكَدَرَت","Yıldızlar düşüp, söndüğü zaman;"],["وَإِذَا الجِبالُ سُيِّرَت","Doğurması yaklaşmış develer başıboş bırakıldığı zaman;"],["وَإِذَا العِشارُ عُطِّلَت",""],["وَإِذَا الوُحوشُ حُشِرَت","Yabani hayvanlar bir araya toplatıldığı zaman;"],["وَإِذَا البِحارُ سُجِّرَت","Denizler kaynaştırıldığı zaman;"],["وَإِذَا النُّفوسُ زُوِّجَت","Canlar bedenlerle birleştirildiği zaman;"],["وَإِذَا المَوءۥدَةُ سُئِلَت","Kız çocuğun hangi suçtan ötürü öldürüldüğü kendisine sorulduğu zaman;"],["بِأَىِّ ذَنبٍ قُتِلَت",""],["وَإِذَا الصُّحُفُ نُشِرَت","Amel defterleri açıldığı zaman;"],["وَإِذَا السَّماءُ كُشِطَت","Gök yerinden oynatıldığı zaman;"],["وَإِذَا الجَحيمُ سُعِّرَت","Cehennem alevlendirildiği zaman;"],["وَإِذَا الجَنَّةُ أُزلِفَت","Cennet yaklaştırıldığı zaman;"],["عَلِمَت نَفسٌ ما أَحضَرَت","İnsanoğlu önceden ne hazırladığını görecektir."],["فَلا أُقسِمُ بِالخُنَّسِ","Gündüz sinip geceleri gözüken gezegenlere and olsun;"],["الجَوارِ الكُنَّسِ",""],["وَالَّيلِ إِذا عَسعَسَ","Kararmaya başlayan geceye and olsun;"],["وَالصُّبحِ إِذا تَنَفَّسَ","Ağarmaya başlayan sabaha and olsun ki,"],["إِنَّهُ لَقَولُ رَسولٍ كَريمٍ","Bu Kuran, arşın sahibi katında değerli, güçlü, sözü dinlenen ve güvenilen şerefli bir elçinin getirdiği sözdür."],["ذى قُوَّةٍ عِندَ ذِى العَرشِ مَكينٍ",""],["مُطاعٍ ثَمَّ أَمينٍ",""],["وَما صاحِبُكُم بِمَجنونٍ","Arkadaşınız (Muhammed) asla deli değildir."],["وَلَقَد رَءاهُ بِالأُفُقِ المُبينِ","And olsun ki, o, Cebrail'i apaçık ufukta görmüştür."],["وَما هُوَ عَلَى الغَيبِ بِضَنينٍ","Peygamber, görülmeyenler hakkında söylediklerinden ötürü töhmet altında tutulamaz."],["وَما هُوَ بِقَولِ شَيطـٰنٍ رَجيمٍ","Bu Kuran, kovulmuş şeytanın sözü olamaz."],["فَأَينَ تَذهَبونَ","Nereye gidiyorsunuz?"],["إِن هُوَ إِلّا ذِكرٌ لِلعـٰلَمينَ","Kuran, ancak aranızda doğru yola girmeyi dileyene ve alemlere bir öğüttür."],["لِمَن شاءَ مِنكُم أَن يَستَقيمَ",""],["وَما تَشاءونَ إِلّا أَن يَشاءَ اللَّهُ رَبُّ العـٰلَمينَ","Alemlerin Rabbi olan Allah dilemedikçe sizler bir şey dileyemezsiniz."]];
+(window.QURAN=window.QURAN||{})[81]=[["إِذَا الشَّمسُ كُوِّرَت"],["وَإِذَا النُّجومُ انكَدَرَت"],["وَإِذَا الجِبالُ سُيِّرَت"],["وَإِذَا العِشارُ عُطِّلَت"],["وَإِذَا الوُحوشُ حُشِرَت"],["وَإِذَا البِحارُ سُجِّرَت"],["وَإِذَا النُّفوسُ زُوِّجَت"],["وَإِذَا المَوءۥدَةُ سُئِلَت"],["بِأَىِّ ذَنبٍ قُتِلَت"],["وَإِذَا الصُّحُفُ نُشِرَت"],["وَإِذَا السَّماءُ كُشِطَت"],["وَإِذَا الجَحيمُ سُعِّرَت"],["وَإِذَا الجَنَّةُ أُزلِفَت"],["عَلِمَت نَفسٌ ما أَحضَرَت"],["فَلا أُقسِمُ بِالخُنَّسِ"],["الجَوارِ الكُنَّسِ"],["وَالَّيلِ إِذا عَسعَسَ"],["وَالصُّبحِ إِذا تَنَفَّسَ"],["إِنَّهُ لَقَولُ رَسولٍ كَريمٍ"],["ذى قُوَّةٍ عِندَ ذِى العَرشِ مَكينٍ"],["مُطاعٍ ثَمَّ أَمينٍ"],["وَما صاحِبُكُم بِمَجنونٍ"],["وَلَقَد رَءاهُ بِالأُفُقِ المُبينِ"],["وَما هُوَ عَلَى الغَيبِ بِضَنينٍ"],["وَما هُوَ بِقَولِ شَيطـٰنٍ رَجيمٍ"],["فَأَينَ تَذهَبونَ"],["إِن هُوَ إِلّا ذِكرٌ لِلعـٰلَمينَ"],["لِمَن شاءَ مِنكُم أَن يَستَقيمَ"],["وَما تَشاءونَ إِلّا أَن يَشاءَ اللَّهُ رَبُّ العـٰلَمينَ"]];

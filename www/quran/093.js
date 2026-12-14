@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[93]=[["وَالضُّحىٰ","Kuşluk vaktine and olsun;"],["وَالَّيلِ إِذا سَجىٰ","Sükun erdiği zaman geceye and olsun ki,"],["ما وَدَّعَكَ رَبُّكَ وَما قَلىٰ","Rabbin seni ne bıraktı ve ne de sana darıldı."],["وَلَلـٔاخِرَةُ خَيرٌ لَكَ مِنَ الأولىٰ","Doğrusu ahiret senin için dünyadan daha hayırlıdır."],["وَلَسَوفَ يُعطيكَ رَبُّكَ فَتَرضىٰ","Rabbin şüphesiz sana verecek ve sen de hoşnut olacaksın."],["أَلَم يَجِدكَ يَتيمًا فَـٔاوىٰ","Seni öksüz bulup da barındırmadı mı?"],["وَوَجَدَكَ ضالًّا فَهَدىٰ","Seni şaşırmış bulup, doğru yola eriştirmedi mi?"],["وَوَجَدَكَ عائِلًا فَأَغنىٰ","Seni fakir bulup zenginleştirmedi mi?"],["فَأَمَّا اليَتيمَ فَلا تَقهَر","Öyleyse sakın öksüze kötü muamele etme;"],["وَأَمَّا السّائِلَ فَلا تَنهَر","Ve sakın bir şey isteyeni azarlama;"],["وَأَمّا بِنِعمَةِ رَبِّكَ فَحَدِّث","Yalnızca Rabbinin nimetini anlat."]];
+(window.QURAN=window.QURAN||{})[93]=[["وَالضُّحىٰ"],["وَالَّيلِ إِذا سَجىٰ"],["ما وَدَّعَكَ رَبُّكَ وَما قَلىٰ"],["وَلَلـٔاخِرَةُ خَيرٌ لَكَ مِنَ الأولىٰ"],["وَلَسَوفَ يُعطيكَ رَبُّكَ فَتَرضىٰ"],["أَلَم يَجِدكَ يَتيمًا فَـٔاوىٰ"],["وَوَجَدَكَ ضالًّا فَهَدىٰ"],["وَوَجَدَكَ عائِلًا فَأَغنىٰ"],["فَأَمَّا اليَتيمَ فَلا تَقهَر"],["وَأَمَّا السّائِلَ فَلا تَنهَر"],["وَأَمّا بِنِعمَةِ رَبِّكَ فَحَدِّث"]];

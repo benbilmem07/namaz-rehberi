@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[100]=[["وَالعـٰدِيـٰتِ ضَبحًا","And olsun Allah yolunda koştukça koşanlara;"],["فَالمورِيـٰتِ قَدحًا","And olsun kıvılcımlar saçanlara;"],["فَالمُغيرٰتِ صُبحًا","Sabah sabah akına çıkanlara;"],["فَأَثَرنَ بِهِ نَقعًا","Ve tozu dumana katanlara;"],["فَوَسَطنَ بِهِ جَمعًا","Düşman topluluğunun içine dalanlara ki:"],["إِنَّ الإِنسـٰنَ لِرَبِّهِ لَكَنودٌ","İnsan gerçekten Rabbine karşı pek nankördür."],["وَإِنَّهُ عَلىٰ ذٰلِكَ لَشَهيدٌ","Doğrusu kendisi de bunların hepsine şahittir."],["وَإِنَّهُ لِحُبِّ الخَيرِ لَشَديدٌ","Gerçekten mala da pek düşkündür."],["أَفَلا يَعلَمُ إِذا بُعثِرَ ما فِى القُبورِ","İnsan, kabirlerde bulunanların çıkarılacağı ve kalblerde olanların ortaya konulacağı bir zamanın geleceğini bilmez mi?"],["وَحُصِّلَ ما فِى الصُّدورِ",""],["إِنَّ رَبَّهُم بِهِم يَومَئِذٍ لَخَبيرٌ","Doğrusu Rableri o gün onların her şeyinden haberdardır."]];
+(window.QURAN=window.QURAN||{})[100]=[["وَالعـٰدِيـٰتِ ضَبحًا"],["فَالمورِيـٰتِ قَدحًا"],["فَالمُغيرٰتِ صُبحًا"],["فَأَثَرنَ بِهِ نَقعًا"],["فَوَسَطنَ بِهِ جَمعًا"],["إِنَّ الإِنسـٰنَ لِرَبِّهِ لَكَنودٌ"],["وَإِنَّهُ عَلىٰ ذٰلِكَ لَشَهيدٌ"],["وَإِنَّهُ لِحُبِّ الخَيرِ لَشَديدٌ"],["أَفَلا يَعلَمُ إِذا بُعثِرَ ما فِى القُبورِ"],["وَحُصِّلَ ما فِى الصُّدورِ"],["إِنَّ رَبَّهُم بِهِم يَومَئِذٍ لَخَبيرٌ"]];

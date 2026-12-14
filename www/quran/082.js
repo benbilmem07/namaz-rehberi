@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[82]=[["إِذَا السَّماءُ انفَطَرَت","Gök yarıldığı zaman,"],["وَإِذَا الكَواكِبُ انتَثَرَت","Yıldızlar dağılıp döküldüğü zaman,"],["وَإِذَا البِحارُ فُجِّرَت","Denizler kaynaştığı zaman,"],["وَإِذَا القُبورُ بُعثِرَت","Kabirlerin içi dışa çıktığı zaman,"],["عَلِمَت نَفسٌ ما قَدَّمَت وَأَخَّرَت","İnsanoğlu, ne yaptığını ve ne yapmadığını görür."],["يـٰأَيُّهَا الإِنسـٰنُ ما غَرَّكَ بِرَبِّكَ الكَريمِ","Ey insanoğlu! Seni yaratıp sonra şekil veren, düzenleyen, mütenasip kılan, istediği şekilde seni terkip eden, çok cömert olan Rabbine karşı seni aldatan nedir?"],["الَّذى خَلَقَكَ فَسَوّىٰكَ فَعَدَلَكَ",""],["فى أَىِّ صورَةٍ ما شاءَ رَكَّبَكَ",""],["كَلّا بَل تُكَذِّبونَ بِالدّينِ","Hayır, hayır; doğrusu siz dini yalanlıyorsunuz."],["وَإِنَّ عَلَيكُم لَحـٰفِظينَ","Oysa, yaptıklarınızı bilen değerli yazıcılar sizi gözetlemektedirler."],["كِرامًا كـٰتِبينَ",""],["يَعلَمونَ ما تَفعَلونَ",""],["إِنَّ الأَبرارَ لَفى نَعيمٍ","İyiler şüphesiz nimet içindedirler."],["وَإِنَّ الفُجّارَ لَفى جَحيمٍ","Allah'ın buyruğundan çıkanlar cehennemdedirler."],["يَصلَونَها يَومَ الدّينِ","Din Günü oraya girerler."],["وَما هُم عَنها بِغائِبينَ","Oradan bir daha ayrılamazlar."],["وَما أَدرىٰكَ ما يَومُ الدّينِ","Din gününün ne olduğunu sen nereden bilirsin?"],["ثُمَّ ما أَدرىٰكَ ما يَومُ الدّينِ","Evet, din gününün ne olduğunu nereden bileceksin?"],["يَومَ لا تَملِكُ نَفسٌ لِنَفسٍ شَيـًٔا ۖ وَالأَمرُ يَومَئِذٍ لِلَّهِ","O gün, kimsenin kimseye hiçbir fayda sağlamayacağı bir gündür. O gün buyruk, yalnız Allah'ındır."]];
+(window.QURAN=window.QURAN||{})[82]=[["إِذَا السَّماءُ انفَطَرَت"],["وَإِذَا الكَواكِبُ انتَثَرَت"],["وَإِذَا البِحارُ فُجِّرَت"],["وَإِذَا القُبورُ بُعثِرَت"],["عَلِمَت نَفسٌ ما قَدَّمَت وَأَخَّرَت"],["يـٰأَيُّهَا الإِنسـٰنُ ما غَرَّكَ بِرَبِّكَ الكَريمِ"],["الَّذى خَلَقَكَ فَسَوّىٰكَ فَعَدَلَكَ"],["فى أَىِّ صورَةٍ ما شاءَ رَكَّبَكَ"],["كَلّا بَل تُكَذِّبونَ بِالدّينِ"],["وَإِنَّ عَلَيكُم لَحـٰفِظينَ"],["كِرامًا كـٰتِبينَ"],["يَعلَمونَ ما تَفعَلونَ"],["إِنَّ الأَبرارَ لَفى نَعيمٍ"],["وَإِنَّ الفُجّارَ لَفى جَحيمٍ"],["يَصلَونَها يَومَ الدّينِ"],["وَما هُم عَنها بِغائِبينَ"],["وَما أَدرىٰكَ ما يَومُ الدّينِ"],["ثُمَّ ما أَدرىٰكَ ما يَومُ الدّينِ"],["يَومَ لا تَملِكُ نَفسٌ لِنَفسٍ شَيـًٔا ۖ وَالأَمرُ يَومَئِذٍ لِلَّهِ"]];

@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[113]=[["قُل أَعوذُ بِرَبِّ الفَلَقِ","De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""],["مِن شَرِّ ما خَلَقَ",""],["وَمِن شَرِّ غاسِقٍ إِذا وَقَبَ",""],["وَمِن شَرِّ النَّفّـٰثـٰتِ فِى العُقَدِ",""],["وَمِن شَرِّ حاسِدٍ إِذا حَسَدَ",""]];
+(window.QURAN=window.QURAN||{})[113]=[["قُل أَعوذُ بِرَبِّ الفَلَقِ"],["مِن شَرِّ ما خَلَقَ"],["وَمِن شَرِّ غاسِقٍ إِذا وَقَبَ"],["وَمِن شَرِّ النَّفّـٰثـٰتِ فِى العُقَدِ"],["وَمِن شَرِّ حاسِدٍ إِذا حَسَدَ"]];

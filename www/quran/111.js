@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[111]=[["تَبَّت يَدا أَبى لَهَبٍ وَتَبَّ","Ebu Leheb'in elleri kurusun; kurudu da!"],["ما أَغنىٰ عَنهُ مالُهُ وَما كَسَبَ","Malı ve kazandığı kendisine fayda vermedi."],["سَيَصلىٰ نارًا ذاتَ لَهَبٍ","Alevli ateşe yaslanacaktır."],["وَامرَأَتُهُ حَمّالَةَ الحَطَبِ","Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır."],["فى جيدِها حَبلٌ مِن مَسَدٍ",""]];
+(window.QURAN=window.QURAN||{})[111]=[["تَبَّت يَدا أَبى لَهَبٍ وَتَبَّ"],["ما أَغنىٰ عَنهُ مالُهُ وَما كَسَبَ"],["سَيَصلىٰ نارًا ذاتَ لَهَبٍ"],["وَامرَأَتُهُ حَمّالَةَ الحَطَبِ"],["فى جيدِها حَبلٌ مِن مَسَدٍ"]];

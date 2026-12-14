@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[1]=[["بِسمِ اللَّهِ الرَّحمـٰنِ الرَّحيمِ","Rahman ve Rahim olan Allah'ın adıyla:"],["الحَمدُ لِلَّهِ رَبِّ العـٰلَمينَ","Hamd, Alemlerin Rabbi Allah'a mahsustur."],["الرَّحمـٰنِ الرَّحيمِ","O Rahman ve Rahim'dir,"],["مـٰلِكِ يَومِ الدّينِ","Din Gününün sahibidir."],["إِيّاكَ نَعبُدُ وَإِيّاكَ نَستَعينُ","Ancak Sana kulluk eder ve yalnız Senden yardım dileriz."],["اهدِنَا الصِّرٰطَ المُستَقيمَ","Bizi doğru yola eriştir."],["صِرٰطَ الَّذينَ أَنعَمتَ عَلَيهِم غَيرِ المَغضوبِ عَلَيهِم وَلَا الضّالّينَ","Nimete erdirdiğin kimselerin yoluna; gazaba uğrayanların, ya da sapıtanların yoluna değil."]];
+(window.QURAN=window.QURAN||{})[1]=[["بِسمِ اللَّهِ الرَّحمـٰنِ الرَّحيمِ"],["الحَمدُ لِلَّهِ رَبِّ العـٰلَمينَ"],["الرَّحمـٰنِ الرَّحيمِ"],["مـٰلِكِ يَومِ الدّينِ"],["إِيّاكَ نَعبُدُ وَإِيّاكَ نَستَعينُ"],["اهدِنَا الصِّرٰطَ المُستَقيمَ"],["صِرٰطَ الَّذينَ أَنعَمتَ عَلَيهِم غَيرِ المَغضوبِ عَلَيهِم وَلَا الضّالّينَ"]];

@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[87]=[["سَبِّحِ اسمَ رَبِّكَ الأَعلَى","Yüce Rabbinin adını tesbih et."],["الَّذى خَلَقَ فَسَوّىٰ","O, yaratıp şekil vermiştir."],["وَالَّذى قَدَّرَ فَهَدىٰ","O, her şeyi ölçüyle yapıp doğru yolu göstermiştir."],["وَالَّذى أَخرَجَ المَرعىٰ","O, yeşillikler bitirmiştir."],["فَجَعَلَهُ غُثاءً أَحوىٰ","Sonra da onları siyah çerçöpe çevirmiştir."],["سَنُقرِئُكَ فَلا تَنسىٰ","Sana Kuran'ı Biz okutacağız ve asla unutmayacaksın;"],["إِلّا ما شاءَ اللَّهُ ۚ إِنَّهُ يَعلَمُ الجَهرَ وَما يَخفىٰ","Allah'ın dilediği bundan müstesnadır. Doğrusu açığı da, gizliyi de bilen O'dur."],["وَنُيَسِّرُكَ لِليُسرىٰ","Kolay olanı yapmayı sana kolaylaştırırız."],["فَذَكِّر إِن نَفَعَتِ الذِّكرىٰ","Faydalı olacaksa insanlara öğüt ver."],["سَيَذَّكَّرُ مَن يَخشىٰ","Allah'tan korkan öğüt alacaktır."],["وَيَتَجَنَّبُهَا الأَشقَى","Bedbaht olan ondan kaçınacaktır."],["الَّذى يَصلَى النّارَ الكُبرىٰ","O, en büyük ateşe yaslanacaktır."],["ثُمَّ لا يَموتُ فيها وَلا يَحيىٰ","O, orada ne ölecektir ne de dirilecektir."],["قَد أَفلَحَ مَن تَزَكّىٰ","Arınmış olan, Rabbinin adını anıp namaz kılan, saadete erişecektir."],["وَذَكَرَ اسمَ رَبِّهِ فَصَلّىٰ",""],["بَل تُؤثِرونَ الحَيوٰةَ الدُّنيا","Ama sizler dünya hayatını tercih ediyorsunuz."],["وَالـٔاخِرَةُ خَيرٌ وَأَبقىٰ","Oysa ahiret daha iyi ve daha bakidir."],["إِنَّ هـٰذا لَفِى الصُّحُفِ الأولىٰ","Doğrusu bu hükümler ilk sahifelerde, İbrahim ve Musa'nın sahifelerinde de vardır."],["صُحُفِ إِبرٰهيمَ وَموسىٰ",""]];
+(window.QURAN=window.QURAN||{})[87]=[["سَبِّحِ اسمَ رَبِّكَ الأَعلَى"],["الَّذى خَلَقَ فَسَوّىٰ"],["وَالَّذى قَدَّرَ فَهَدىٰ"],["وَالَّذى أَخرَجَ المَرعىٰ"],["فَجَعَلَهُ غُثاءً أَحوىٰ"],["سَنُقرِئُكَ فَلا تَنسىٰ"],["إِلّا ما شاءَ اللَّهُ ۚ إِنَّهُ يَعلَمُ الجَهرَ وَما يَخفىٰ"],["وَنُيَسِّرُكَ لِليُسرىٰ"],["فَذَكِّر إِن نَفَعَتِ الذِّكرىٰ"],["سَيَذَّكَّرُ مَن يَخشىٰ"],["وَيَتَجَنَّبُهَا الأَشقَى"],["الَّذى يَصلَى النّارَ الكُبرىٰ"],["ثُمَّ لا يَموتُ فيها وَلا يَحيىٰ"],["قَد أَفلَحَ مَن تَزَكّىٰ"],["وَذَكَرَ اسمَ رَبِّهِ فَصَلّىٰ"],["بَل تُؤثِرونَ الحَيوٰةَ الدُّنيا"],["وَالـٔاخِرَةُ خَيرٌ وَأَبقىٰ"],["إِنَّ هـٰذا لَفِى الصُّحُفِ الأولىٰ"],["صُحُفِ إِبرٰهيمَ وَموسىٰ"]];

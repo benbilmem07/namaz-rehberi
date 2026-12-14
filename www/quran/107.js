@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[107]=[["أَرَءَيتَ الَّذى يُكَذِّبُ بِالدّينِ","Dini yalan sayanı gördün mü?"],["فَذٰلِكَ الَّذى يَدُعُّ اليَتيمَ","Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur."],["وَلا يَحُضُّ عَلىٰ طَعامِ المِسكينِ",""],["فَوَيلٌ لِلمُصَلّينَ","Vay o namaz kılanların haline ki:"],["الَّذينَ هُم عَن صَلاتِهِم ساهونَ","Onlar kıldıkları namazdan gafildirler."],["الَّذينَ هُم يُراءونَ","Onlar gösteriş yaparlar."],["وَيَمنَعونَ الماعونَ","Onlar basit şeyleri dahi vermezler."]];
+(window.QURAN=window.QURAN||{})[107]=[["أَرَءَيتَ الَّذى يُكَذِّبُ بِالدّينِ"],["فَذٰلِكَ الَّذى يَدُعُّ اليَتيمَ"],["وَلا يَحُضُّ عَلىٰ طَعامِ المِسكينِ"],["فَوَيلٌ لِلمُصَلّينَ"],["الَّذينَ هُم عَن صَلاتِهِم ساهونَ"],["الَّذينَ هُم يُراءونَ"],["وَيَمنَعونَ الماعونَ"]];

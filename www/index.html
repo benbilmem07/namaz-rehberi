@@ -905,10 +905,10 @@ function kuranShell(html){home.classList.add('hide');detail.classList.add('show'
 function showKuranListe(q){
   stopQiraat();
   kuranShell(`<div class="tag">Kur’an-ı Kerim</div><h2>Sureler</h2>
-<p class="small">Arapça metin ve Diyanet İşleri Başkanlığı Türkçe meali. Bir sureye dokunarak ayetleri okuyabilir ve dinleyebilirsin.</p>
+<p class="small">Kur’an-ı Kerim’in Arapça metni. Bir sureye dokunarak ayetleri okuyabilir ve dinleyebilirsin. Anlamını öğrenmek için güvenilir bir meale veya hocana başvurmanı öneririz.</p>
 <input class="search qSearch" id="qSearch" type="search" placeholder="Sure adı veya numarası ara" autocomplete="off">
 <div class="qList" id="qList"></div>
-<p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Uthmani Minimal, CC BY 3.0). Türkçe meal: Diyanet İşleri Başkanlığı (Tanzil.net üzerinden). Metinler değiştirilmeden kullanılmıştır.</p>`);
+<p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Uthmani Minimal, CC BY 3.0). Metin değiştirilmeden kullanılmıştır.</p>`);
   const box=document.getElementById('qList');
   const draw=f=>{
     const k=trFold(f||'').trim();
@@ -948,23 +948,13 @@ async function showSure(no,ayah){
   try{veri=await quranYukle(no)}catch(e){document.querySelector('#detailContent .small').textContent='Sure yüklenemedi. Uygulamayı yeniden başlatıp tekrar dene.';return}
   if(!window.QURAN_BESMELE){try{await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='quran/besmele.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}catch(e){}}
   const bes=(no!==1&&no!==9&&window.QURAN_BESMELE)?`<div class="qBes" lang="ar" dir="rtl">${window.QURAN_BESMELE}</div>`:'';
-  // Diyanet meali bazı yerlerde birkaç ayeti birlikte çevirir: meal bloğun ilk ayetinde, devamı boş gelir.
-  // Meal, bloğun son ayetinden sonra gösterilir.
-  const bas=[];let cur=0;
-  veri.forEach((v,i)=>{if(v[1])cur=i;bas[i]=cur});
   let html='';
   veri.forEach((v,i)=>{
-    html+=`<div class="qAyet" data-ayah="${i+1}" id="ay${i+1}"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button>`;
-    const son=(i===veri.length-1)||bas[i+1]!==bas[i];
-    if(son){
-      const b0=bas[i];
-      html+=`<div class="qMeal"><div class="label">Türkçe meali${b0<i?` · ${b0+1}–${i+1}. ayetler`:''}</div>${veri[b0][1]}</div>`;
-    }
-    html+='</div>';
+    html+=`<div class="qAyet" data-ayah="${i+1}" id="ay${i+1}"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button></div>`;
   });
   const onceki=no>1?`<button type="button" class="secondary" id="qOnceki">← ${SURE_ADLARI[no-2]}</button>`:'';
   const sonraki=no<114?`<button type="button" class="secondary" id="qSonraki">${SURE_ADLARI[no]} →</button>`:'';
-  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler" data-sure="${no}">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>. Türkçe meal: Diyanet İşleri Başkanlığı.</p>`;
+  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler" data-sure="${no}">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>.</p>`;
   document.getElementById('qGeri').onclick=()=>showKuranListe();
   if(onceki)document.getElementById('qOnceki').onclick=()=>showSure(no-1);
   if(sonraki)document.getElementById('qSonraki').onclick=()=>showSure(no+1);

@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[108]=[["إِنّا أَعطَينـٰكَ الكَوثَرَ","Doğrusu sana pek çok nimet vermişizdir."],["فَصَلِّ لِرَبِّكَ وَانحَر","Öyleyse Rabbin için namaz kıl, kurban kes."],["إِنَّ شانِئَكَ هُوَ الأَبتَرُ","Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir."]];
+(window.QURAN=window.QURAN||{})[108]=[["إِنّا أَعطَينـٰكَ الكَوثَرَ"],["فَصَلِّ لِرَبِّكَ وَانحَر"],["إِنَّ شانِئَكَ هُوَ الأَبتَرُ"]];

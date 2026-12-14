@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[95]=[["وَالتّينِ وَالزَّيتونِ","İncir ve zeytine and olsun,"],["وَطورِ سينينَ","And olsun Sina dağına,"],["وَهـٰذَا البَلَدِ الأَمينِ","And olsun bu güvenli Mekke şehrine ki:"],["لَقَد خَلَقنَا الإِنسـٰنَ فى أَحسَنِ تَقويمٍ","Biz insanı en güzel şekilde yarattık,"],["ثُمَّ رَدَدنـٰهُ أَسفَلَ سـٰفِلينَ","Sonra onu aşağıların en aşağısı kıldık."],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ فَلَهُم أَجرٌ غَيرُ مَمنونٍ","Yalnız, inanıp yararlı iş işleyenler bunun dışındadır. Onlara kesintisiz ecir vardır."],["فَما يُكَذِّبُكَ بَعدُ بِالدّينِ","Öyleyken, sana dini yalan saydırtan nedir?"],["أَلَيسَ اللَّهُ بِأَحكَمِ الحـٰكِمينَ","Allah, hükmedenlerin en iyi hükmedeni değil midir?"]];
+(window.QURAN=window.QURAN||{})[95]=[["وَالتّينِ وَالزَّيتونِ"],["وَطورِ سينينَ"],["وَهـٰذَا البَلَدِ الأَمينِ"],["لَقَد خَلَقنَا الإِنسـٰنَ فى أَحسَنِ تَقويمٍ"],["ثُمَّ رَدَدنـٰهُ أَسفَلَ سـٰفِلينَ"],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ فَلَهُم أَجرٌ غَيرُ مَمنونٍ"],["فَما يُكَذِّبُكَ بَعدُ بِالدّينِ"],["أَلَيسَ اللَّهُ بِأَحكَمِ الحـٰكِمينَ"]];

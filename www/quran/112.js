@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[112]=[["قُل هُوَ اللَّهُ أَحَدٌ","De ki: O Allah bir tektir."],["اللَّهُ الصَّمَدُ","Allah her şeyden müstağni ve her şey O'na muhtaçtır."],["لَم يَلِد وَلَم يولَد","O doğurmamış ve doğmamıştır."],["وَلَم يَكُن لَهُ كُفُوًا أَحَدٌ","Hiçbir şey O'na denk değildir."]];
+(window.QURAN=window.QURAN||{})[112]=[["قُل هُوَ اللَّهُ أَحَدٌ"],["اللَّهُ الصَّمَدُ"],["لَم يَلِد وَلَم يولَد"],["وَلَم يَكُن لَهُ كُفُوًا أَحَدٌ"]];

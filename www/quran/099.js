@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[99]=[["إِذا زُلزِلَتِ الأَرضُ زِلزالَها","Yer dehşetle sarsıldıkça sarsıldığı, yeryüzü ağırlıklarını dışarıya çıkardığı ve insanın: \"Buna ne oluyor?\" dediği zaman;"],["وَأَخرَجَتِ الأَرضُ أَثقالَها",""],["وَقالَ الإِنسـٰنُ ما لَها",""],["يَومَئِذٍ تُحَدِّثُ أَخبارَها","İşte o gün, yer, Rabbinin ona vahyetmesiyle kendi haberlerini anlatır."],["بِأَنَّ رَبَّكَ أَوحىٰ لَها",""],["يَومَئِذٍ يَصدُرُ النّاسُ أَشتاتًا لِيُرَوا أَعمـٰلَهُم","O gün insanlar işlerinin kendilerine gösterilmesi için bölük bölük dönerler."],["فَمَن يَعمَل مِثقالَ ذَرَّةٍ خَيرًا يَرَهُ","Kim zerre kadar iyilik yapmışsa onu görür."],["وَمَن يَعمَل مِثقالَ ذَرَّةٍ شَرًّا يَرَهُ","Kim de zerre kadar kötülük yapmışsa onu görür."]];
+(window.QURAN=window.QURAN||{})[99]=[["إِذا زُلزِلَتِ الأَرضُ زِلزالَها"],["وَأَخرَجَتِ الأَرضُ أَثقالَها"],["وَقالَ الإِنسـٰنُ ما لَها"],["يَومَئِذٍ تُحَدِّثُ أَخبارَها"],["بِأَنَّ رَبَّكَ أَوحىٰ لَها"],["يَومَئِذٍ يَصدُرُ النّاسُ أَشتاتًا لِيُرَوا أَعمـٰلَهُم"],["فَمَن يَعمَل مِثقالَ ذَرَّةٍ خَيرًا يَرَهُ"],["وَمَن يَعمَل مِثقالَ ذَرَّةٍ شَرًّا يَرَهُ"]];

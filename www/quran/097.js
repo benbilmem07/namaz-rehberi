@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[97]=[["إِنّا أَنزَلنـٰهُ فى لَيلَةِ القَدرِ","Doğrusu, Biz, Kuran'ı kadir gecesinde indirmişizdir."],["وَما أَدرىٰكَ ما لَيلَةُ القَدرِ","Kadir gecesinin ne olduğunu sen bilir misin?"],["لَيلَةُ القَدرِ خَيرٌ مِن أَلفِ شَهرٍ","Kadir gecesi bin aydan hayırlıdır."],["تَنَزَّلُ المَلـٰئِكَةُ وَالرّوحُ فيها بِإِذنِ رَبِّهِم مِن كُلِّ أَمرٍ","Melekler ve Cebrail o gecede Rablerinin izniyle her türlü iş için inerler."],["سَلـٰمٌ هِىَ حَتّىٰ مَطلَعِ الفَجرِ","O gece, tan yerinin ağarmasına kadar bir esenliktir."]];
+(window.QURAN=window.QURAN||{})[97]=[["إِنّا أَنزَلنـٰهُ فى لَيلَةِ القَدرِ"],["وَما أَدرىٰكَ ما لَيلَةُ القَدرِ"],["لَيلَةُ القَدرِ خَيرٌ مِن أَلفِ شَهرٍ"],["تَنَزَّلُ المَلـٰئِكَةُ وَالرّوحُ فيها بِإِذنِ رَبِّهِم مِن كُلِّ أَمرٍ"],["سَلـٰمٌ هِىَ حَتّىٰ مَطلَعِ الفَجرِ"]];

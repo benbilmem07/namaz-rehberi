@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[106]=[["لِإيلـٰفِ قُرَيشٍ","Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır."],["إۦلـٰفِهِم رِحلَةَ الشِّتاءِ وَالصَّيفِ",""],["فَليَعبُدوا رَبَّ هـٰذَا البَيتِ","Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler."],["الَّذى أَطعَمَهُم مِن جوعٍ وَءامَنَهُم مِن خَوفٍ",""]];
+(window.QURAN=window.QURAN||{})[106]=[["لِإيلـٰفِ قُرَيشٍ"],["إۦلـٰفِهِم رِحلَةَ الشِّتاءِ وَالصَّيفِ"],["فَليَعبُدوا رَبَّ هـٰذَا البَيتِ"],["الَّذى أَطعَمَهُم مِن جوعٍ وَءامَنَهُم مِن خَوفٍ"]];

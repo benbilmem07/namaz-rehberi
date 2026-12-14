@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[84]=[["إِذَا السَّماءُ انشَقَّت","Gök yarılıp Rabbine boyun eğdiği zaman, ki gök boyun eğecektir."],["وَأَذِنَت لِرَبِّها وَحُقَّت",""],["وَإِذَا الأَرضُ مُدَّت","Yer düzeltilip, içinde olanları dışarı atarak boşaldığı zaman ve yer Rabbine boyun eğdiği zaman, ki yer boyun eğecektir"],["وَأَلقَت ما فيها وَتَخَلَّت",""],["وَأَذِنَت لِرَبِّها وَحُقَّت",""],["يـٰأَيُّهَا الإِنسـٰنُ إِنَّكَ كادِحٌ إِلىٰ رَبِّكَ كَدحًا فَمُلـٰقيهِ","Ey insanoğlu! Sen Rabbine kavuşuncaya kadar çalışıp çabalarsın, sonunda O'na kavuşacaksın."],["فَأَمّا مَن أوتِىَ كِتـٰبَهُ بِيَمينِهِ","Amel defteri kendisine sağından verilen kimse, kolay geçireceği bir hesaba çekilir ve arkadaşlarının yanına sevinçle döner."],["فَسَوفَ يُحاسَبُ حِسابًا يَسيرًا",""],["وَيَنقَلِبُ إِلىٰ أَهلِهِ مَسرورًا",""],["وَأَمّا مَن أوتِىَ كِتـٰبَهُ وَراءَ ظَهرِهِ","Ama amel defteri kendisine arkasından verilen kimse: \"Mahvoldum\" diye bağırır ve çılgın alevli cehenneme girer."],["فَسَوفَ يَدعوا ثُبورًا",""],["وَيَصلىٰ سَعيرًا",""],["إِنَّهُ كانَ فى أَهلِهِ مَسرورًا","Çünkü o, dünyada, adamlarının yanında iken zevk içindeydi."],["إِنَّهُ ظَنَّ أَن لَن يَحورَ","Zira; o, bir daha dirilip dönmeyeceğini sanmıştı."],["بَلىٰ إِنَّ رَبَّهُ كانَ بِهِ بَصيرًا","Bilin ki, Rabbi onu şüphesiz görmekteydi."],["فَلا أُقسِمُ بِالشَّفَقِ","Akşamın alaca karanlığına and olsun;"],["وَالَّيلِ وَما وَسَقَ","Geceye ve gecenin içinde olan şeylere and olsun;"],["وَالقَمَرِ إِذَا اتَّسَقَ","Dolunay halindeki aya and olsun ki:"],["لَتَركَبُنَّ طَبَقًا عَن طَبَقٍ","Şüphesiz siz bir durumdan diğerine uğratılacaksınız. (tabakadan tabakaya bineceksiniz)"],["فَما لَهُم لا يُؤمِنونَ","Onlara ne oluyor da inanmıyorlar?"],["وَإِذا قُرِئَ عَلَيهِمُ القُرءانُ لا يَسجُدونَ ۩","Onlara Kuran okunduğu zaman neden secde etmiyorlar?"],["بَلِ الَّذينَ كَفَروا يُكَذِّبونَ","Aksine, inkarcılar yalanlıyorlar."],["وَاللَّهُ أَعلَمُ بِما يوعونَ","Oysa, Allah, onların sakladıklarını çok iyi bilir."],["فَبَشِّرهُم بِعَذابٍ أَليمٍ","Onlara can yakıcı azabı müjde et."],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ لَهُم أَجرٌ غَيرُ مَمنونٍ","Yalnız, inanıp yararlı işler işleyenlere, onlara, kesintisiz ecir vardır."]];
+(window.QURAN=window.QURAN||{})[84]=[["إِذَا السَّماءُ انشَقَّت"],["وَأَذِنَت لِرَبِّها وَحُقَّت"],["وَإِذَا الأَرضُ مُدَّت"],["وَأَلقَت ما فيها وَتَخَلَّت"],["وَأَذِنَت لِرَبِّها وَحُقَّت"],["يـٰأَيُّهَا الإِنسـٰنُ إِنَّكَ كادِحٌ إِلىٰ رَبِّكَ كَدحًا فَمُلـٰقيهِ"],["فَأَمّا مَن أوتِىَ كِتـٰبَهُ بِيَمينِهِ"],["فَسَوفَ يُحاسَبُ حِسابًا يَسيرًا"],["وَيَنقَلِبُ إِلىٰ أَهلِهِ مَسرورًا"],["وَأَمّا مَن أوتِىَ كِتـٰبَهُ وَراءَ ظَهرِهِ"],["فَسَوفَ يَدعوا ثُبورًا"],["وَيَصلىٰ سَعيرًا"],["إِنَّهُ كانَ فى أَهلِهِ مَسرورًا"],["إِنَّهُ ظَنَّ أَن لَن يَحورَ"],["بَلىٰ إِنَّ رَبَّهُ كانَ بِهِ بَصيرًا"],["فَلا أُقسِمُ بِالشَّفَقِ"],["وَالَّيلِ وَما وَسَقَ"],["وَالقَمَرِ إِذَا اتَّسَقَ"],["لَتَركَبُنَّ طَبَقًا عَن طَبَقٍ"],["فَما لَهُم لا يُؤمِنونَ"],["وَإِذا قُرِئَ عَلَيهِمُ القُرءانُ لا يَسجُدونَ ۩"],["بَلِ الَّذينَ كَفَروا يُكَذِّبونَ"],["وَاللَّهُ أَعلَمُ بِما يوعونَ"],["فَبَشِّرهُم بِعَذابٍ أَليمٍ"],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ لَهُم أَجرٌ غَيرُ مَمنونٍ"]];

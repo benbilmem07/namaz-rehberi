@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[91]=[["وَالشَّمسِ وَضُحىٰها","Güneşe ve onun ışığına,"],["وَالقَمَرِ إِذا تَلىٰها","Ardından gelmekte olan aya,"],["وَالنَّهارِ إِذا جَلّىٰها","Onu ortaya koyan gündüze,"],["وَالَّيلِ إِذا يَغشىٰها","Onu bürüyen geceye,"],["وَالسَّماءِ وَما بَنىٰها","Göğe ve onu yapana,"],["وَالأَرضِ وَما طَحىٰها","Yere ve onu yayana,"],["وَنَفسٍ وَما سَوّىٰها","Kişiye ve onu şekillendirene,"],["فَأَلهَمَها فُجورَها وَتَقوىٰها","Sonra da ona iyilik ve kötülük kabiliyeti verene and olsun ki:"],["قَد أَفلَحَ مَن زَكّىٰها","Kendini arıtan saadete ermiştir."],["وَقَد خابَ مَن دَسّىٰها","Kendini fenalıklara gömen kimse de ziyana uğramıştır."],["كَذَّبَت ثَمودُ بِطَغوىٰها","Semud milleti, içlerinden en azgını ileri atılınca, azgınlığı yüzünden peygamberleri yalanladı."],["إِذِ انبَعَثَ أَشقىٰها",""],["فَقالَ لَهُم رَسولُ اللَّهِ ناقَةَ اللَّهِ وَسُقيـٰها","Allah'ın peygamberi onlara, Allah'ın devesini göstermiş ve: \"Allah'ın bu devesine ve onun su hakkına dokunmayın\" demişti."],["فَكَذَّبوهُ فَعَقَروها فَدَمدَمَ عَلَيهِم رَبُّهُم بِذَنبِهِم فَسَوّىٰها","Onu yalanladılar ve deveyi boğazladılar. Bunun üzerine Rableri, suçlarından dolayı onların üzerine katmerli azap indirdi; yerle bir etti onları."],["وَلا يَخافُ عُقبـٰها","Bu işin sonundan O'nun korkusu yoktur."]];
+(window.QURAN=window.QURAN||{})[91]=[["وَالشَّمسِ وَضُحىٰها"],["وَالقَمَرِ إِذا تَلىٰها"],["وَالنَّهارِ إِذا جَلّىٰها"],["وَالَّيلِ إِذا يَغشىٰها"],["وَالسَّماءِ وَما بَنىٰها"],["وَالأَرضِ وَما طَحىٰها"],["وَنَفسٍ وَما سَوّىٰها"],["فَأَلهَمَها فُجورَها وَتَقوىٰها"],["قَد أَفلَحَ مَن زَكّىٰها"],["وَقَد خابَ مَن دَسّىٰها"],["كَذَّبَت ثَمودُ بِطَغوىٰها"],["إِذِ انبَعَثَ أَشقىٰها"],["فَقالَ لَهُم رَسولُ اللَّهِ ناقَةَ اللَّهِ وَسُقيـٰها"],["فَكَذَّبوهُ فَعَقَروها فَدَمدَمَ عَلَيهِم رَبُّهُم بِذَنبِهِم فَسَوّىٰها"],["وَلا يَخافُ عُقبـٰها"]];

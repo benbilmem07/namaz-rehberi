@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[105]=[["أَلَم تَرَ كَيفَ فَعَلَ رَبُّكَ بِأَصحـٰبِ الفيلِ","Fil sahiplerine Rabbinin ne ettiğini görmedin mi?"],["أَلَم يَجعَل كَيدَهُم فى تَضليلٍ","Onların düzenlerini boşa çıkarmadı mı?"],["وَأَرسَلَ عَلَيهِم طَيرًا أَبابيلَ","Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi."],["تَرميهِم بِحِجارَةٍ مِن سِجّيلٍ",""],["فَجَعَلَهُم كَعَصفٍ مَأكولٍ","Sonunda onları, yenilmiş ekin gibi yaptı."]];
+(window.QURAN=window.QURAN||{})[105]=[["أَلَم تَرَ كَيفَ فَعَلَ رَبُّكَ بِأَصحـٰبِ الفيلِ"],["أَلَم يَجعَل كَيدَهُم فى تَضليلٍ"],["وَأَرسَلَ عَلَيهِم طَيرًا أَبابيلَ"],["تَرميهِم بِحِجارَةٍ مِن سِجّيلٍ"],["فَجَعَلَهُم كَعَصفٍ مَأكولٍ"]];

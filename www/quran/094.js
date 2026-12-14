@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[94]=[["أَلَم نَشرَح لَكَ صَدرَكَ","Senin gönlünü açmadık mı?"],["وَوَضَعنا عَنكَ وِزرَكَ","Belini büken yükünü üzerinden almadık mı?"],["الَّذى أَنقَضَ ظَهرَكَ",""],["وَرَفَعنا لَكَ ذِكرَكَ","Senin şanını yükseltmedik mi?"],["فَإِنَّ مَعَ العُسرِ يُسرًا","Elbette güçlükle beraber şüphesiz bir kolaylık vardır."],["إِنَّ مَعَ العُسرِ يُسرًا","Gerçekten, güçlükle beraber bir kolaylık vardır."],["فَإِذا فَرَغتَ فَانصَب","Öyleyse, bir işi bitirince diğerine giriş;"],["وَإِلىٰ رَبِّكَ فَارغَب","Ve ümit edeceğini yalnız Rabbinden iste."]];
+(window.QURAN=window.QURAN||{})[94]=[["أَلَم نَشرَح لَكَ صَدرَكَ"],["وَوَضَعنا عَنكَ وِزرَكَ"],["الَّذى أَنقَضَ ظَهرَكَ"],["وَرَفَعنا لَكَ ذِكرَكَ"],["فَإِنَّ مَعَ العُسرِ يُسرًا"],["إِنَّ مَعَ العُسرِ يُسرًا"],["فَإِذا فَرَغتَ فَانصَب"],["وَإِلىٰ رَبِّكَ فَارغَب"]];

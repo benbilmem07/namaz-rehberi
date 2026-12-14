@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[104]=[["وَيلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ","Mal toplayarak onu tekrar tekrar sayan, diliyle çekiştirip alay eden kimsenin vay haline!"],["الَّذى جَمَعَ مالًا وَعَدَّدَهُ",""],["يَحسَبُ أَنَّ مالَهُ أَخلَدَهُ","Malının kendisini ölümsüz kılacağını sanır."],["كَلّا ۖ لَيُنبَذَنَّ فِى الحُطَمَةِ","Hayır; o, and olsun ki, Hutame'ye atılacaktır."],["وَما أَدرىٰكَ مَا الحُطَمَةُ","Hutame'nin ne olduğunu sen bilir misin?"],["نارُ اللَّهِ الموقَدَةُ","O, yüreklere çökecek olan, Allah'ın tutuşturulmuş ateşidir."],["الَّتى تَطَّلِعُ عَلَى الأَفـِٔدَةِ",""],["إِنَّها عَلَيهِم مُؤصَدَةٌ","Onlar, uzun sütunlar arasında, her yönden o ateşle kapatılmışlardır."],["فى عَمَدٍ مُمَدَّدَةٍ",""]];
+(window.QURAN=window.QURAN||{})[104]=[["وَيلٌ لِكُلِّ هُمَزَةٍ لُمَزَةٍ"],["الَّذى جَمَعَ مالًا وَعَدَّدَهُ"],["يَحسَبُ أَنَّ مالَهُ أَخلَدَهُ"],["كَلّا ۖ لَيُنبَذَنَّ فِى الحُطَمَةِ"],["وَما أَدرىٰكَ مَا الحُطَمَةُ"],["نارُ اللَّهِ الموقَدَةُ"],["الَّتى تَطَّلِعُ عَلَى الأَفـِٔدَةِ"],["إِنَّها عَلَيهِم مُؤصَدَةٌ"],["فى عَمَدٍ مُمَدَّدَةٍ"]];

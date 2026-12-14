@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[103]=[["وَالعَصرِ","İkindi vaktine (Asra; çağa) and olsun ki,"],["إِنَّ الإِنسـٰنَ لَفى خُسرٍ","İnsan hiç şüphesiz hüsran içindedir."],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ وَتَواصَوا بِالحَقِّ وَتَواصَوا بِالصَّبرِ","Ancak inanıp yararlı iş işleyenler, birbirlerine gerçeği tavsiye edenler ve sabırlı olmayı tavsiye edenler bunun dışındadır."]];
+(window.QURAN=window.QURAN||{})[103]=[["وَالعَصرِ"],["إِنَّ الإِنسـٰنَ لَفى خُسرٍ"],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ وَتَواصَوا بِالحَقِّ وَتَواصَوا بِالصَّبرِ"]];

@@ -27,17 +27,5 @@
 #  Please check updates at: http://tanzil.net/updates/
 #
 #====================================================================
-
-# --------------------------------------------------------------------
-#
-#  Quran Translation
-#  Name: Diyanet İşleri
-#  Translator: Diyanet Isleri
-#  Language: Turkish
-#  ID: tr.diyanet
-#  Last Update: December 27, 2011
-#  Source: Tanzil.net
-#
-# --------------------------------------------------------------------
 */
-(window.QURAN=window.QURAN||{})[101]=[["القارِعَةُ","Gürültü koparacak olan"],["مَا القارِعَةُ","Nedir o gürültü koparacak olan?"],["وَما أَدرىٰكَ مَا القارِعَةُ","O gürültü koparacak olanın ne olduğunu sen bilir misin?"],["يَومَ يَكونُ النّاسُ كَالفَراشِ المَبثوثِ","O gün insanlar, ateş etrafında çırpınıp dökülen pervaneye dönecekler."],["وَتَكونُ الجِبالُ كَالعِهنِ المَنفوشِ","Dağlar, atılmış renkli yüne benzeyecekler."],["فَأَمّا مَن ثَقُلَت مَوٰزينُهُ","Ama tartıları ağır gelen kimse hoş bir hayat içinde olacaktır."],["فَهُوَ فى عيشَةٍ راضِيَةٍ",""],["وَأَمّا مَن خَفَّت مَوٰزينُهُ","Tartıları hafif gelenler ise,"],["فَأُمُّهُ هاوِيَةٌ","Onların yeri bir çukurdur."],["وَما أَدرىٰكَ ما هِيَه","O çukurun ne olduğunu sen bilir misin?"],["نارٌ حامِيَةٌ","O, kızgın bir ateştir."]];
+(window.QURAN=window.QURAN||{})[101]=[["القارِعَةُ"],["مَا القارِعَةُ"],["وَما أَدرىٰكَ مَا القارِعَةُ"],["يَومَ يَكونُ النّاسُ كَالفَراشِ المَبثوثِ"],["وَتَكونُ الجِبالُ كَالعِهنِ المَنفوشِ"],["فَأَمّا مَن ثَقُلَت مَوٰزينُهُ"],["فَهُوَ فى عيشَةٍ راضِيَةٍ"],["وَأَمّا مَن خَفَّت مَوٰزينُهُ"],["فَأُمُّهُ هاوِيَةٌ"],["وَما أَدرىٰكَ ما هِيَه"],["نارٌ حامِيَةٌ"]];
