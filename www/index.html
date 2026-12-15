@@ -105,6 +105,7 @@ img.pose{width:100%;max-height:230px;background:#f7f3e9;border-radius:12px;objec
 .qAyet{padding:14px 0;border-top:1px solid #eee7d6}.qAyet:first-of-type{border-top:0}
 .qAyetNo{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:#8a6a2b;margin-bottom:4px}
 .qMeal{background:#f4f0e3;border-radius:12px;padding:10px 12px;margin:8px 0 4px;line-height:1.6}
+.qMealRef{font-size:.8rem;color:#8a744f;margin:6px 0 2px;font-style:italic}
 .qMeal .label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:#8a6a2b;font-weight:700;margin-bottom:2px}
 .qNav{display:flex;gap:8px;margin:16px 0}.qNav button{flex:1}
 .qCredit{margin-top:18px}
@@ -905,10 +906,10 @@ function kuranShell(html){home.classList.add('hide');detail.classList.add('show'
 function showKuranListe(q){
   stopQiraat();
   kuranShell(`<div class="tag">Kur’an-ı Kerim</div><h2>Sureler</h2>
-<p class="small">Kur’an-ı Kerim’in Arapça metni. Bir sureye dokunarak ayetleri okuyabilir ve dinleyebilirsin. Anlamını öğrenmek için güvenilir bir meale veya hocana başvurmanı öneririz.</p>
+<p class="small">Kur’an-ı Kerim’in Arapça metni ve Türkçe meali. Bir sureye dokunarak ayetleri okuyabilir ve dinleyebilirsin.</p>
 <input class="search qSearch" id="qSearch" type="search" placeholder="Sure adı veya numarası ara" autocomplete="off">
 <div class="qList" id="qList"></div>
-<p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Uthmani Minimal, CC BY 3.0). Metin değiştirilmeden kullanılmıştır.</p>`);
+<p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a> (Uthmani Minimal, CC BY 3.0). Metin değiştirilmeden kullanılmıştır.<br>Türkçe meal: <i>Kur’ân-ı Kerîm ve Türkçe Açıklamalı Meâli</i>, Kral Fehd Mushaf-ı Şerif Basım Kurumu (Medine). Ücretsiz dağıtım için yayımlanan bu eserin yalnızca meal metni alınmıştır; açıklama notları yoktur. Metin taranmış baskıdan okunduğu için nadiren yazım hatası olabilir.</p>`);
   const box=document.getElementById('qList');
   const draw=f=>{
     const k=trFold(f||'').trim();
@@ -940,6 +941,13 @@ window.addEventListener('scroll',()=>{
     for(const el of root.querySelectorAll('.qAyet')){if(el.getBoundingClientRect().bottom>90){resumeYaz(no,Number(el.dataset.ayah));break}}
   },400);
 },{passive:true});
+function mealHtml(v,n){
+  const m=v[1],g=v[2]||0;
+  if(g>0)return `<div class="qMealRef">Meali ${g}. âyetin altında, birlikte verilmiştir.</div>`;
+  if(!m)return '';
+  const et=g<0?`Türkçe meali · ${n}–${-g}. âyetler`:'Türkçe meali';
+  return `<div class="qMeal" lang="tr"><div class="label">${et}</div>${esc(m)}</div>`;
+}
 async function showSure(no,ayah){
   stopQiraat();
   kuranShell(`<button type="button" class="back" id="qGeri">← Sureler</button><h2>${SURE_ADLARI[no-1]} Suresi</h2><p class="small">Yükleniyor…</p>`);
@@ -950,11 +958,11 @@ async function showSure(no,ayah){
   const bes=(no!==1&&no!==9&&window.QURAN_BESMELE)?`<div class="qBes" lang="ar" dir="rtl">${window.QURAN_BESMELE}</div>`:'';
   let html='';
   veri.forEach((v,i)=>{
-    html+=`<div class="qAyet" data-ayah="${i+1}" id="ay${i+1}"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div><button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button></div>`;
+    html+=`<div class="qAyet" data-ayah="${i+1}" id="ay${i+1}"><div class="qAyetNo">${no}:${i+1}</div><div class="verse-arabic" lang="ar" dir="rtl">${v[0]}</div>${mealHtml(v,i+1)}<button type="button" class="verse-audio secondary" data-audio-ayah="${i+1}">▶ Bu ayeti dinle</button></div>`;
   });
   const onceki=no>1?`<button type="button" class="secondary" id="qOnceki">← ${SURE_ADLARI[no-2]}</button>`:'';
   const sonraki=no<114?`<button type="button" class="secondary" id="qSonraki">${SURE_ADLARI[no]} →</button>`:'';
-  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler" data-sure="${no}">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>.</p>`;
+  document.getElementById('detailContent').innerHTML=`<button type="button" class="back" id="qGeri">← Sureler</button><div class="tag">${no}. sure · ${veri.length} ayet</div><h2>${SURE_ADLARI[no-1]} Suresi</h2>${audioPanelHtml()}${bes}<div class="qAyetler" data-sure="${no}">${html}</div><div class="qNav">${onceki}${sonraki}</div><p class="small qCredit">Arapça metin: <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil Project</a>. Türkçe meal: Kur’ân-ı Kerîm ve Türkçe Açıklamalı Meâli, Kral Fehd Mushaf-ı Şerif Basım Kurumu (Medine); açıklama notları alınmamıştır. Meal metni taranmış kitaptan okunmuştur, nadiren yazım hatası olabilir; kesin metin için basılı nüshaya bakın.</p>`;
   document.getElementById('qGeri').onclick=()=>showKuranListe();
   if(onceki)document.getElementById('qOnceki').onclick=()=>showSure(no-1);
   if(sonraki)document.getElementById('qSonraki').onclick=()=>showSure(no+1);

@@ -28,4 +28,4 @@
 #
 #====================================================================
 */
-(window.QURAN=window.QURAN||{})[110]=[["إِذا جاءَ نَصرُ اللَّهِ وَالفَتحُ"],["وَرَأَيتَ النّاسَ يَدخُلونَ فى دينِ اللَّهِ أَفواجًا"],["فَسَبِّح بِحَمدِ رَبِّكَ وَاستَغفِرهُ ۚ إِنَّهُ كانَ تَوّابًا"]];
+(window.QURAN=window.QURAN||{})[110]=[["إِذا جاءَ نَصرُ اللَّهِ وَالفَتحُ","Allah'ın yardımı o ve zaferi gelip de insanların bölük bölük Allah'ın dinine girmekte olduklarını gördüğün vakit Rabbine hamdederek O'nu tesbih et ve O'ndan mağfiret dile. Çünkü O, tevbeleri çok kabul edendir.",-3],["وَرَأَيتَ النّاسَ يَدخُلونَ فى دينِ اللَّهِ أَفواجًا","",1],["فَسَبِّح بِحَمدِ رَبِّكَ وَاستَغفِرهُ ۚ إِنَّهُ كانَ تَوّابًا","",1]];

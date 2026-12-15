@@ -28,4 +28,4 @@
 #
 #====================================================================
 */
-(window.QURAN=window.QURAN||{})[108]=[["إِنّا أَعطَينـٰكَ الكَوثَرَ"],["فَصَلِّ لِرَبِّكَ وَانحَر"],["إِنَّ شانِئَكَ هُوَ الأَبتَرُ"]];
+(window.QURAN=window.QURAN||{})[108]=[["إِنّا أَعطَينـٰكَ الكَوثَرَ","(Resülüm!) Kuşkusuz biz sana Kevser'i verdik. Şimdi sen Rabbine kulluk et ve kurban kes. Asıl sonu kesik olan, şüphesiz sana hınç besleyendir.",-3],["فَصَلِّ لِرَبِّكَ وَانحَر","",1],["إِنَّ شانِئَكَ هُوَ الأَبتَرُ","",1]];

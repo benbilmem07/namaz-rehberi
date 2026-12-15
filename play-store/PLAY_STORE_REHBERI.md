@@ -84,7 +84,7 @@ Uygulamanın birleştirilmiş manifestindeki izinler ve gerekçeleri:
 Bu bölümü gerçekten okuyun; Play'de askıya alınma nedeni en çok buradan çıkar.
 
 1. **Kur'an metni (Tanzil, Uthmani Minimal):** CC BY 3.0 benzeri koşullar: metin değiştirilmemeli, kaynak (tanzil.net bağlantısı) belirtilmeli. Uygulama bunu yapıyor. Tanzil metnini kullanırken lisans metninin tamamını (`quran/` dosyalarındaki başlık) bozmayın.
-2. **Diyanet meali:** Diyanet İşleri Başkanlığı 14 Aralık 2026 tarihli cevabında meal, metin ve seslendirme dosyalarının başka uygulamalarda kullanılmasına izin vermediğini bildirdi. Bu nedenle Diyanet mealı uygulamadan **kaldırıldı**. Kur'an sekmesi yalnızca Arapça metin içerir. Namaz sekmesindeki kısa sure ve dua anlamlarının ve günün ayetlerinin meal kaynağını ayrıca doğrulayın.
+2. **Diyanet meali:** Diyanet İşleri Başkanlığı 14 Aralık 2026 tarihli cevabında meal, metin ve seslendirme dosyalarının başka uygulamalarda kullanılmasına izin vermediğini bildirdi. Bu nedenle Diyanet mealı uygulamadan **kaldırıldı**. Yerine Kral Fehd Mushaf-ı Şerif Basım Kurumu'nun (Medine) "Türkçe Açıklamalı Meâli" meal metni eklendi (basımda "Ücretsiz dağıtılır" notu var; açıklama notları alınmadı). **Risk:** bu not basılı nüsha içindir, açık bir dijital lisans değildir; yayın öncesi kurumun yayın haklarına yazılı izin için başvurmanız önerilir. Metin OCR ile okunduğundan nadir yazım hataları olabilir; Kur'an sekmesinde örnek sureleri basılı nüshayla karşılaştırın. Namaz sekmesindeki kısa sure ve dua anlamlarının ve günün ayetlerinin meal kaynağını ayrıca doğrulayın.
 3. **Kıraat sesleri (everyayah.com, islamic.network):** Kayıtlar okuyucuların/yayıncıların hakkıdır. Uygulama sesleri pakete gömmez ve **telefona indirmez**; yalnızca çevrimiçi dinletir (indirme özelliği kodda duruyor ama `OFFLINE_ENABLED=false` ile kapalı). İndirmeyi açmadan önce sitelerin kullanım koşullarını kontrol edin veya yazılı izin alın.
 4. **Görseller:** Abdest ve namaz görsellerinin telif durumu sizdedir (kendi ürettiyseniz sorun yok; yapay zekâ ile ürettiyseniz ilgili aracın ticari kullanım şartlarına bakın).
 5. **Dini doğruluk:** Uygulama bir mezhebe göre "genel öğrenme rehberi"dir; ana sayfa altında uyarı mevcut. Mağaza metninde "fetva", "Diyanet'in resmî uygulaması" gibi iddialardan kaçının.
@@ -105,13 +105,13 @@ Namaz Rehberi, namazı yeni öğrenenler ve unuttuklarını tazelemek isteyenler
 
 • **Abdest:** Dokuz adımda görsellerle abdest, farzlar ve abdestten sonra okunacak dua.
 • **Namaz:** Beş vakit namazın kılınışı rekât rekât; okunacak sure ve dualar, Arapçası, Türkçe okunuşu ve anlamıyla.
-• **Kur'an-ı Kerim:** 114 surenin Arapça metni. Sure arama, ayet ayet ve sure sure dinleme, "Kaldığın yerden devam et".
+• **Kur'an-ı Kerim:** 114 surenin Arapça metni ve Türkçe meali. Sure arama, ayet ayet ve sure sure dinleme, "Kaldığın yerden devam et".
 • **Kıraat dinleme:** Seçtiğin okuyucuyla ayet ayet ya da tüm sure, çevrimiçi dinle.
 • **Namaz vakitleri:** İl ve ilçeni seç, günlük vakitleri gör. Vakit girişinde ve kalan süre için bildirim al.
 • **Ana sayfa:** Bugünün tarihi (miladi ve hicri), yaklaşan mübarek günler ve kandiller, her gün bir ayet, hadis ya da dua.
 • **Gizlilik:** Hesap yok, reklam yok, izleme yok. Konum izni istenmez; il ve ilçeyi sen seçersin.
 
-**İyi bilinmeli:** Namaz vakitleri Aladhan servisiyle hesaplanır ve Diyanet İşleri Başkanlığı'nın resmî takviminden birkaç dakika farklı olabilir. Uygulama resmî bir kurumu temsil etmez; genel öğrenme amaçlıdır. Ayrıntılar için ehil bir hocaya veya Diyanet İşleri Başkanlığı kaynaklarına başvurun. Kur'an'ın Arapça metni Tanzil Project'ten alınmıştır.
+**İyi bilinmeli:** Namaz vakitleri Aladhan servisiyle hesaplanır ve Diyanet İşleri Başkanlığı'nın resmî takviminden birkaç dakika farklı olabilir. Uygulama resmî bir kurumu temsil etmez; genel öğrenme amaçlıdır. Ayrıntılar için ehil bir hocaya veya Diyanet İşleri Başkanlığı kaynaklarına başvurun. Kur'an'ın Arapça metni Tanzil Project'ten, Türkçe meal Kral Fehd Mushaf-ı Şerif Basım Kurumu'nun meâlinden alınmıştır.
 
 **Etiketler / anahtar kelimeler:** namaz, abdest, ezan vakti, namaz vakitleri, Kur'an, kandil, hadis, dua, Hanefî
 

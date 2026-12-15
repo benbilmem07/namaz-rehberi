@@ -28,4 +28,4 @@
 #
 #====================================================================
 */
-(window.QURAN=window.QURAN||{})[103]=[["وَالعَصرِ"],["إِنَّ الإِنسـٰنَ لَفى خُسرٍ"],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ وَتَواصَوا بِالحَقِّ وَتَواصَوا بِالصَّبرِ"]];
+(window.QURAN=window.QURAN||{})[103]=[["وَالعَصرِ","Asra yemin ederim ki insan gerçekten ziyan içindedir. Bundan ancak iman edip iyi ameller işleyenler, birbirlerine hakkı tavsiye edenler ve sabrı tavsiye edenler müstesnadır.",-3],["إِنَّ الإِنسـٰنَ لَفى خُسرٍ","",1],["إِلَّا الَّذينَ ءامَنوا وَعَمِلُوا الصّـٰلِحـٰتِ وَتَواصَوا بِالحَقِّ وَتَواصَوا بِالصَّبرِ","",1]];
