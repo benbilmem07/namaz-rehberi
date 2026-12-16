@@ -5,7 +5,7 @@
   "dependencies": {
     "@capacitor/android": "^8.3.8",
     "@capacitor/cli": "^8.3.8",
-    "@capacitor/core": "^8.3.8",
+    "@capacitor/core": "^8.7.1",
     "@capacitor/filesystem": "^8.1.6",
     "@capacitor/local-notifications": "^8.3.1",
     "namaz-countdown": "file:native/namaz-countdown"
