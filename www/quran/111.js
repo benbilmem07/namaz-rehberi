@@ -28,4 +28,4 @@
 #
 #====================================================================
 */
-(window.QURAN=window.QURAN||{})[111]=[["تَبَّت يَدا أَبى لَهَبٍ وَتَبَّ","Ebu Leheb'in iki eli kurusun! Kurudu da. Malı ve kazandıkları ona fayda vermedi. O, alevli bir ateşte yanacak. Odun taşıyıcı olarak ve boynunda hurma lifinden bükülmüş bir ip olduğu halde karısı da (afeşe girecek).",-5],["ما أَغنىٰ عَنهُ مالُهُ وَما كَسَبَ","",1],["سَيَصلىٰ نارًا ذاتَ لَهَبٍ","",1],["وَامرَأَتُهُ حَمّالَةَ الحَطَبِ","",1],["فى جيدِها حَبلٌ مِن مَسَدٍ","",1]];
+(window.QURAN=window.QURAN||{})[111]=[["تَبَّت يَدا أَبى لَهَبٍ وَتَبَّ","Ebu Leheb'in iki eli kurusun! Kurudu da. Malı ve kazandıkları ona fayda vermedi. O, alevli bir ateşte yanacak. Odun taşıyıcı olarak ve boynunda hurma lifinden bükülmüş bir ip olduğu halde karısı da (ateşe girecek).",-5],["ما أَغنىٰ عَنهُ مالُهُ وَما كَسَبَ","",1],["سَيَصلىٰ نارًا ذاتَ لَهَبٍ","",1],["وَامرَأَتُهُ حَمّالَةَ الحَطَبِ","",1],["فى جيدِها حَبلٌ مِن مَسَدٍ","",1]];

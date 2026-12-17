@@ -28,4 +28,4 @@
 #
 #====================================================================
 */
-(window.QURAN=window.QURAN||{})[109]=[["قُل يـٰأَيُّهَا الكـٰفِرونَ","(Resülüm!) De ki: Ey kâfirler! Ben sizin tapmakta olduklarınıza tapmam.",-2],["لا أَعبُدُ ما تَعبُدونَ","",1],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ","Siz de benim taptığıma tapmıyorsunuz.",0],["وَلا أَنا۠ عابِدٌ ما عَبَدتُم","Ben de sizin taptıklarınıza asla tapacak değilim.",0],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ","Evet, siz de değilsiniz.",0],["لَكُم دينُكُم وَلِىَ دينِ","Sizin dininiz size, benim dinim de banadır.",0]];
+(window.QURAN=window.QURAN||{})[109]=[["قُل يـٰأَيُّهَا الكـٰفِرونَ","(Resülüm!) De ki: Ey kâfirler! Ben sizin tapmakta olduklarınıza tapmam.",-2],["لا أَعبُدُ ما تَعبُدونَ","",1],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ","Siz de benim taptığıma tapmıyorsunuz.",0],["وَلا أَنا۠ عابِدٌ ما عَبَدتُم","Ben de sizin taptıklarınıza asla tapacak değilim.",0],["وَلا أَنتُم عـٰبِدونَ ما أَعبُدُ","Evet, siz de benim taptığıma tapıyor değilsiniz.",0],["لَكُم دينُكُم وَلِىَ دينِ","Sizin dininiz size, benim dinim de banadır.",0]];
