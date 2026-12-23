@@ -7,7 +7,7 @@
     "@capacitor/cli": "^8.7.1",
     "@capacitor/core": "^8.7.1",
     "@capacitor/filesystem": "^8.1.6",
-    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/local-notifications": "^8.3.2",
     "namaz-countdown": "file:native/namaz-countdown"
   }
 }
